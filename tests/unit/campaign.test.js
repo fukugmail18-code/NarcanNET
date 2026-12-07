@@ -64,6 +64,19 @@ test.each([
   expect(send).toHaveBeenCalledTimes(2);
 });
 
+test('a destination that never answers frees the form, without claiming to know the result', async () => {
+  vi.useFakeTimers();
+  const send = start(ready, vi.fn(() => new Promise(() => {})));
+  fillNurse(); submit('#nurse-form');
+  await vi.advanceTimersByTimeAsync(20_000);
+  vi.useRealTimers();
+  expect($('#nurse-form [role=status]').textContent).toBe("We didn't hear back, so this may not have gone through. Please try again.");
+  expect($('#nurse-form [name=name]').value).toBe('Sam Rivera');
+  expect(send.mock.calls[0][1].signal.aborted).toBe(true);
+  submit('#nurse-form');
+  expect(send).toHaveBeenCalledTimes(2);
+});
+
 test.each(['2139', 'abcde', '021390'])('ZIP code %s is not sent', zip => {
   const send = start(ready);
   fillNurse(); $('#nurse-form [name=zip]').value = zip; submit('#nurse-form');

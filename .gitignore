@@ -4,8 +4,3 @@ dist/
 test-results/
 playwright-report/
 shots/
-shots.tmp.mjs
-shots.tmp2.mjs
-page.tmp.mjs
-camp.tmp.mjs
-still.tmp.mjs

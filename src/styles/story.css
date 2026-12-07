@@ -3,8 +3,9 @@
 .mark { font-family: 'Segoe UI Black', 'Noto Sans', sans-serif; font-weight: 900; }
 .tag { font-family: 'Segoe UI Semibold', 'Noto Sans', sans-serif; font-weight: 600; }
 
-.opening { display: grid; place-items: center; min-height: 80vh; padding: 88px var(--gutter) 48px; overflow: hidden; }
-#logo { width: min(1200px, 100%); height: auto; overflow: visible; }
+.opening { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+/* Same place and size as the moving version's first frame. */
+#logo { width: min(88vw, 80vh * 1500 / 560); height: auto; overflow: visible; }
 
 .chapter {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; min-height: 100vh;
@@ -50,15 +51,15 @@
 
 .live .chapter {
   position: absolute; left: var(--gutter); top: 50%; display: block; width: min(43vw, 760px); min-height: 0; padding: 0;
-  transform: translateY(-50%); background: none; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-50%); background: none; opacity: 0; pointer-events: none;
 }
-.live .chapter img { display: none; }
+.live .chapter img { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 .live .chapter h2 { font-size: clamp(1.75rem, min(5vw, 10vh), 5.25rem); }
 .live .ending { inset: auto 0 9vh; top: auto; width: auto; padding-inline: 20px; transform: none; }
 .live .ending h2 { font-size: clamp(1.5rem, min(4.4vw, 7.4vh), 4.5rem); }
 /* The re-formed logo already carries the motto. */
 .live .ending .motto { display: none; }
-.live .ending .button { pointer-events: auto; }
+.live .ending.shown .button { pointer-events: auto; }
 
 @media (max-width: 699px) {
   .live #story { height: 700vh; }

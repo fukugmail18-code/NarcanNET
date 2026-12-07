@@ -80,8 +80,7 @@ for (const width of [320, 768, 1280, 1920]) for (const reducedMotion of ['reduce
 }
 
 test('every working control can be reached by keyboard and shows focus', async ({ page }) => {
-  await openLive(page, '/#help');
-  await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+  await openLive(page);
   const seen = [];
   for (let i = 0; i < 14; i++) {
     await page.keyboard.press('Tab');

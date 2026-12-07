@@ -6,57 +6,58 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 const MEMORY = 'narcannet-place';
 
-/** Turn scrolling through `element` into progress 0..1, and keep the reader's place when the layout changes. */
-export function startScroll({ element, at, onProgress }) {
+// Some browsers block storage. Then a reload simply starts from the top.
+function recall() {
+  try { return JSON.parse(sessionStorage.getItem(MEMORY)); } catch { return null; }
+}
+function remember(place) {
+  try { sessionStorage.setItem(MEMORY, JSON.stringify(place)); } catch { /* blocked */ }
+}
+
+/**
+ * Turn scrolling through `element` into progress 0..1, and keep the reader's place when the layout changes.
+ * `returning` restores the place saved before a reload; otherwise `at` is the progress to start from.
+ */
+export function startScroll({ element, at, returning, onProgress }) {
   const trigger = ScrollTrigger.create({
     trigger: element, start: 'top top', end: 'bottom bottom',
     onUpdate: t => onProgress(t.progress), onRefresh: t => onProgress(t.progress),
   });
-  let width = window.innerWidth, height = window.innerHeight;
 
+  // The story's length is set in vh, which a phone's sliding address bar does not change.
+  const layout = () => `${window.innerWidth} ${element.offsetHeight}`;
   // Progress within the story, or pixels past its end.
   const place = () => window.scrollY > trigger.end
     ? { past: window.scrollY - trigger.end } : { p: (window.scrollY - trigger.start) / (trigger.end - trigger.start) };
-  let held = null;
-  const hold = () => { held = place(); };
+  let known = layout(), held = place();
   const go = to => {
     ScrollTrigger.refresh();
     window.scrollTo(0, to.past !== undefined ? trigger.end + to.past : trigger.start + to.p * (trigger.end - trigger.start));
     ScrollTrigger.update();
-    hold();
+    known = layout();
+    held = place();
   };
 
-  const onScroll = () => { if (window.innerWidth === width) hold(); };
-  const onResize = () => {
-    const turned = window.innerWidth !== width, reshaped = Math.abs(window.innerHeight - height) > 160;
-    // A phone's address bar sliding away is not a layout change.
-    if (!turned && !reshaped) return;
-    width = window.innerWidth; height = window.innerHeight;
-    if (held) go(held);
-  };
-  const remember = () => sessionStorage.setItem(MEMORY, JSON.stringify(place()));
+  const onScroll = () => { if (layout() === known) held = place(); };
+  const onResize = () => { if (layout() !== known) go(held); };
+  const onLeave = () => remember(place());
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize);
-  window.addEventListener('pagehide', remember);
+  window.addEventListener('pagehide', onLeave);
 
-  // The browser restores scrolling before the story has its full height, so do it here.
-  history.scrollRestoration = 'manual';
-  const saved = sessionStorage.getItem(MEMORY);
-  const returning = ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
-  if (at !== undefined) go({ p: at });
-  else if (returning && saved) go(JSON.parse(saved));
-  else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  hold();
+  const saved = returning ? recall() : null;
+  if (saved) go(saved);
+  else if (at !== undefined) go({ p: at });
   onProgress(trigger.progress);
 
   return {
-    refresh: () => ScrollTrigger.refresh(),
+    restored: Boolean(saved),
+    goTo: p => go({ p }),
     stop() {
       trigger.kill();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('pagehide', remember);
-      history.scrollRestoration = 'auto';
+      window.removeEventListener('pagehide', onLeave);
     },
   };
 }

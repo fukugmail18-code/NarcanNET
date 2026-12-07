@@ -1,4 +1,6 @@
 const FAILED = "That didn't go through. Nothing was saved. Please try again.";
+const UNSURE = "We didn't hear back, so this may not have gone through. Please try again.";
+const PATIENCE = 15_000;
 
 const secure = url => {
   try { return new URL(url).protocol === 'https:' ? url : null; } catch { return null; }
@@ -19,15 +21,23 @@ function setupForm(form, url, { label, thanks }, send) {
     if (busy || !form.reportValidity()) return;
     busy = true;
     status.textContent = 'Sending…';
+    const waiting = new AbortController();
+    let timer;
+    const tooLong = new Promise((_, reject) => {
+      timer = setTimeout(() => { reject(waiting); waiting.abort(); }, PATIENCE);
+    });
     const body = JSON.stringify(Object.fromEntries(new FormData(form)));
     try {
-      const reply = await send(destination, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+      const reply = await Promise.race([tooLong, send(destination, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: waiting.signal,
+      })]);
       if (!reply.ok) throw new Error(`Form destination answered ${reply.status}`);
       form.reset();
       status.textContent = thanks;
-    } catch {
-      status.textContent = FAILED;
+    } catch (error) {
+      status.textContent = error === waiting ? UNSURE : FAILED;
     } finally {
+      clearTimeout(timer);
       busy = false;
     }
   });

@@ -52,7 +52,7 @@ function settle(field) {
 async function shapeTexture(url) {
   const pixels = new Uint16Array(FIELD * FIELD * 2).fill(DataUtils.toHalfFloat(4));
   if (url) {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
     if (!response.ok) throw new Error(`Artwork did not load: ${url}`);
     const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
     const fields = [await measure(svg, 'figure'), await measure(svg, 'props')];
@@ -118,7 +118,10 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
     frames = spent = 0;
   }
 
-  return {
+  let broken = false;
+  renderer.debug.onShaderError = () => { broken = true; };
+
+  const gel = {
     resize(next) { view = { ...next }; applySize(); },
     render(p, seconds, dents = []) {
       const s = sceneAt(p), g = gelAt(p, view, level.beads), u = uniforms;
@@ -160,4 +163,13 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
       renderer.forceContextLoss();
     },
   };
+
+  // Compile now, so a graphics driver that rejects the shader is found before anything is shown.
+  gel.render(0, 0);
+  if (broken) {
+    gel.dispose();
+    throw new Error('The gel shader did not compile on this device.');
+  }
+  last = null;
+  return gel;
 }

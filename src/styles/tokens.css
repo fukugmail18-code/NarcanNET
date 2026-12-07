@@ -38,4 +38,5 @@ a { color: inherit; }
   padding: 8px 20px; border: 2px solid var(--lime); border-radius: 999px; background: var(--ink); color: var(--lime);
   font-weight: 700; font-size: 1rem; text-decoration: none;
 }
+.help-link.arrived { visibility: hidden; }
 .help-link:hover { background: var(--lime); color: var(--ink); }

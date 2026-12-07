@@ -17,7 +17,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await goTo(page, p);
       for (const n of [1, 2, 3, 4, 5]) {
         const copy = page.locator(`[data-chapter-copy="${n}"]`);
-        if (n !== chapter) { await expect(copy).toBeHidden(); continue; }
+        if (n !== chapter) { await expect(copy).toHaveCSS('opacity', '0'); continue; }
         await expect(copy).toBeVisible();
         await expect(copy).toHaveCSS('opacity', '1');
         await expect(copy.locator('h2')).toHaveText(headline);

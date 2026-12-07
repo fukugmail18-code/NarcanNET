@@ -71,7 +71,8 @@ export function createStory(root) {
       for (const [n, element] of copies) {
         const opacity = copyOpacity(n, p);
         element.style.opacity = opacity;
-        element.style.visibility = opacity > 0 ? 'visible' : 'hidden';
+        // Faded, never hidden: screen readers can read the whole story at any time.
+        element.classList.toggle('shown', opacity > 0.5);
       }
     },
     /** Give the page back to the still version. */
@@ -79,6 +80,7 @@ export function createStory(root) {
       logo.setAttribute('viewBox', viewBox);
       beat.setAttribute('points', list(beatShape));
       beat.setAttribute('stroke-width', 10);
+      for (const [, e] of copies) e.classList.remove('shown');
       for (const e of [icon, wordmark]) e.removeAttribute('transform');
       for (const e of [trim, beat, wordmark, cue, pulse, done, ...copies.map(c => c[1])]) e.removeAttribute('style');
     },
