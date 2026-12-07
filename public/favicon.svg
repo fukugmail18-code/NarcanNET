@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 150 300 300">
+  <defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F00"/><stop offset="1" stop-color="#D54715"/></linearGradient></defs>
+  <circle cx="300" cy="300" r="150" fill="url(#o)"/>
+  <path d="M300,180 C300,180 222,276 222,328 A78,78 0 0 0 378,328 C378,276 300,180 300,180 Z" fill="#DAF1CA"/>
+  <polyline points="238,334 264,334 276,300 292,368 308,288 321,350 330,334 362,334" fill="none" stroke="#0A0A0A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

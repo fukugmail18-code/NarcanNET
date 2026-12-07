@@ -1,4 +1,4 @@
-import { gelAt, logoFit } from '../../src/gel/geometry.js';
+import { gelAt, iconFit, logoFit } from '../../src/gel/geometry.js';
 
 const view = { width: 1440, height: 900 };
 const f = logoFit(view);
@@ -11,6 +11,19 @@ test('starts exactly on the logo', () => {
   expect(g.dropShape).toBe(1);
 });
 
+test('the icon takes center stage once the wordmark has gone', () => {
+  expect(iconFit(0, view)).toEqual(f);
+  const { disc } = gelAt(0.05, view);
+  expect(disc.x).toBeCloseTo(720);
+  expect(disc.r).toBeGreaterThan(gelAt(0, view).disc.r * 1.3);
+});
+
+test('splash beads are strung to the puddle first, then break free', () => {
+  const strand = p => gelAt(p, view).beads.map(b => Math.hypot(b.x - b.tx, b.y - b.ty) / (b.r + 1));
+  expect(Math.max(...strand(0.157))).toBeGreaterThan(2);
+  expect(Math.max(...strand(0.199))).toBeLessThan(1);
+});
+
 test('rests on the rim, necks, snaps and lands', () => {
   const rest = gelAt(0.10, view);
   expect(rest.drop.y + rest.drop.ry).toBeCloseTo(rest.disc.y + rest.disc.r);
@@ -21,9 +34,9 @@ test('rests on the rim, necks, snaps and lands', () => {
 });
 
 test('the drop keeps its volume while it stretches and only ever moves down', () => {
-  const r2 = (78 * f.scale) ** 2;
+  const r2 = gelAt(0.05, view).drop.rx ** 2;
   let last = 0;
-  for (let p = 0; p <= 0.15; p += 0.001) {
+  for (let p = 0.05; p <= 0.15; p += 0.001) {
     const { drop } = gelAt(p, view);
     expect(drop.rx * drop.ry / r2).toBeCloseTo(1);
     expect(drop.y).toBeGreaterThanOrEqual(last - 1e-9);

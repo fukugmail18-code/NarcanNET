@@ -18,6 +18,17 @@ export function logoFit({ width, height }, ending = 0) {
   return { scale, x: width / 2 - 750 * scale, y: height * mix(0.5, 0.27, ending) - DISC.y * scale };
 }
 
+/** Where the icon sits: on the logo at first, then center stage, then on the closing logo. */
+export function iconFit(p, view) {
+  const { chapter } = sceneAt(p);
+  if (chapter === 5) return logoFit(view, 1);
+  const from = logoFit(view), t = smooth(span(p, 0.012, 0.05));
+  if (t === 0) return from;
+  const scale = Math.min(0.22 * view.height, 0.3 * view.width) / DISC.r;
+  const to = { scale, x: view.width / 2 - DISC.x * scale, y: view.height * 0.33 - DISC.y * scale };
+  return { scale: mix(from.scale, to.scale, t), x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
+}
+
 /** Square that holds a chapter's silhouette. */
 export function figureBox({ width, height }) {
   return width < NARROW
@@ -48,7 +59,7 @@ const cornerReach = (x, y, { width, height }) =>
 export function gelAt(p, view, beadCount = 24) {
   const s = sceneAt(p);
   const ending = s.chapter === 5 ? 1 : 0;
-  const fit = logoFit(view, ending);
+  const fit = iconFit(p, view);
   const R = DROP.r * fit.scale;
   const disc = { x: fit.x + DISC.x * fit.scale, y: fit.y + DISC.y * fit.scale, r: DISC.r * fit.scale };
   const figure = figureBox(view);
@@ -69,10 +80,10 @@ export function gelAt(p, view, beadCount = 24) {
   // Taller while it is forced through the rim and while it falls; flat after landing.
   const passing = Math.sin(Math.PI * s.squeeze);
   const falling = Math.sin(Math.PI * s.fall);
-  const landing = span(p, 0.15, 0.165);
-  const jelly = wobble(span(p, 0.152, 0.205));
+  const landing = span(p, 0.15, 0.156);
+  const jelly = wobble(span(p, 0.154, 0.215));
   const tall = 1 + 0.34 * passing + 0.22 * falling;
-  const ry = R * tall * mix(1, 0.34, smooth(landing)) * (1 + 0.7 * jelly);
+  const ry = R * tall * mix(1, 0.36, smooth(landing)) * (1 + 1.1 * jelly);
   const rx = R * R / ry;
 
   let y = mix(homeY, restY, smooth(s.sink));
@@ -89,11 +100,11 @@ export function gelAt(p, view, beadCount = 24) {
   const beads = SPRAY.slice(0, beadCount).map(b => {
     const r = R * b.size * Math.min(1, t * 8) * (1 + 0.5 * wobble(span(t, 0.1, 1)));
     const reach = Math.min(view.width * 0.48, view.height * 0.95);
-    return {
-      x: disc.x + b.side * reach * (1 - (1 - t) ** 2),
-      y: view.height - r * 0.6 - view.height * 0.62 * b.lift * (1 - Math.abs(b.side) * 0.45) * 4 * t * (1 - t),
-      r,
-    };
+    const x = disc.x + b.side * reach * (1 - (1 - t) ** 2);
+    const y = view.height - r * 0.6 - view.height * 0.62 * b.lift * (1 - Math.abs(b.side) * 0.45) * 4 * t * (1 - t);
+    // (tx, ty) is the end of the strand trailing back to the puddle.
+    const cling = (1 - smooth(span(t, 0.08, 0.5))) * 0.92;
+    return { x, y, r, tx: mix(x, disc.x + b.side * rx * 0.8, cling), ty: mix(y, view.height, cling) };
   });
 
   const reach = cornerReach(disc.x, view.height, view) * 1.2;

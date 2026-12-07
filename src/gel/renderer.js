@@ -1,0 +1,152 @@
+import {
+  DataTexture, DataUtils, GLSL3, HalfFloatType, LinearFilter, Mesh, OrthographicCamera,
+  PlaneGeometry, RawShaderMaterial, RGFormat, Scene, Vector2, Vector3, Vector4, WebGLRenderer,
+} from 'three';
+import { sceneAt, span } from '../timeline.js';
+import { distanceField } from './distance.js';
+import { gelAt, iconFit } from './geometry.js';
+import { MAX_DENTS } from './ripple.js';
+import { fragmentShader, MAX_BEADS, vertexShader } from './shader.js';
+
+const QUALITY = {
+  full: { pixelRatio: 2, beads: 24, split: 1 },
+  light: { pixelRatio: 1.25, beads: 10, split: 0 },
+};
+const FIELD = 256;        // distance texture size
+const DRAWN = FIELD * 2;  // artwork is measured at twice that, then averaged down
+
+async function measure(svg, keep) {
+  const copy = svg.cloneNode(true);
+  for (const id of ['figure', 'props']) if (id !== keep) copy.querySelector(`#${id}`)?.remove();
+  if (!copy.querySelector(`#${keep}`)) return null;
+  copy.setAttribute('width', DRAWN);
+  copy.setAttribute('height', DRAWN);
+  const image = new Image();
+  image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = DRAWN;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(image, 0, 0, DRAWN, DRAWN);
+  const { data } = context.getImageData(0, 0, DRAWN, DRAWN);
+  const alpha = new Uint8ClampedArray(DRAWN * DRAWN);
+  for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3];
+  return distanceField(alpha, DRAWN, DRAWN);
+}
+
+/** SVG artwork to a texture: red is distance to #figure, green to #props, in box widths. */
+async function shapeTexture(url) {
+  const pixels = new Uint16Array(FIELD * FIELD * 2).fill(DataUtils.toHalfFloat(4));
+  if (url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Artwork did not load: ${url}`);
+    const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+    const fields = [await measure(svg, 'figure'), await measure(svg, 'props')];
+    fields.forEach((field, channel) => {
+      if (!field) return;
+      for (let y = 0; y < FIELD; y++) for (let x = 0; x < FIELD; x++) {
+        const i = y * 2 * DRAWN + x * 2;
+        const d = (field[i] + field[i + 1] + field[i + DRAWN] + field[i + DRAWN + 1]) / 4;
+        pixels[(y * FIELD + x) * 2 + channel] = DataUtils.toHalfFloat(d / DRAWN);
+      }
+    });
+  }
+  const texture = new DataTexture(pixels, FIELD, FIELD, RGFormat, HalfFloatType);
+  texture.minFilter = texture.magFilter = LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export async function createGel(canvas, { quality = 'full', shapes, onLost, adaptive = true }) {
+  const level = QUALITY[quality];
+  const textures = await Promise.all(
+    ['drop', 'aftermath', 'refills', 'dentist', 'athlete'].map(name => shapeTexture(shapes[name])));
+  const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  const lost = event => { event.preventDefault(); onLost?.(); };
+  canvas.addEventListener('webglcontextlost', lost);
+
+  const value = v => ({ value: v });
+  const uniforms = {
+    uView: value(new Vector2()), uPixelRatio: value(1), uTime: value(0), uGloss: value(0), uHalo: value(0),
+    uSplit: value(level.split), uDisc: value(new Vector3()), uDrop: value(new Vector4()), uDropShape: value(1),
+    uSkin: value(0), uRim: value(0), uBlend: value(1), uUnit: value(1), uOpening: value(1),
+    uPinch: value(new Vector2()), uNeck: value(new Vector4()), uNeckR: value(0),
+    uBeads: value(Array.from({ length: MAX_BEADS }, () => new Vector3())), uTails: value(Array.from({ length: MAX_BEADS }, () => new Vector2())), uBeadCount: value(0),
+    uFlood: value(new Vector4()), uFigure: value(new Vector3()), uChapter: value(0), uMorph: value(0),
+    uDistortion: value(0), uDents: value(Array.from({ length: MAX_DENTS }, () => new Vector4())), uDentCount: value(0),
+    tDrop: value(textures[0]), tOne: value(textures[1]), tTwo: value(textures[2]),
+    tThree: value(textures[3]), tFour: value(textures[4]),
+  };
+  const material = new RawShaderMaterial({ glslVersion: GLSL3, uniforms, vertexShader: `in vec3 position;\n${vertexShader}`, fragmentShader, depthTest: false });
+  const geometry = new PlaneGeometry(2, 2);
+  const mesh = new Mesh(geometry, material);
+  mesh.frustumCulled = false;
+  const scene = new Scene().add(mesh);
+  const camera = new OrthographicCamera();
+
+  let view = { width: 1, height: 1 }, resolution = 1, last = null, frames = 0, spent = 0;
+
+  function applySize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, level.pixelRatio) * resolution;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(view.width, view.height, false);
+    uniforms.uPixelRatio.value = canvas.height / view.height;
+    uniforms.uView.value.set(view.width, view.height);
+  }
+
+  /** Lower the resolution when frames run slow. It never changes what is drawn. */
+  function watchSpeed() {
+    const now = performance.now(), took = last === null ? 0 : now - last;
+    last = now;
+    if (took <= 0 || took > 200) return;
+    spent += took;
+    if (++frames < 45) return;
+    if (spent / frames > 24 && resolution > 0.6) {
+      resolution = Math.max(0.6, resolution * 0.8);
+      applySize();
+    }
+    frames = spent = 0;
+  }
+
+  return {
+    resize(next) { view = { ...next }; applySize(); },
+    render(p, seconds, dents = []) {
+      const s = sceneAt(p), g = gelAt(p, view, level.beads), u = uniforms;
+      const { scale } = iconFit(p, view);
+      u.uTime.value = seconds;
+      // Flat like the printed logo at both ends of the story, glossy in between.
+      u.uGloss.value = s.chapter === 5 ? 1 - s.reform : span(p, 0.015, 0.07);
+      u.uHalo.value = (150 + 120 * s.wordmark) * scale;
+      u.uDisc.value.set(g.disc.x, g.disc.y, g.disc.r);
+      u.uDrop.value.set(g.drop.x, g.drop.y, g.drop.rx, g.drop.ry);
+      u.uDropShape.value = g.dropShape;
+      // The film only exists while the drop is pushing on the rim.
+      u.uSkin.value = p > 0.085 ? g.skin - (1 - span(p, 0.085, 0.105)) * 78 * scale : -1e4;
+      u.uRim.value = g.rim;
+      u.uBlend.value = g.blend;
+      u.uUnit.value = 78 * scale;
+      u.uOpening.value = p < 0.25 ? 1 : 0;
+      u.uPinch.value.set(g.pinch.y, g.pinch.amount);
+      u.uNeckR.value = g.neck ? g.neck.r : 0;
+      if (g.neck) u.uNeck.value.set(g.neck.x0, g.neck.y0, g.neck.x1, g.neck.y1);
+      u.uBeadCount.value = s.impact > 0 ? g.beads.length : 0;
+      g.beads.forEach((b, i) => { u.uBeads.value[i].set(b.x, b.y, b.r); u.uTails.value[i].set(b.tx, b.ty); });
+      u.uFlood.value.set(g.flood.x, g.flood.y, g.flood.r, g.flood.hole);
+      u.uFigure.value.set(g.figure.x, g.figure.y, g.figure.size);
+      u.uChapter.value = s.chapter;
+      u.uMorph.value = s.morph;
+      u.uDistortion.value = s.distortion;
+      u.uDentCount.value = dents.length;
+      dents.forEach((d, i) => u.uDents.value[i].set(d.x, d.y, d.amount, d.age));
+      renderer.render(scene, camera);
+      if (adaptive) watchSpeed();
+    },
+    dispose() {
+      canvas.removeEventListener('webglcontextlost', lost);
+      textures.forEach(t => t.dispose());
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+    },
+  };
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gel lab (development only)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #1E1E1E; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  input { position: fixed; left: 5%; bottom: 8px; width: 90%; }
+  .bare input { display: none; }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<input type="range" min="0" max="1" step="0.0005" value="0" aria-label="Scroll position">
+<script type="module">
+  import { createGel } from './src/gel/renderer.js';
+  import { createRipple } from './src/gel/ripple.js';
+  const art = import.meta.glob('./src/art/*.svg', { query: '?url', import: 'default', eager: true });
+  const shapes = Object.fromEntries(Object.entries(art).map(([path, url]) => [path.match(/(\w+)\.svg$/)[1], url]));
+  const canvas = document.querySelector('canvas'), slider = document.querySelector('input');
+  const gel = await createGel(canvas, { quality: new URLSearchParams(location.search).get('quality') ?? 'full', shapes, adaptive: false });
+  const size = () => gel.resize({ width: innerWidth, height: innerHeight });
+  size();
+  if (location.search.includes('bare')) {
+    document.body.className = 'bare';
+    window.draw = (p, dents = []) => { size(); gel.render(p, 1, dents); return canvas.toDataURL(); };
+  } else {
+    const ripple = createRipple();
+    addEventListener('resize', size);
+    canvas.addEventListener('pointermove', e => ripple.poke(e.clientX, e.clientY, Math.min(1, Math.hypot(e.movementX, e.movementY) / 30)));
+    let before = performance.now();
+    (function frame(now) {
+      ripple.step(Math.max(0, now - before) / 1000); before = now;
+      gel.render(+slider.value, now / 1000, ripple.dents());
+      requestAnimationFrame(frame);
+    })(before);
+  }
+</script>
+</body>
+</html>
