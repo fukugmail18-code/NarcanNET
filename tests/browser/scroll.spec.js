@@ -46,7 +46,7 @@ test('the help link is always there and skips the story', async ({ page }) => {
 test('a finger on the gel still scrolls the page', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
-  await openLive(page, 'http://localhost:5183/');
+  await openLive(page, `${test.info().project.use.baseURL}/`);
   const cdp = await context.newCDPSession(page);
   const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
   await touch('touchStart', { x: 195, y: 600 });

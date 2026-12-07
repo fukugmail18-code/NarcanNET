@@ -1,6 +1,7 @@
 import { iconFit, logoFit } from './gel/geometry.js';
 import { beatPoints } from './heartbeat.js';
 import { span } from './timeline.js';
+import { splitWords, wordsShown } from './words.js';
 
 const SHOWN = { 1: [0.25, 0.42], 2: [0.42, 0.58], 3: [0.58, 0.75], 4: [0.75, 0.90] };
 const PULSE_HEIGHT = 44;
@@ -19,6 +20,8 @@ export function createStory(root) {
   const logo = $('#logo'), icon = $('#icon'), trim = $('#trim'), beat = $('#beat'), wordmark = $('#wordmark');
   const pulse = $('#pulse'), done = $('#pulse .done'), ahead = $('#pulse .ahead'), cue = $('.cue');
   const copies = [...root.querySelectorAll('[data-chapter-copy]')].map(e => [Number(e.dataset.chapterCopy), e]);
+  // Chapter headlines arrive word by word over the first 40% of their chapter.
+  const headlines = copies.filter(([n]) => SHOWN[n]).map(([n, e]) => [n, splitWords(e.querySelector('h2'))]);
   const beatShape = beat.getAttribute('points').split(' ').map(pair => pair.split(',').map(Number));
   const viewBox = logo.getAttribute('viewBox');
   logo.removeAttribute('viewBox');
@@ -74,6 +77,13 @@ export function createStory(root) {
         // Faded, never hidden: screen readers can read the whole story at any time.
         element.classList.toggle('shown', opacity > 0.5);
       }
+      for (const [n, words] of headlines) {
+        const [from, to] = SHOWN[n];
+        wordsShown(span(p, from, from + 0.4 * (to - from)), words.length).forEach((o, i) => {
+          words[i].style.opacity = o;
+          words[i].style.transform = `translateY(${((1 - o) * 0.35).toFixed(3)}em)`;
+        });
+      }
     },
     /** Give the page back to the still version. */
     release() {
@@ -81,6 +91,7 @@ export function createStory(root) {
       beat.setAttribute('points', list(beatShape));
       beat.setAttribute('stroke-width', 10);
       for (const [, e] of copies) e.classList.remove('shown');
+      for (const [, words] of headlines) for (const w of words) w.removeAttribute('style');
       for (const e of [icon, wordmark]) e.removeAttribute('transform');
       for (const e of [trim, beat, wordmark, cue, pulse, done, ...copies.map(c => c[1])]) e.removeAttribute('style');
     },

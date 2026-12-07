@@ -16,6 +16,9 @@
 .chapter .copy > * + * { margin-top: 0.9em; }
 .chapter .copy > p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); max-width: 30ch; text-wrap: pretty; }
 .chapter .when { font-weight: 700; color: var(--orange); }
+.chapter .word { display: inline-block; }
+.chapter blockquote { margin: 0; padding-left: 0.9em; border-left: 4px solid var(--orange); max-width: 34ch; }
+.chapter blockquote p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-style: italic; text-wrap: pretty; }
 .chapter .when + h2 { margin-top: 0.2em; }
 [data-chapter-copy="1"] .when { color: var(--lime); }
 [data-chapter-copy="2"] { background: color-mix(in srgb, var(--ember) 24%, var(--ink)); }

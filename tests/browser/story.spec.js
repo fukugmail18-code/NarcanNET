@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 import { goTo, openLive } from './helpers.js';
 
 const CHAPTERS = [
-  [0.33, 1, 'This is where people look away.'],
-  [0.50, 2, 'First it stopped the pain. Then it stopped the sickness.'],
-  [0.66, 3, 'A toothache. A signature. 60 Vicodin.'],
-  [0.82, 4, 'Before all of it, there was practice.'],
+  [0.33, 1, 'The call comes at 2 a.m. You already know.'],
+  [0.50, 2, 'One bottle became two. Two became the street.'],
+  [0.66, 3, 'Seventeen. A toothache. Sixty Vicodin, no questions asked.'],
+  [0.82, 4, 'Strong. Fast. Seventeen. Nobody saw it coming, least of all him.'],
   [0.98, 5, "It doesn't start on the street. It starts with one prescription."],
 ];
 

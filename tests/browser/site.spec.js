@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 import { goTo, openLive } from './helpers.js';
 
 const HEADLINES = [
-  'This is where people look away.', 'First it stopped the pain. Then it stopped the sickness.',
-  'A toothache. A signature. 60 Vicodin.', 'Before all of it, there was practice.',
+  'The call comes at 2 a.m. You already know.', 'One bottle became two. Two became the street.',
+  'Seventeen. A toothache. Sixty Vicodin, no questions asked.', 'Strong. Fast. Seventeen. Nobody saw it coming, least of all him.',
   "It doesn't start on the street. It starts with one prescription.",
 ];
 
@@ -23,7 +23,7 @@ async function expectStill(page) {
 
 test('less motion: the still version', async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  await page.goto('http://localhost:5183/');
+  await page.goto(`${test.info().project.use.baseURL}/`);
   await page.waitForLoadState('networkidle');
   await expectStill(page);
   await page.close();
@@ -31,7 +31,7 @@ test('less motion: the still version', async ({ browser }) => {
 
 test('no script: the still version', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto('http://localhost:5183/');
+  await page.goto(`${test.info().project.use.baseURL}/`);
   for (const text of HEADLINES) await expect(page.getByRole('heading', { name: text })).toBeVisible();
   await expect(page.getByText('988 Suicide & Crisis Lifeline')).toBeVisible();
   await page.close();
@@ -47,8 +47,8 @@ test('graphics lost mid-story: the still version, at the same chapter', async ({
 });
 
 test('artwork that fails to load: the still version', async ({ page }) => {
-  await page.route('**/athlete.svg?url*', r => r.abort());
-  await page.route('**/athlete.svg', r => r.request().resourceType() === 'fetch' ? r.abort() : r.continue());
+  // Built file names carry a hash: athlete-XXXX.svg.
+  await page.route(/athlete[^/]*\.svg/, r => r.request().resourceType() === 'fetch' ? r.abort() : r.continue());
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   await expect(page.locator('html')).not.toHaveClass(/live/);
@@ -98,7 +98,7 @@ test('every working control can be reached by keyboard and shows focus', async (
 
 test('nothing is requested from anyone else', async ({ page }) => {
   const outside = [];
-  page.on('request', r => { if (!/^(data|blob):/.test(r.url()) && new URL(r.url()).host !== 'localhost:5183') outside.push(r.url()); });
+  page.on('request', r => { if (!/^(data|blob):/.test(r.url()) && new URL(r.url()).origin !== new URL(test.info().project.use.baseURL).origin) outside.push(r.url()); });
   await openLive(page);
   await goTo(page, 1);
   expect(outside).toEqual([]);
