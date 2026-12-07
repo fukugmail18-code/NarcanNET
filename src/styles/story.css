@@ -57,7 +57,7 @@
 .live .ending { inset: auto 0 9vh; top: auto; width: auto; padding-inline: 20px; transform: none; }
 .live .ending h2 { font-size: clamp(1.5rem, min(4.4vw, 7.4vh), 4.5rem); }
 /* The re-formed logo already carries the motto. */
-.live .motto { display: none; }
+.live .ending .motto { display: none; }
 .live .ending .button { pointer-events: auto; }
 
 @media (max-width: 699px) {

@@ -3,9 +3,11 @@ import athlete from './art/athlete.svg?url';
 import dentist from './art/dentist.svg?url';
 import drop from './art/drop.svg?url';
 import refills from './art/refills.svg?url';
+import { setupCampaign } from './campaign.js';
 import { createGel } from './gel/renderer.js';
 import { createRipple } from './gel/ripple.js';
 import { startScroll } from './scroll.js';
+import { settings } from './settings.js';
 import { createStory } from './story.js';
 import { sceneAt } from './timeline.js';
 
@@ -47,4 +49,5 @@ async function startLive(quality) {
   return scroll;
 }
 
+setupCampaign(document, settings);
 startLive('full');

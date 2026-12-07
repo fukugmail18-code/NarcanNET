@@ -95,8 +95,110 @@
     </div>
   </section>
 
-  <section id="help" tabindex="-1"><h2>Keep the Pulse</h2></section>
+  <section id="what">
+    <div class="wrap what">
+      <div>
+        <h2>Be the closest person with Narcan.</h2>
+        <p class="lead">NarcanNet will be a network of N.U.R.S.E. volunteers. It stands for Narcan Urgent Response System Educator. You sign up, you carry Narcan, and when someone nearby overdoses, you may be the one who can reach them first.</p>
+      </div>
+      <p class="acrostic" aria-hidden="true"><span><b>N</b>arcan</span><span><b>U</b>rgent</span><span><b>R</b>esponse</span><span><b>S</b>ystem</span><span><b>E</b>ducator</span></p>
+      <ul class="promises">
+        <li><h3>Carry it</h3><p>Keep Narcan in your bag, at home or in your car.</p></li>
+        <li><h3>Go if you can</h3><p>If you're the closest and you're able, you respond.</p></li>
+        <li><h3>Hand it off if you can't</h3><p>Pass your Narcan to a volunteer who can get there.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>When a bracelet senses trouble</h2>
+      <p class="lead"><span class="planned">Planned</span> Someone you love wears a bracelet that reads heart rate and oxygen. This is what we're building it to do.</p>
+      <ol class="steps">
+        <li>The bracelet notices dangerous changes in heart rate or oxygen.</li>
+        <li>Our AI tries to reach the wearer.</li>
+        <li>No answer? 911 and the two closest N.U.R.S.E. volunteers are alerted together.</li>
+        <li>Then their sponsor and family.</li>
+      </ol>
+      <p class="privacy">We're designing the network around public and private keys, so only the right people can read an alert.</p>
+      <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+    </div>
+  </section>
+
+  <section id="help" tabindex="-1">
+    <div class="wrap give">
+      <div>
+        <h2>Keep the Pulse</h2>
+        <p class="lead">Volunteers carry the Narcan. You keep the network awake.</p>
+        <p>Your gift goes to the part nobody sees: building the network, testing it, fixing it, and keeping it running day and night. Give before we launch and you're a Founding Donor.</p>
+      </div>
+      <div id="giving">
+        <fieldset class="choice">
+          <legend>How often</legend>
+          <label><input type="radio" name="frequency" value="monthly" checked><span>Monthly</span></label>
+          <label><input type="radio" name="frequency" value="once"><span>One time</span></label>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>How much</legend>
+          <div id="amounts"></div>
+        </fieldset>
+        <button class="button" id="donate" type="button" disabled>Opening soon</button>
+        <p class="small">Gifts will be handled by a donation provider. Card details never touch this site.</p>
+      </div>
+    </div>
+
+    <div class="wrap join">
+      <section id="nurse" aria-labelledby="nurse-title">
+        <h3 id="nurse-title">Become a N.U.R.S.E.</h3>
+        <p>Narcan Urgent Response System Educator. Put your name down now, and we'll write when training and signups open.</p>
+        <form id="nurse-form">
+          <fieldset disabled>
+            <legend class="hidden-text">Your details</legend>
+            <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+            <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}" title="Five digits" required></label>
+            <div class="roles" role="radiogroup" aria-label="How you can help">
+              <label><input type="radio" name="role" value="respond" required> I can respond</label>
+              <label><input type="radio" name="role" value="handoff"> I can hand off my Narcan</label>
+              <label><input type="radio" name="role" value="both"> Both</label>
+            </div>
+          </fieldset>
+          <p class="small soon">Signups aren't open yet.</p>
+          <button class="button" type="submit" disabled>Opening soon</button>
+          <p role="status"></p>
+        </form>
+      </section>
+
+      <section id="bracelet" aria-labelledby="bracelet-title">
+        <h3 id="bracelet-title">Sponsor someone you love</h3>
+        <p>They choose to wear it. You help make it possible. Join the waitlist, and we'll write when bracelets are ready.</p>
+        <form id="bracelet-form">
+          <fieldset disabled>
+            <legend class="hidden-text">Your details</legend>
+            <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          </fieldset>
+          <p class="small soon">The waitlist isn't open yet.</p>
+          <button class="button" type="submit" disabled>Opening soon</button>
+          <p role="status"></p>
+        </form>
+        <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+      </section>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+    <ul>
+      <li><a href="tel:988">988 Suicide &amp; Crisis Lifeline: call or text 988</a></li>
+      <li><a href="tel:+18006624357">SAMHSA National Helpline: 1-800-662-4357</a></li>
+    </ul>
+    <p><button class="plain" id="share" type="button" hidden>Share this story</button> <span id="share-status" role="status"></span></p>
+    <p class="small motto">ONE SPRAY • AT A TIME</p>
+  </div>
+</footer>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
