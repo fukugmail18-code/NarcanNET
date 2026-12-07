@@ -1,0 +1,83 @@
+/* The sections between the story and the campaign: The Count, Why I started, The Network.
+   Still version: everything shown in order. Moving version (.live): each .scrub holds a sticky stage. */
+
+:root {
+  --rust: #D54715;
+  --cinder: #8A1A08;
+  --flame: #FFF4E0;
+}
+
+/* The Count: the dead, year by year. */
+#count { position: relative; background: var(--ink); color: var(--flame); }
+.count-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(16px, 2.4vh, 32px);
+  max-width: 1280px; margin-inline: auto; padding: clamp(72px, 9vw, 128px) var(--gutter) clamp(40px, 5vw, 72px);
+}
+.count-head .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); font-size: 0.9375rem; }
+.count-head h2 { margin-top: 0.15em; font-size: clamp(2.5rem, 6.4vw, 5.75rem); }
+.tally { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.5em; }
+.tally-number {
+  font: 900 clamp(3rem, 10.5vw, 9.5rem)/0.9 'Noto Sans', var(--display); letter-spacing: -0.04em;
+  color: var(--orange); font-variant-numeric: tabular-nums;
+}
+.tally-label { max-width: 18ch; font: 700 clamp(1.125rem, 1.8vw, 1.5rem)/1.2 var(--text); }
+
+.chart { margin: 0; }
+.chart-svg { display: block; width: 100%; height: auto; max-height: 46vh; }
+.chart-svg .bar { fill: var(--orange); transform-box: fill-box; transform-origin: 50% 100%; }
+.chart-svg .bar.provisional { fill: url(#estimate); }
+.chart-svg .ground-line { stroke: var(--flame); stroke-opacity: 0.4; stroke-width: 2; }
+.chart-svg .year { fill: var(--flame); font: 700 22px var(--text); text-anchor: middle; }
+.chart-svg .callout { fill: var(--flame); font: 900 26px 'Noto Sans', sans-serif; text-anchor: middle; }
+.chart figcaption { margin-top: 8px; font-size: 0.9375rem; opacity: 0.8; }
+
+.count-end { display: grid; gap: 20px; max-width: 60ch; }
+.year-line { font: 700 clamp(1.375rem, 2.6vw, 2.25rem)/1.2 var(--display); }
+.year-line strong { color: var(--orange); }
+#count blockquote { margin: 0; padding-left: 20px; border-left: 4px solid var(--orange); font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+#count blockquote footer { margin-top: 10px; background: none; font-size: 0.9375rem; opacity: 0.85; }
+
+.count-notes { padding-top: clamp(40px, 6vw, 88px); }
+.count-notes h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+.minimum { max-width: 60ch; margin: 20px 0 32px; padding-left: 1.2em; }
+.minimum li + li { margin-top: 8px; }
+.every-year summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.every-year table { border-collapse: collapse; margin: 8px 0 32px; font-variant-numeric: tabular-nums; }
+.every-year th, .every-year td { padding: 6px 24px 6px 0; text-align: left; border-bottom: 1px solid rgb(255 244 224 / 0.2); }
+.count-notes h4 { margin: 0 0 8px; font: 800 1.25rem var(--display); }
+.sources { margin: 0; padding-left: 1.2em; font-size: 0.9375rem; }
+
+/* Moving version: the stage holds still while the years fill in. At the end the closing words
+   take the chart's place, over the dimmed bars, so the stage always fits one screen. */
+.live #count .scrub { height: 300vh; }
+.live #count .count-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: 'head' 'tally' 'chart'; padding-block: clamp(64px, 9vh, 96px) clamp(20px, 4vh, 48px);
+}
+.live #count .count-head { grid-area: head; }
+.live #count .tally { grid-area: tally; }
+.live #count .chart, .live #count .count-end { grid-area: chart; min-height: 0; }
+.live #count .chart { display: flex; flex-direction: column; justify-content: center; }
+.live #count .chart-svg { max-height: 100%; min-height: 0; flex: 0 1 auto; }
+.live #count .count-end { align-self: center; opacity: 0; }
+.live #count .chart-svg .bar { transform: scaleY(0); }
+.live #count .chart-svg .callout { opacity: 0; }
+
+@media (max-width: 720px) {
+  .chart-svg .year { font-size: 30px; }
+  .chart-svg .callout { font-size: 34px; }
+}
+
+/* Short landscape phones: number on the left, chart and closing words on the right. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .live #count .count-stage {
+    grid-template-columns: 1fr 1.2fr; grid-template-rows: auto 1fr; grid-template-areas: 'head chart' 'tally chart';
+    gap: 8px 32px; padding-block: 56px 16px;
+  }
+  .live #count .tally { align-self: start; }
+  .tally-number { font-size: clamp(2.5rem, 12vh, 4rem); }
+  .count-head h2 { font-size: 2rem; }
+  .year-line { font-size: 1.125rem; }
+  #count blockquote { font-size: 0.875rem; }
+  #count blockquote footer { font-size: 0.8125rem; }
+}

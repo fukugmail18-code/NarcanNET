@@ -9,6 +9,7 @@ import { createGel } from './gel/renderer.js';
 import { gelAt } from './gel/geometry.js';
 import { createRipple } from './gel/ripple.js';
 import { startScroll } from './scroll.js';
+import { startSections } from './sections.js';
 import { createStory } from './story.js';
 import { sceneAt } from './timeline.js';
 
@@ -90,6 +91,8 @@ function enter(root, gel, fluid, quality, undo, returning) {
     element: root, returning, at: CHAPTER_MIDDLE[reading?.dataset.chapterCopy], onProgress: next => { p = next; },
   });
   undo.push(() => scroll.stop());
+  const sections = startSections(document);
+  undo.push(() => sections.stop());
   if (!scroll.restored && reading && !root.contains(reading)) window.scrollBy(0, reading.getBoundingClientRect().top - offset);
 
   let view = size();

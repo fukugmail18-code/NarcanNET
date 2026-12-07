@@ -1,5 +1,20 @@
 import { defineConfig } from 'vite';
+import { chartMarkup, formatCount, sourcesMarkup, tableMarkup } from './src/count.js';
+import { DEATHS, SOURCES, totalDeaths } from './src/data/overdose.js';
 import { settings } from './src/settings.js';
+
+/** The Count's chart, table and figures come from one data file, and are in the page even without script. */
+const countMarkup = {
+  name: 'count-markup',
+  transformIndexHtml(html) {
+    return html
+      .replace('<!-- count:total -->', formatCount(totalDeaths()))
+      .replace('<!-- count:last -->', `${formatCount(DEATHS.at(-1).deaths)}.`)
+      .replace('<!-- count:chart -->', chartMarkup(DEATHS))
+      .replace('<!-- count:table -->', tableMarkup(DEATHS))
+      .replace('<!-- count:sources -->', sourcesMarkup(SOURCES));
+  },
+};
 
 /** Link previews need full addresses, so these tags wait for settings.siteUrl. */
 const shareTags = {
@@ -17,7 +32,7 @@ const shareTags = {
 
 export default defineConfig({
   base: './',
-  plugins: [shareTags],
+  plugins: [countMarkup, shareTags],
   build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
   test: { include: ['tests/unit/**/*.test.js'], globals: true, environment: 'jsdom' },
 });
