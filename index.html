@@ -3,8 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NarcanNet</title>
+<title>NarcanNet: one spray at a time</title>
+<meta name="description" content="NarcanNet is a volunteer overdose-response network in the making. Help us launch.">
+<meta name="theme-color" content="#1E1E1E">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/styles/tokens.css">
+<link rel="stylesheet" href="/src/styles/story.css">
+<link rel="stylesheet" href="/src/styles/campaign.css">
 </head>
-<body></body>
+<body>
+<a class="help-link" href="#help">Help us launch</a>
+
+<main>
+  <section id="story" aria-label="One story, told backward" data-chapter="0" data-progress="0">
+    <div class="stage">
+      <canvas id="gel" aria-hidden="true"></canvas>
+
+      <header class="opening">
+        <h1 class="hidden-text">NarcanNet. One spray at a time.</h1>
+        <svg id="logo" viewBox="0 0 1500 560" aria-hidden="true">
+          <defs>
+            <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF4F00"/><stop offset="1" stop-color="#D54715"/>
+            </linearGradient>
+          </defs>
+          <g id="icon">
+            <circle id="halo" cx="285" cy="280" r="270" fill="#FF5A00" fill-opacity="0.8"/>
+            <g transform="translate(-20,-20)">
+              <circle id="disc" cx="300" cy="300" r="150" fill="url(#orange)"/>
+              <g id="trim">
+                <circle cx="300" cy="300" r="138" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+                <circle cx="362" cy="214" r="8" fill="#FFFFFF"/>
+                <circle cx="384" cy="194" r="6" fill="#FFFFFF" fill-opacity="0.85"/>
+                <circle cx="401" cy="176" r="4.5" fill="#FFFFFF" fill-opacity="0.65"/>
+              </g>
+              <path id="drop" d="M300,180 C300,180 222,276 222,328 A78,78 0 0 0 378,328 C378,276 300,180 300,180 Z" fill="#DAF1CA"/>
+            </g>
+          </g>
+          <polyline id="beat" points="218,314 244,314 256,280 272,348 288,268 301,330 310,314 342,314" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="wordmark">
+            <text class="mark" x="490" y="300" font-size="130" letter-spacing="4"><tspan fill="#DAF1CA">NARCAN</tspan><tspan fill="url(#orange)">NET</tspan></text>
+            <rect x="496" y="338" width="90" height="6" rx="3" fill="url(#orange)"/>
+            <path d="M598 341 H1388" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+            <text class="tag" x="494" y="410" font-size="36" letter-spacing="14" fill="#FFFFFF">ONE SPRAY <tspan fill="#FF4F00">•</tspan> AT A TIME</text>
+          </g>
+        </svg>
+        <p class="cue" aria-hidden="true">Scroll to let it fall</p>
+      </header>
+
+      <article class="chapter" data-chapter-copy="1">
+        <img src="/src/art/aftermath.svg" alt="A person slumped on the ground beneath a streetlight, a backpack beside them." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Now</p>
+          <h2>This is where people look away.</h2>
+          <p>Someone's kid. Someone's teammate. Still here, barely.</p>
+        </div>
+      </article>
+      <article class="chapter" data-chapter-copy="2">
+        <img src="/src/art/refills.svg" alt="A person hunched on the edge of a bed, head in hand, beside empty pill bottles and a phone full of missed calls." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Before that</p>
+          <h2>First it stopped the pain. Then it stopped the sickness.</h2>
+          <p>The refills ran out. The need didn't.</p>
+        </div>
+      </article>
+      <article class="chapter" data-chapter-copy="3">
+        <img src="/src/art/dentist.svg" alt="A patient lying back in a dental chair under a lamp, with a prescription for 60 pills." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Before that</p>
+          <h2>A toothache. A signature. 60 Vicodin.</h2>
+          <p>Nobody in the room thought this was the beginning.</p>
+        </div>
+      </article>
+      <article class="chapter" data-chapter-copy="4">
+        <img src="/src/art/athlete.svg" alt="A young athlete running in full stride in front of the sun." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Where it began</p>
+          <h2>Before all of it, there was practice.</h2>
+          <p>Good grades. Good knees. No warning signs.</p>
+        </div>
+      </article>
+      <article class="chapter ending" data-chapter-copy="5">
+        <div class="copy">
+          <h2>It doesn't start on the street. It starts with one prescription.</h2>
+          <p class="motto">ONE SPRAY • AT A TIME</p>
+          <a class="button" href="#help">Help us launch</a>
+        </div>
+      </article>
+
+      <svg id="pulse" aria-hidden="true"><polyline class="ahead"/><polyline class="done"/></svg>
+    </div>
+  </section>
+
+  <section id="help" tabindex="-1"><h2>Keep the Pulse</h2></section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>

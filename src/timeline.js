@@ -30,7 +30,7 @@ export function sceneAt(progress) {
   const chapter = STARTS.filter(start => p >= start).length;
   const next = STARTS[chapter];
   return {
-    wordmark: 1 - span(p, 0.01, 0.05),
+    wordmark: 1 - span(p, 0.008, 0.03),
     sink: span(p, 0.05, 0.10),
     squeeze: span(p, 0.10, 0.135),
     fall: span(p, 0.135, 0.15),

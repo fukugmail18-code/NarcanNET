@@ -1,0 +1,41 @@
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+@import '@fontsource/noto-sans/latin-600.css';
+@import '@fontsource/noto-sans/latin-900.css';
+
+:root {
+  --orange: #FF4F00;
+  --ember: #D54715;
+  --lime: #DAF1CA;
+  --ink: #0A0A0A;
+  --ground: #1E1E1E;
+  --display: 'Bricolage Grotesque Variable', sans-serif;
+  --text: 'Atkinson Hyperlegible', sans-serif;
+  --gutter: clamp(20px, 6vw, 104px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--lime); font: 400 1.125rem/1.55 var(--text); }
+h1, h2, h3, p { margin: 0; }
+h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
+
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px;
+  border: 0; border-radius: 999px; background: var(--orange); color: var(--ink);
+  font: 700 1.125rem/1.2 var(--text); text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--lime); }
+.button:disabled { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; cursor: not-allowed; }
+
+.help-link {
+  position: fixed; z-index: 10; top: 16px; right: 16px; display: inline-flex; align-items: center; min-height: 44px;
+  padding: 8px 20px; border: 2px solid var(--lime); border-radius: 999px; background: var(--ink); color: var(--lime);
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+}
+.help-link:hover { background: var(--lime); color: var(--ink); }

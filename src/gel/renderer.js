@@ -34,6 +34,20 @@ async function measure(svg, keep) {
   return distanceField(alpha, DRAWN, DRAWN);
 }
 
+/** Average down to texture size, then soften: pixel steps would show up as ridges in the gloss. */
+function settle(field) {
+  let out = new Float32Array(FIELD * FIELD);
+  for (let y = 0; y < FIELD; y++) for (let x = 0; x < FIELD; x++) {
+    const i = y * 2 * DRAWN + x * 2;
+    out[y * FIELD + x] = (field[i] + field[i + 1] + field[i + DRAWN] + field[i + DRAWN + 1]) / 4 / DRAWN;
+  }
+  for (const step of [1, FIELD, 1, FIELD]) {
+    const from = out;
+    out = from.map((d, i) => ((from[i - step] ?? d) + 2 * d + (from[i + step] ?? d)) / 4);
+  }
+  return out;
+}
+
 /** SVG artwork to a texture: red is distance to #figure, green to #props, in box widths. */
 async function shapeTexture(url) {
   const pixels = new Uint16Array(FIELD * FIELD * 2).fill(DataUtils.toHalfFloat(4));
@@ -44,11 +58,7 @@ async function shapeTexture(url) {
     const fields = [await measure(svg, 'figure'), await measure(svg, 'props')];
     fields.forEach((field, channel) => {
       if (!field) return;
-      for (let y = 0; y < FIELD; y++) for (let x = 0; x < FIELD; x++) {
-        const i = y * 2 * DRAWN + x * 2;
-        const d = (field[i] + field[i + 1] + field[i + DRAWN] + field[i + DRAWN + 1]) / 4;
-        pixels[(y * FIELD + x) * 2 + channel] = DataUtils.toHalfFloat(d / DRAWN);
-      }
+      settle(field).forEach((d, i) => { pixels[i * 2 + channel] = DataUtils.toHalfFloat(d); });
     });
   }
   const texture = new DataTexture(pixels, FIELD, FIELD, RGFormat, HalfFloatType);

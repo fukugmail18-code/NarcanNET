@@ -207,11 +207,13 @@ vec2 worldField(vec2 p) {
   } else {
     // Strands are pulled upward, like film running backward.
     float pull = sin(3.14159 * uMorph);
-    float strand = noise(vec2(p.x / uFigure.z * 9.0, float(c) * 7.0));
+    float strand = noise(vec2(p.x / uFigure.z * 5.0, float(c) * 7.0));
     vec2 q = p + vec2(0.0, pull * uFigure.z * (0.05 + 0.34 * strand));
     vec2 r = p - vec2(0.0, (1.0 - uMorph) * pull * uFigure.z * 0.2 * strand);
-    d = mix(chapterShape(c, q), chapterShape(c + 1, r), smoothstep(0.0, 1.0, uMorph));
-    d.x -= pull * uFigure.z * 0.035;
+    vec2 from = chapterShape(c, q), to = chapterShape(c + 1, r);
+    d.x = mix(from.x, to.x, smoothstep(0.0, 1.0, uMorph)) - pull * uFigure.z * 0.045;
+    // Props melt away before the next ones swell up; blending them would leave shards.
+    d.y = min(from.y + uFigure.z * 0.36 * smoothstep(0.0, 0.5, uMorph), to.y + uFigure.z * 0.36 * smoothstep(1.0, 0.5, uMorph));
   }
   return d + dentAt(p) * 6.0;
 }
@@ -221,6 +223,7 @@ vec3 world(vec2 p) {
   vec3 b0, f0, p0, b1, f1, p1;
   palette(c, b0, f0, p0);
   vec3 back = backdrop(c, b0, p), edge = ORANGE;
+  if (c == 4) back = mix(back, backdrop(5, b0, p), smoothstep(0.0, 1.0, uMorph));
 
   if (uMorph > 0.0 && c < 4) {
     palette(next, b1, f1, p1);
@@ -234,7 +237,7 @@ vec3 world(vec2 p) {
     p0 = mix(p0, p1, k);
   }
 
-  float o = 2.5;
+  float o = max(2.5, uFigure.z / 190.0);
   vec2 d = worldField(p), dx = worldField(p + vec2(o, 0)), dy = worldField(p + vec2(0, o));
   float bevel = uFigure.z * 0.035;
   float gloss = uChapter == 5 ? uGloss : 1.0;

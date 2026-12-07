@@ -21,8 +21,8 @@ export function logoFit({ width, height }, ending = 0) {
 /** Where the icon sits: on the logo at first, then center stage, then on the closing logo. */
 export function iconFit(p, view) {
   const { chapter } = sceneAt(p);
-  if (chapter === 5) return logoFit(view, 1);
-  const from = logoFit(view), t = smooth(span(p, 0.012, 0.05));
+  if (chapter >= 4) return logoFit(view, 1);
+  const from = logoFit(view), t = smooth(span(p, 0.02, 0.05));
   if (t === 0) return from;
   const scale = Math.min(0.22 * view.height, 0.3 * view.width) / DISC.r;
   const to = { scale, x: view.width / 2 - DISC.x * scale, y: view.height * 0.33 - DISC.y * scale };
@@ -58,13 +58,13 @@ const cornerReach = (x, y, { width, height }) =>
 /** Every gel shape on screen, in CSS pixels, for one scroll position. */
 export function gelAt(p, view, beadCount = 24) {
   const s = sceneAt(p);
-  const ending = s.chapter === 5 ? 1 : 0;
   const fit = iconFit(p, view);
   const R = DROP.r * fit.scale;
   const disc = { x: fit.x + DISC.x * fit.scale, y: fit.y + DISC.y * fit.scale, r: DISC.r * fit.scale };
   const figure = figureBox(view);
 
-  if (ending) {
+  // From chapter 4 the disc is the whole orange world; the ending shrinks it into the logo.
+  if (s.chapter >= 4) {
     const t = smooth(s.reform);
     disc.r = mix(cornerReach(disc.x, disc.y, view) * 1.15, disc.r, t);
     figure.x = mix(figure.x, disc.x, t);
