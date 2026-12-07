@@ -107,3 +107,21 @@ test('nothing is requested from anyone else', async ({ page }) => {
   await goTo(page, 1);
   expect(outside).toEqual([]);
 });
+
+test('right after where the gift goes, the promise to keep it free stands out big and bold', async ({ page }) => {
+  await page.goto('/');
+  const promise = page.locator('#help .free-forever');
+  await expect(promise).toContainText('We have to keep it free.');
+  await expect(promise).toContainText('for as long as they need, free of charge!');
+  await expect(promise).toContainText('You can thank my brothers for that when you see them');
+  // It follows the paragraph about what a gift pays for.
+  const follows = await page.evaluate(() => {
+    const gift = [...document.querySelectorAll('#help p')].find(p => p.textContent.startsWith('Your gift goes'));
+    return Boolean(gift.compareDocumentPosition(document.querySelector('.free-forever')) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(follows).toBe(true);
+  await promise.scrollIntoViewIfNeeded();
+  await expect(promise.locator('.free-shout')).toHaveCSS('font-weight', '900');
+  expect(parseFloat(await promise.locator('.free-shout').evaluate(e => getComputedStyle(e).fontSize))).toBeGreaterThan(40);
+  await expect(promise.locator('.free-shout')).toHaveCSS('text-transform', 'uppercase');
+});
