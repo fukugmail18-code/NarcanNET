@@ -44,6 +44,8 @@ test('graphics lost mid-story: the still version, at the same chapter', async ({
   await expect(page.locator('html')).not.toHaveClass(/live/);
   await expect(page.locator('[data-chapter-copy="3"]')).toBeInViewport();
   await expectStill(page);
+  // The maps carry on in the still version, with the whole planned network drawn.
+  await expect.poll(() => page.locator('#network').evaluate(s => +s.dataset.lit)).toBe(44);
 });
 
 test('artwork that fails to load: the still version', async ({ page }) => {
@@ -82,7 +84,8 @@ for (const width of [320, 768, 1280, 1920]) for (const reducedMotion of ['reduce
 test('every working control can be reached by keyboard and shows focus', async ({ page }) => {
   await openLive(page);
   const seen = [];
-  for (let i = 0; i < 14; i++) {
+  // The Count, Why and The Network add their own links and map controls before the campaign.
+  for (let i = 0; i < 28; i++) {
     await page.keyboard.press('Tab');
     const hit = await page.evaluate(() => {
       const e = document.activeElement;

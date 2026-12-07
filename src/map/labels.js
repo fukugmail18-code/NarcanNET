@@ -26,7 +26,8 @@ function boxes(x, y, width, size) {
     { align: 'center', tx: x, ty: y + GAP + half, box: [x - width / 2, y + GAP, x + width / 2, y + GAP + 2 * half] },
   ];
 }
-const hits = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+// Town names keep a little air around them, so a zoomed-in map still reads.
+const hits = (a, b, air) => a[0] < b[2] + air && b[0] < a[2] + air && a[1] < b[3] + air && b[1] < a[3] + air;
 
 /**
  * Labels for zoom t = { k, x, y } in view { width, height }: Philadelphia first, then by rank, each placed
@@ -42,7 +43,7 @@ export function visibleLabels(places, t, view, project) {
     if (x < 0 || y < 0 || x > view.width || y > view.height) continue;
     const size = sizeFor(place), width = place.name.length * size * 0.56;
     const spot = boxes(x, y, width, size).find(({ box }) =>
-      box[0] >= 0 && box[1] >= 0 && box[2] <= view.width && box[3] <= view.height && !placed.some(p => hits(p.box, box)));
+      box[0] >= 0 && box[1] >= 0 && box[2] <= view.width && box[3] <= view.height && !placed.some(p => hits(p.box, box, place.rank >= TOWN_RANK ? 5 : 0)));
     if (spot) placed.push({ name: place.name, x, y, size, rank: place.rank, ...spot });
   }
   return placed;

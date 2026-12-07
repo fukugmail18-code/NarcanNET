@@ -127,3 +127,58 @@
   .family { font-size: 0.875rem; gap: 6px; }
   .family-weight { font-size: 1.0625rem; }
 }
+
+/* The Network: two maps of the Americas, side by side. */
+#network { background: var(--ink); color: var(--flame); }
+.network-stage {
+  display: grid; grid-template-rows: auto auto auto; gap: clamp(14px, 2vh, 24px);
+  max-width: 1440px; margin-inline: auto; padding: clamp(72px, 9vw, 128px) var(--gutter) clamp(32px, 4vw, 56px);
+}
+.network-head h2 { margin-top: 0.15em; font-size: clamp(2rem, 4.6vw, 4rem); max-width: 22ch; }
+.maps { display: grid; grid-template-columns: 1fr; gap: clamp(16px, 2.4vw, 32px); min-height: 0; }
+.map { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; margin: 0; min-height: 0; }
+.map figcaption { font: 800 clamp(1rem, 1.5vw, 1.25rem)/1.2 var(--display); }
+.map-right figcaption { color: var(--orange); }
+.map-frame { position: relative; min-height: 0; height: clamp(320px, 62vh, 760px); overflow: hidden; border-radius: 18px; background: #0A0A0A; box-shadow: inset 0 0 0 1px rgb(200 220 255 / 0.12); }
+.map-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.map-frame.exploring canvas { touch-action: none; cursor: grab; }
+.map-frame.exploring { box-shadow: inset 0 0 0 2px var(--orange); }
+.map-controls { position: absolute; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: calc(100% - 20px); }
+.map-button {
+  min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid rgb(255 244 224 / 0.35); border-radius: 999px;
+  background: rgb(10 10 10 / 0.82); color: var(--flame); font: 700 1rem/1 var(--text); cursor: pointer;
+}
+.map-button[data-action="in"], .map-button[data-action="out"] { padding: 0; font-size: 1.375rem; }
+.map-button:hover { border-color: var(--orange); }
+.map-button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.map-notice { font-weight: 700; color: var(--orange); }
+.network-notes { padding-top: clamp(32px, 5vw, 64px); }
+.network-notes .small + details, .network-notes details + .small { margin-top: 16px; }
+.every-city summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.every-city p { max-width: 70ch; }
+
+@media (min-width: 900px), (max-height: 500px) and (orientation: landscape) {
+  .maps { grid-template-columns: 1fr 1fr; }
+}
+
+/* Moving version: both maps hold still on one screen while the network spreads. */
+.live #network .scrub { height: 300vh; }
+.live #network .network-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-block: clamp(64px, 8vh, 96px) clamp(16px, 3vh, 32px);
+}
+.live #network .map-frame { height: auto; }
+@media (max-width: 899px) and (orientation: portrait) {
+  .live #network .maps { grid-template-rows: 1fr 1fr; }
+  .live #network .network-head h2 { font-size: 1.75rem; }
+  .map-controls { right: 8px; bottom: 8px; gap: 4px; }
+  .map-button { padding: 0 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .live #network .network-stage { padding-block: 52px 10px; gap: 6px; }
+  .live #network .network-head .kicker { display: none; }
+  .live #network .network-head h2 { font-size: 1.375rem; }
+  .map figcaption { font-size: 0.875rem; }
+  .map-notice { font-size: 0.875rem; }
+  .map-button { min-width: 36px; min-height: 36px; font-size: 0.8125rem; padding: 0 10px; }
+}

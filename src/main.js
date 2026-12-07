@@ -1,9 +1,12 @@
 import { setupCampaign } from './campaign.js';
 import { startLive } from './live.js';
+import { startNetwork } from './map/network.js';
 import { chooseMode, lessMotion, readDevice } from './mode.js';
 import { settings } from './settings.js';
 
 setupCampaign(document, settings);
+// The maps run for the page's whole life and follow it in and out of the moving version.
+startNetwork(document.querySelector('#network'));
 
 let stop = null;
 function choose(options) {
