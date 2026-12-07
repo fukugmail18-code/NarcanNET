@@ -3,7 +3,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { countAt, formatCount } from './count.js';
 import { DEATHS } from './data/overdose.js';
+import { memorialAt } from './memorial.js';
 import { span } from './timeline.js';
+import { wordsShown } from './words.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,9 +62,36 @@ export function startCount(section) {
   };
 }
 
+/** Fade an element in from slightly below. */
+const rise = (element, shown) => {
+  element.style.opacity = shown;
+  element.style.transform = `translateY(${((1 - shown) * 0.5).toFixed(3)}em)`;
+};
+
+/** Why I started NarcanNet, moving: the losses, then the names one by one, then the family. */
+export function startWhy(section) {
+  const losses = [...section.querySelectorAll('.losses p')], names = [...section.querySelectorAll('.names li')];
+  const lossBox = section.querySelector('.losses'), more = section.querySelector('.more'), family = section.querySelector('.family');
+  const scrub = startSection(section, p => {
+    const m = memorialAt(p);
+    wordsShown(m.intro, losses.length).forEach((shown, i) => rise(losses[i], shown));
+    // The family's story takes the losses' place on the stage.
+    lossBox.style.opacity = 1 - m.family;
+    names.forEach((li, i) => rise(li, m.names[i]));
+    rise(more, m.more);
+    rise(family, m.family);
+  });
+  return {
+    stop() {
+      scrub.stop();
+      for (const e of [...losses, ...names, lossBox, more, family]) e.removeAttribute('style');
+    },
+  };
+}
+
 /** Start every moving section. Returns stop(), which gives the page back to the still version. */
 export function startSections(root = document) {
-  const running = [startCount(root.querySelector('#count'))];
+  const running = [startCount(root.querySelector('#count')), startWhy(root.querySelector('#why'))];
   ScrollTrigger.refresh();
   return { stop() { running.forEach(r => r.stop()); } };
 }

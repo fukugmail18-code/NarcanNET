@@ -22,7 +22,7 @@ function fillNurse() {
 const submit = id => $(id).dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
 
 test('ships with nothing connected', () => {
-  expect(shipped).toEqual({ donateUrl: null, nurseFormUrl: null, braceletFormUrl: null, amounts: [10, 25, 50], siteUrl: null });
+  expect(shipped).toEqual({ donateUrl: null, nurseFormUrl: null, braceletFormUrl: null, amounts: [10, 25, 50], siteUrl: null, founderName: null });
 });
 
 test('every action says "Opening soon" until it is connected', () => {

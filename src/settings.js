@@ -6,4 +6,5 @@ export const settings = {
   braceletFormUrl: null,  // https:// address that accepts a JSON POST: { name, email }
   amounts: [10, 25, 50],  // suggested gifts, in dollars
   siteUrl: null,          // public https:// address of this site, used when sharing
+  founderName: null,      // how the founder signs their words; until then "NarcanNet's founder, Philadelphia"
 };

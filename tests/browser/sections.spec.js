@@ -38,3 +38,26 @@ test('every year is in the table', async ({ page }) => {
   await expect(page.locator('#count table tbody tr')).toHaveCount(27);
   await expect(page.locator('#count table')).toContainText('69,973 (provisional)');
 });
+
+const shownNames = page => page.locator('#why .names li').evaluateAll(items =>
+  items.filter(li => +getComputedStyle(li).opacity > 0.5).map(li => li.textContent.trim()));
+
+test('the names arrive one at a time and rewind exactly', async ({ page }) => {
+  await openLive(page);
+  await goToSection(page, 'why', 0.5);
+  const half = await shownNames(page);
+  expect(half[0]).toBe('John');
+  expect(half.length).toBeGreaterThan(0);
+  expect(half.length).toBeLessThan(8);
+  await goToSection(page, 'why', 1);
+  expect(await shownNames(page)).toHaveLength(8);
+  await goToSection(page, 'why', 0.5);
+  expect(await shownNames(page)).toEqual(half);
+});
+
+test('with motion off every name and the family story show', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await shownNames(page)).toHaveLength(8);
+  await expect(page.locator('#why .family')).toContainText('One overdose took my whole family down with it.');
+});

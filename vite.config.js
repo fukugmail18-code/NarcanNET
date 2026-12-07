@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { chartMarkup, formatCount, sourcesMarkup, tableMarkup } from './src/count.js';
 import { DEATHS, SOURCES, totalDeaths } from './src/data/overdose.js';
+import { signFounder } from './src/founder.js';
 import { settings } from './src/settings.js';
 
 /** The Count's chart, table and figures come from one data file, and are in the page even without script. */
@@ -15,6 +16,9 @@ const countMarkup = {
       .replace('<!-- count:sources -->', sourcesMarkup(SOURCES));
   },
 };
+
+/** The founder signs their words with their own name once settings.founderName is set. */
+const founderName = { name: 'founder-name', transformIndexHtml: html => signFounder(html, settings) };
 
 /** Link previews need full addresses, so these tags wait for settings.siteUrl. */
 const shareTags = {
@@ -32,7 +36,7 @@ const shareTags = {
 
 export default defineConfig({
   base: './',
-  plugins: [countMarkup, shareTags],
+  plugins: [countMarkup, founderName, shareTags],
   build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
   test: { include: ['tests/unit/**/*.test.js'], globals: true, environment: 'jsdom' },
 });
