@@ -91,7 +91,7 @@ writeFileSync(`${OUT}americas.json`, JSON.stringify({
   projection: { type: 'mercator', center: [-80, 10], bounds: BOUNDS }, dots, coast, states, cities,
 }));
 
-// US towns for deep zoom: incorporated places only (LSAD 25 city, 43 town, 21 borough, 47 village).
+// US towns for deep zoom, largest by land area first: incorporated places only (LSAD 25 city, 43 town, 21 borough, 47 village).
 const KINDS = { 25: ' city', 43: ' town', 21: ' borough', 47: ' village' };
 const rows = readFileSync(`${RAW}2024_Gaz_place_national.txt`, 'utf8').trim().split(/\r?\n/).slice(1);
 const places = [];
@@ -100,8 +100,10 @@ for (const row of rows) {
   const suffix = KINDS[cells[4]];
   if (!suffix) continue;
   const name = cells[3].endsWith(suffix) ? cells[3].slice(0, -suffix.length) : cells[3];
-  places.push([name, r3(+cells[11]), r3(+cells[10])]);
+  places.push({ entry: [name, r3(+cells[11]), r3(+cells[10])], land: +cells[6] });
 }
-writeFileSync(`${OUT}places-us.json`, JSON.stringify(places));
+// Biggest first: the Gazetteer has no population, so land area decides which towns get a label first.
+places.sort((a, b) => b.land - a.land);
+writeFileSync(`${OUT}places-us.json`, JSON.stringify(places.map(p => p.entry)));
 
 console.log(`dots ${dots.length / 2}, coast rings ${coast.length}, state lines ${states.length}, cities ${cities.length}, US places ${places.length}`);
