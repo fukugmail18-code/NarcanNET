@@ -2,11 +2,16 @@ import { setupCampaign } from './campaign.js';
 import { startLive } from './live.js';
 import { startNetwork } from './map/network.js';
 import { chooseMode, lessMotion, readDevice } from './mode.js';
+import { startMusic } from './music.js';
 import { settings } from './settings.js';
+import { startTypeMotion } from './type-motion.js';
 
 setupCampaign(document, settings);
 // The maps run for the page's whole life and follow it in and out of the moving version.
 startNetwork(document.querySelector('#network'));
+// Headlines arrive with attitude: machine-gun bursts, scattered letters, words that sway.
+startTypeMotion(document);
+startMusic(document.querySelector('.music'), document.querySelector('.song'), fetch, { autoplay: true });
 
 let stop = null;
 function choose(options) {

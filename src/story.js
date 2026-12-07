@@ -81,7 +81,9 @@ export function createStory(root) {
         const [from, to] = SHOWN[n];
         wordsShown(span(p, from, from + 0.4 * (to - from)), words.length).forEach((o, i) => {
           words[i].style.opacity = o;
-          words[i].style.transform = `translateY(${((1 - o) * 0.35).toFixed(3)}em)`;
+          // Each word is shot in from the left, smeared by its speed, and slams to a stop.
+          const left = 1 - o;
+          words[i].style.transform = `translateX(${(-left * 1.4).toFixed(3)}em) skewX(${(-left * 28).toFixed(1)}deg) scaleX(${(1 + left * 0.5).toFixed(3)})`;
         });
       }
     },

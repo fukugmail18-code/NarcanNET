@@ -11,11 +11,63 @@
 <link rel="stylesheet" href="/src/styles/story.css">
 <link rel="stylesheet" href="/src/styles/sections.css">
 <link rel="stylesheet" href="/src/styles/campaign.css">
+<link rel="stylesheet" href="/src/styles/type.css">
 </head>
 <body>
 <a class="help-link" href="#help">Help us launch</a>
+<button type="button" class="music" aria-pressed="false" aria-label="Play music" hidden>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="music-play" d="M4 2.5v11l9-5.5z"/><path class="music-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+</button>
+<audio class="song" src="/audio/song.m4a" loop preload="auto"></audio>
 
 <main>
+  <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
+    <div class="scrub">
+      <div class="network-stage">
+        <header class="anon-head">
+          <p class="kicker" data-type-motion="gun">The network</p>
+          <h2 id="network-title"><span class="hidden-text">ANON</span><canvas class="anon-title" aria-hidden="true"></canvas></h2>
+          <p class="anon-meaning"><span class="anon-expand"><b class="initial">A</b> <b class="initial">N</b>etwork <b class="initial">O</b>f <b class="initial">N</b>.U.R.S.E.s</span> <span class="anon-short">and short for <em>anonymous</em>.</span></p>
+        </header>
+        <div class="anon-map">
+          <canvas class="anon-liquid" aria-hidden="true"></canvas>
+          <canvas class="anon-lines" aria-hidden="true"></canvas>
+          <canvas class="anon-net" tabindex="-1" role="img" aria-label="The planned ANON network: orange lines spreading from Philadelphia along the East Coast, to the West Coast, and through the middle of the country."></canvas>
+          <div class="anon-type" aria-hidden="true">
+            <p class="stack" style="--x: 3%; --y: 6%" data-from="0.04" data-to="0.34" data-text="A Network Of N.U.R.S.E.s"></p>
+            <p class="stack" style="--x: 62%; --y: 6%" data-from="0.16" data-to="0.48" data-text="Short for Anonymous"></p>
+            <p class="stack" style="--x: 64%; --y: 66%" data-from="0.3" data-to="0.64" data-text="Bank-grade encryption"></p>
+            <p class="stack" style="--x: 36%; --y: 72%" data-from="0.46" data-to="0.8" data-text="You decide who knows"></p>
+            <p class="stack stack-last" style="--x: 3%; --y: 6%" data-from="0.66" data-lines="3" data-text="Privacy is paramount"></p>
+          </div>
+          <div class="map-controls" role="group" aria-label="Map controls">
+            <button type="button" class="button anon-show" data-action="show">Show the ANON network</button>
+            <button type="button" class="map-button" data-action="in" aria-label="Zoom in">+</button>
+            <button type="button" class="map-button" data-action="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="map-button" data-action="reset" aria-label="Reset map">Reset</button>
+            <button type="button" class="map-button explore" data-action="explore" aria-pressed="false" aria-label="Explore the map">Explore</button>
+            <button type="button" class="map-button" data-action="world">Back to the world</button>
+          </div>
+        </div>
+        <p class="map-notice">Planned: how the network could grow. NarcanNet is not live yet.</p>
+      </div>
+    </div>
+    <div class="wrap network-notes">
+      <h3 data-type-motion="gun">Privacy and anonymity come first.</h3>
+      <div class="anon-why">
+        <p><strong>ANON</strong> stands for A Network Of N.U.R.S.E.s. Each N.U.R.S.E. is a Narcan Urgent Response System Educator. ANON is also short for anonymous, and that is the point.</p>
+        <p>We plan to protect ANON with the same kind of encryption banks use to protect your account.</p>
+        <p>Only the sponsors, family and friends a wearer chooses will know who is who. You decide who knows.</p>
+      </div>
+      <p class="small">Press &ldquo;Show the ANON network&rdquo;, zoom with Ctrl or &#8984; and the mouse wheel, or pinch with two fingers. &ldquo;Explore&rdquo; lets you drag and use the arrow keys; Esc leaves it.</p>
+      <details class="every-city">
+        <summary>Cities in the planned network</summary>
+        <p>Philadelphia first. Then the East Coast: Camden, Wilmington, Trenton, New York, Newark, Baltimore, Washington, Boston, Providence, Hartford, Pittsburgh, Richmond, Norfolk, Charlotte, Atlanta, Jacksonville, Orlando, Tampa and Miami. Then the West Coast: Los Angeles, San Diego, San Francisco, Oakland, Sacramento, Portland, Seattle, Las Vegas and Phoenix. Then the middle: Chicago, Detroit, Columbus, Cleveland, Cincinnati, Louisville, Nashville, St. Louis, Indianapolis, Kansas City, Minneapolis, Denver, Albuquerque, Dallas and Houston.</p>
+      </details>
+      <p class="small">Map data: Natural Earth and the US Census Bureau, both public domain.</p>
+    </div>
+  </section>
+
   <section id="story" aria-label="One story, told backward" data-chapter="0" data-progress="0">
     <div class="stage">
       <canvas id="gel" aria-hidden="true"></canvas>
@@ -101,8 +153,8 @@
     <div class="scrub">
       <div class="count-stage">
         <header class="count-head">
-          <p class="kicker">United States, 1999 to 2025</p>
-          <h2 id="count-title">The Count</h2>
+          <p class="kicker" data-type-motion="gun">United States, 1999 to 2025</p>
+          <h2 id="count-title" data-type-motion="scatter">The Count</h2>
         </header>
         <p class="tally"><span class="tally-number"><!-- count:total --></span> <span class="tally-label">Americans dead of overdoses since 1999</span></p>
         <figure class="chart">
@@ -119,7 +171,7 @@
       </div>
     </div>
     <div class="wrap count-notes">
-      <h3>Every number here is a minimum.</h3>
+      <h3 data-type-motion="gun">Every number here is a minimum.</h3>
       <ul class="minimum">
         <li>Tranq (xylazine) has no medical code of its own, so it is easy to miss on a death certificate.</li>
         <li>Testing for it isn&rsquo;t routine. It happens only when a medical examiner asks for it.</li>
@@ -138,8 +190,8 @@
     <div class="scrub">
       <div class="why-stage">
         <header class="why-head">
-          <p class="kicker">In my own words</p>
-          <h2 id="why-title">Why I started NarcanNet</h2>
+          <p class="kicker" data-type-motion="gun">In my own words</p>
+          <h2 id="why-title" data-type-motion="gun">Why I started NarcanNet</h2>
         </header>
         <div class="losses">
           <p>I lost three of my four best friends.</p>
@@ -150,7 +202,7 @@
           <ol class="names" aria-label="Some of the people I lost">
             <li>John</li><li>Jeff</li><li>Vince</li><li>Dave</li><li>Jason</li><li>Danny</li><li>Bear</li><li>Billy</li>
           </ol>
-          <p class="more">And the list goes on.</p>
+          <p class="more" data-type-motion="sway">And the list goes on.</p>
         </div>
         <div class="family">
           <p>My mom found John. She had a heart attack on the spot, and another six months later. My dad had his first stroke six months after John died, and three more after it. The last one took him three years ago.</p>
@@ -161,57 +213,10 @@
     </div>
   </section>
 
-  <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
-    <div class="scrub">
-      <div class="network-stage">
-        <header class="anon-head">
-          <p class="kicker">The network</p>
-          <h2 id="network-title"><span class="type-stripes">ANON</span></h2>
-          <p class="anon-meaning"><span class="anon-expand">A Network Of N.U.R.S.E.s</span> <span class="anon-short">and short for <em>anonymous</em>.</span></p>
-        </header>
-        <div class="anon-map">
-          <canvas class="anon-liquid" aria-hidden="true"></canvas>
-          <canvas class="anon-lines" aria-hidden="true"></canvas>
-          <canvas class="anon-net" tabindex="-1" role="img" aria-label="The planned ANON network: orange lines spreading from Philadelphia along the East Coast, to the West Coast, and through the middle of the country."></canvas>
-          <div class="anon-type" aria-hidden="true">
-            <p class="stack" style="--x: 3%; --y: 6%" data-from="0.04" data-to="0.34" data-text="A Network Of N.U.R.S.E.s"></p>
-            <p class="stack" style="--x: 62%; --y: 6%" data-from="0.16" data-to="0.48" data-text="Short for Anonymous"></p>
-            <p class="stack" style="--x: 64%; --y: 66%" data-from="0.3" data-to="0.64" data-text="Bank-grade encryption"></p>
-            <p class="stack" style="--x: 36%; --y: 72%" data-from="0.46" data-to="0.8" data-text="You decide who knows"></p>
-            <p class="stack stack-last" style="--x: 3%; --y: 6%" data-from="0.66" data-lines="3" data-text="Privacy is paramount"></p>
-          </div>
-          <div class="map-controls" role="group" aria-label="Map controls">
-            <button type="button" class="button anon-show" data-action="show">Show the ANON network</button>
-            <button type="button" class="map-button" data-action="in" aria-label="Zoom in">+</button>
-            <button type="button" class="map-button" data-action="out" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="map-button" data-action="reset" aria-label="Reset map">Reset</button>
-            <button type="button" class="map-button explore" data-action="explore" aria-pressed="false" aria-label="Explore the map">Explore</button>
-            <button type="button" class="map-button" data-action="world">Back to the world</button>
-          </div>
-        </div>
-        <p class="map-notice">Planned: how the network could grow. NarcanNet is not live yet.</p>
-      </div>
-    </div>
-    <div class="wrap network-notes">
-      <h3>Privacy and anonymity come first.</h3>
-      <div class="anon-why">
-        <p><strong>ANON</strong> stands for A Network Of N.U.R.S.E.s. Each N.U.R.S.E. is a Narcan Urgent Response System Educator. ANON is also short for anonymous, and that is the point.</p>
-        <p>We plan to protect ANON with the same kind of encryption banks use to protect your account.</p>
-        <p>Only the sponsors, family and friends a wearer chooses will know who is who. You decide who knows.</p>
-      </div>
-      <p class="small">Press &ldquo;Show the ANON network&rdquo;, zoom with Ctrl or &#8984; and the mouse wheel, or pinch with two fingers. &ldquo;Explore&rdquo; lets you drag and use the arrow keys; Esc leaves it.</p>
-      <details class="every-city">
-        <summary>Cities in the planned network</summary>
-        <p>Philadelphia first. Then the East Coast: Camden, Wilmington, Trenton, New York, Newark, Baltimore, Washington, Boston, Providence, Hartford, Pittsburgh, Richmond, Norfolk, Charlotte, Atlanta, Jacksonville, Orlando, Tampa and Miami. Then the West Coast: Los Angeles, San Diego, San Francisco, Oakland, Sacramento, Portland, Seattle, Las Vegas and Phoenix. Then the middle: Chicago, Detroit, Columbus, Cleveland, Cincinnati, Louisville, Nashville, St. Louis, Indianapolis, Kansas City, Minneapolis, Denver, Albuquerque, Dallas and Houston.</p>
-      </details>
-      <p class="small">Map data: Natural Earth and the US Census Bureau, both public domain.</p>
-    </div>
-  </section>
-
   <section id="what">
     <div class="wrap what">
       <div>
-        <h2>Be the closest person with Narcan.</h2>
+        <h2 data-type-motion="gun">Be the closest person with Narcan.</h2>
         <p class="lead">NarcanNet will be a network of N.U.R.S.E. volunteers. It stands for Narcan Urgent Response System Educator. You sign up, you carry Narcan, and when someone nearby overdoses, you may be the one who can reach them first.</p>
       </div>
       <p class="acrostic" aria-hidden="true"><span><b>N</b>arcan</span><span><b>U</b>rgent</span><span><b>R</b>esponse</span><span><b>S</b>ystem</span><span><b>E</b>ducator</span></p>
@@ -225,7 +230,7 @@
 
   <section id="how">
     <div class="wrap">
-      <h2>When a bracelet senses trouble</h2>
+      <h2 data-type-motion="scatter">When a bracelet senses trouble</h2>
       <p class="lead"><span class="planned">Planned</span> Someone you love wears a bracelet that reads heart rate and oxygen. This is what we're building it to do.</p>
       <ol class="steps">
         <li>The bracelet notices dangerous changes in heart rate or oxygen.</li>
@@ -241,7 +246,7 @@
   <section id="help" tabindex="-1">
     <div class="wrap give">
       <div>
-        <h2>Keep the Pulse</h2>
+        <h2 data-type-motion="sway">Keep the Pulse</h2>
         <p class="lead">Volunteers carry the Narcan. You keep the network awake.</p>
         <p>Your gift goes to the part nobody sees: building the network, testing it, fixing it, and keeping it running day and night. Give before we launch and you're a Founding Donor.</p>
       </div>

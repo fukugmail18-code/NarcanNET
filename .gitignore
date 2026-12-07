@@ -5,3 +5,6 @@ test-results/
 playwright-report/
 shots/
 vendor-src/
+
+# Personal-use song for local previews only. Never commit or publish it.
+public/audio/

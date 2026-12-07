@@ -11,15 +11,13 @@ import { baseLines, basePoints, coastalDots, drawDots, drawLabels, drawLines, dr
 import { mergePlaces, visibleLabels } from './labels.js';
 import { createLiquid } from './liquid.js';
 import { fitMap } from './project.js';
-import { scrambleLine, smallLetterWord } from './scramble.js';
+import { startAnonTitle } from './anon-title.js';
+import { scrambleLine } from './scramble.js';
 import { SITES, spreadAt } from './spread.js';
 import { centreOn, clampView, panBy, zoomBy } from './zoom.js';
 
 const US = [-96, 38];
 const PAN = 80, STEP = 2, TOWNS_FROM = 24, FPS = 30, DRAW_SECONDS = 3, LIT = 0.5;
-const WORD = 'ANON', WORD_FILL = 'ANONYMOUSANETWORKOFNURSES';
-// Where the big small-letter word sits: the South Pacific, which is open sea on the world map.
-const WORD_AREA = [[-176, -6], [-86, -54]];
 
 const wheelPixels = e => e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
 const ease = x => 1 - (1 - x) ** 3;
@@ -44,7 +42,7 @@ export function startNetwork(section) {
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController(), on = { signal: listeners.signal };
   let usa = null, places = null, townsAsked = false, stopped = false, seen = false;
-  let liquid = null, wordCells = [], progress = 1, scrub = null;
+  let liquid = null, progress = 1, scrub = null;
   let state = 'world', revealedAt = 0, spread = 0, exploring = false;
   let t = { k: 1, x: 0, y: 0 }, view = null, map = null, layers = null, dirty = true;
 
@@ -58,8 +56,7 @@ export function startNetwork(section) {
       s.lines.forEach((line, j) => { line.textContent = scrambleLine(s.text, Math.max(0, Math.min(1, p * 1.35 - j * 0.12)), s.seed + j); });
       s.element.style.opacity = p > 0 ? 1 : 0;
     }
-    // With motion on, the liquid's own loop redraws the word; with it off, redraw it here.
-    if (quiet.matches && liquid) { liquid.redrawLines(0); drawWord(); }
+    if (quiet.matches && liquid) liquid.redrawLines(0);
   }
   const follow = () => {
     if (live() && !scrub) scrub = startSection(section, p => { progress = p; showWords(); });
@@ -70,42 +67,8 @@ export function startNetwork(section) {
   const watch = new MutationObserver(follow);
   watch.observe(page, { attributes: true, attributeFilter: ['class'] });
 
-  // ---- The big word made of small letters, drawn over the liquid.
-  function placeWord() {
-    if (!liquid?.fit) return;
-    const [[w, n], [e, s]] = WORD_AREA, frame = box.getBoundingClientRect(), [, mapTop] = liquid.fit.rect;
-    // On a phone the sea is cropped away, so the word sits in the band above the map instead.
-    const tall = frame.height > frame.width * 0.6;
-    const [x0, y0] = tall ? [frame.width * 0.04, 4] : liquid.fit.project(w, n);
-    const [x1, y1] = tall ? [frame.width * 0.58, Math.max(24, mapTop - 2)] : liquid.fit.project(e, s);
-    const width = x1 - x0, height = y1 - y0, scratch = document.createElement('canvas');
-    scratch.width = Math.max(1, Math.round(width)); scratch.height = Math.max(1, Math.round(height));
-    const ctx = scratch.getContext('2d');
-    let size = height * 0.9;
-    ctx.font = `800 ${size}px 'Bricolage Grotesque Variable', sans-serif`;
-    size *= Math.min(1, width / ctx.measureText(WORD).width);
-    ctx.font = `800 ${size}px 'Bricolage Grotesque Variable', sans-serif`;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(WORD, 0, height / 2);
-    const step = Math.max(5, Math.round(size / 16)), pixels = ctx.getImageData(0, 0, scratch.width, scratch.height).data;
-    wordCells = [];
-    for (let y = step / 2; y < scratch.height; y += step) for (let x = step / 2; x < scratch.width; x += step) {
-      if (pixels[(Math.floor(y) * scratch.width + Math.floor(x)) * 4 + 3] > 128) wordCells.push([x0 + x, y0 + y]);
-    }
-    wordCells.step = step;
-  }
-  function drawWord() {
-    if (!wordCells.length || state !== 'world') return;
-    const ctx = linesCanvas.getContext('2d'), size = Math.max(6, wordCells.step * 1.15);
-    ctx.font = `600 ${size}px 'Noto Sans', monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    smallLetterWord(wordCells, WORD_FILL, span(progress, 0, 0.5), 3).forEach((c, i) => {
-      if (c.shown <= 0) return;
-      ctx.fillStyle = i % 7 === 0 ? `rgb(255 79 0 / ${c.shown})` : `rgb(255 244 224 / ${0.9 * c.shown})`;
-      ctx.fillText(c.char, c.x, c.y);
-    });
-  }
+  // ---- The title: the big word made of small letters.
+  const title = startAnonTitle(section.querySelector('.anon-title'), { quiet });
 
   // ---- The network view.
   const report = () => {
@@ -173,7 +136,6 @@ export function startNetwork(section) {
       t = view ? clampView({ k: 1, x: 0, y: 0 }, view) : t;
       report();
       liquid?.resize();
-      placeWord();
       if (quiet.matches) liquid?.settle();
       showWords();
     }
@@ -189,7 +151,6 @@ export function startNetwork(section) {
     if (seen && state === 'world' && liquid && !quiet.matches && now - last >= 1000 / FPS) {
       liquid.frame((now - before) / 1000, now / 1000);
       before = last = now;
-      drawWord();
     }
     if (state === 'network' && spread < 1) {
       spread = ease(Math.min(1, (now - revealedAt) / 1000 / DRAW_SECONDS));
@@ -205,7 +166,6 @@ export function startNetwork(section) {
   const resized = new ResizeObserver(() => {
     if (liquid) {
       liquid.resize();
-      placeWord();
       if (quiet.matches) liquid.settle();
       showWords();
     }
@@ -296,7 +256,6 @@ export function startNetwork(section) {
     if (stopped) return;
     liquid = createLiquid(liquidCanvas, linesCanvas, world, { count: matchMedia('(max-width: 700px)').matches ? 4000 : 9000 });
     liquid.resize();
-    placeWord();
     if (quiet.matches) liquid.settle();
     showWords();
     usa = { ...americas, coastal: coastalDots(americas.dots) };
@@ -309,6 +268,7 @@ export function startNetwork(section) {
       stopped = true;
       watch.disconnect(); near.disconnect(); resized.disconnect(); listeners.abort();
       scrub?.stop();
+      title.stop();
     },
   };
 }

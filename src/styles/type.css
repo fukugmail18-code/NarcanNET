@@ -1,0 +1,90 @@
+/* Street type: each section its own mix of display faces, set a little rough, arriving with attitude.
+   Body text stays in Atkinson Hyperlegible so it is always easy to read. */
+
+/* ---------- Which face goes where ---------- */
+.kicker { font-family: var(--stencil); font-weight: 900; font-size: clamp(1rem, 1.6vw, 1.375rem); letter-spacing: 0.12em; }
+
+/* The story: spray-can headlines. */
+.chapter h2 { font-family: var(--graffiti); font-weight: 400; letter-spacing: 0; line-height: 1.02; }
+.motto { font-family: var(--stencil); font-weight: 900; letter-spacing: 0.18em; }
+
+/* The Count: neon stripes for the title, stencil for the numbers. */
+#count-title { font-family: var(--stripes); font-weight: 400; letter-spacing: 0.02em; rotate: -1.5deg; }
+.tally-number { font-family: var(--stencil); font-weight: 900; letter-spacing: -0.01em; }
+.year-line { font-family: var(--graffiti); font-weight: 400; }
+.count-notes h3 { font-family: var(--stencil); font-weight: 900; letter-spacing: 0.01em; }
+
+/* Why I started: 3D shade title, spray-painted names. */
+#why-title { font-family: var(--shade); font-weight: 400; letter-spacing: 0; line-height: 1.1; rotate: 1deg; }
+.losses { font-family: var(--stencil); font-weight: 700; letter-spacing: 0.01em; }
+.names { font-family: var(--spray); font-weight: 400; letter-spacing: 0; }
+.more, .family-weight { font-family: var(--graffiti); font-weight: 400; }
+
+/* ANON: speed dashes for its promises. */
+.network-notes h3 { font-family: var(--dashes); font-weight: 400; letter-spacing: 0.01em; }
+.stack-last { font-family: var(--dashes); font-weight: 400; font-stretch: normal; }
+
+/* The campaign: a different face for each part. */
+#what h2 { font-family: var(--graffiti); font-weight: 400; letter-spacing: 0; rotate: -1.2deg; }
+.promises h3, #nurse-title, #bracelet-title { font-family: var(--stencil); font-weight: 900; letter-spacing: 0.01em; }
+#how h2 { font-family: var(--shade); font-weight: 400; letter-spacing: 0; line-height: 1.1; }
+#help h2 { font-family: var(--stripes); font-weight: 400; letter-spacing: 0.02em; rotate: 1.2deg; }
+footer .notice { font-family: var(--stencil); font-weight: 900; letter-spacing: 0.01em; }
+
+/* Wide faces need a smaller size to fit a phone. */
+#count-title, #help h2 { font-size: clamp(2rem, 7vw, 5.5rem); }
+#why-title, #how h2 { font-size: clamp(1.75rem, 5vw, 4rem); }
+
+/* ---------- Motion ---------- */
+.tm .tw { display: inline-block; white-space: nowrap; }
+.tm .ch { display: inline-block; }
+
+/* Letters wait, hidden, until their line is fired. */
+.type-armed [data-type-motion] .ch { opacity: 0; }
+.type-armed [data-type-motion].fired .ch { animation: var(--motion) 300ms cubic-bezier(0.2, 0.9, 0.25, 1.35) var(--d) both; }
+[data-type-motion="gun"] { --motion: gunshot; }
+[data-type-motion="scatter"], [data-type-motion="sway"] { --motion: popin; }
+
+/* Machine gun: each letter slams in from the left with a muzzle flash, then settles. */
+@keyframes gunshot {
+  0% { opacity: 0; transform: translateX(-1.4em) skewX(-24deg) scaleX(1.6); text-shadow: 0 0 0.5em #FF4F00, -0.6em 0 0.3em #FFF4E0; }
+  55% { opacity: 1; transform: translateX(0.08em) skewX(6deg) scaleX(0.92); }
+  100% { opacity: 1; transform: none; text-shadow: none; }
+}
+/* Scatter: letters drop in here and there, spun and oversized, and land. */
+@keyframes popin {
+  0% { opacity: 0; transform: scale(2.4) rotate(var(--tilt)); filter: blur(3px); }
+  70% { opacity: 1; transform: scale(0.94) rotate(calc(var(--tilt) * -0.1)); filter: none; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Sway: once landed, each word rocks like a boat on the water, a little out of step with the next. */
+@keyframes rock {
+  0%, 100% { transform: translateY(0) rotate(-2.4deg); }
+  50% { transform: translateY(-0.08em) rotate(2.2deg); }
+}
+.type-armed [data-type-motion="sway"].fired .tw { animation: rock 4.6s ease-in-out var(--settle, 600ms) infinite; animation-delay: calc(var(--settle, 600ms) + var(--phase)); transform-origin: 50% 90%; }
+/* The names rock too, each to its own beat. */
+.type-armed .names li { display: inline-block; animation: rock 5.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.type-armed .names li:nth-child(2n) { animation-duration: 4.4s; animation-direction: reverse; }
+.type-armed .names li:nth-child(3n) { animation-duration: 6s; animation-delay: -1.3s; }
+
+/* ---------- The song: a tiny play and pause button, under the help link. ---------- */
+.music {
+  position: fixed; top: 64px; right: 16px; z-index: 50; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 244 224 / 0.4); border-radius: 50%;
+  background: rgb(0 0 0 / 0.72); color: var(--flame); cursor: pointer;
+}
+.music[hidden] { display: none; }
+/* Once the help link steps aside, the button takes its corner. */
+.help-link.arrived ~ .music { top: 16px; }
+.music svg { width: 16px; height: 16px; fill: currentColor; }
+.music .music-pause, .music[aria-pressed="true"] .music-play { display: none; }
+.music[aria-pressed="true"] .music-pause { display: inline; }
+.music:hover, .music[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
+
+@media (prefers-reduced-motion: reduce) {
+  .live .initial { animation: none; }
+  .type-armed [data-type-motion] .ch { opacity: 1; animation: none !important; }
+  .type-armed .names li, .type-armed [data-type-motion] .tw { animation: none !important; }
+}

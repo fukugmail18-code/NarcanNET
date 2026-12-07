@@ -62,7 +62,9 @@ test('a screen reader gets the whole story in the moving version', async ({ page
 
 test('tabbing to the closing link brings the ending into view', async ({ page }) => {
   await openLive(page);
-  await page.keyboard.press('Tab');
+  // The maps come before the story now, so start tabbing from the top of the story.
+  await goTo(page, 0);
+  await story(page).evaluate(el => { el.tabIndex = -1; el.focus(); });
   await page.keyboard.press('Tab');
   await expect(page.locator('.ending .button')).toBeFocused();
   await expect(page.locator('.ending')).toHaveCSS('opacity', '1');
@@ -108,6 +110,7 @@ for (const [width, height] of [[597, 709], [320, 568], [390, 844], [768, 1024], 
   test(`the scroll hint stays clear of the logo at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await openLive(page);
+    await goTo(page, 0);
     const { cue, tag } = await page.evaluate(() => {
       const box = s => document.querySelector(s).getBoundingClientRect();
       return { cue: box('.cue').height ? box('.cue').top : Infinity, tag: box('#logo .tag').bottom };

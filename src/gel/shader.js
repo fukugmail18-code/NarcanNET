@@ -300,11 +300,12 @@ void main() {
     }
     if (d < 2.0) {
       float t = clamp(-d / bevel, 0.0, 1.0);
-      vec3 body = gel(LIME, ORANGE, d, g, bevel, p, uGloss);
+      // The drop is fire orange, a shade hotter than the disc, with an ember rim.
+      vec3 body = gel(DROP, EMBER, d, g, bevel, p, uGloss);
       // Slightly see-through where it is thin.
       body = mix(body, body * (0.45 + 0.9 * col), (0.18 + 0.42 * (1.0 - t)) * uGloss);
       // A soft pool of light gathers low in the body.
-      body += LIME * 0.16 * smoothstep(0.2, 0.9, g.y) * t * (1.0 - t) * 4.0 * uGloss;
+      body += FLAME * 0.16 * smoothstep(0.2, 0.9, g.y) * t * (1.0 - t) * 4.0 * uGloss;
       col = mix(col, body, cover(d));
     }
   } else if (uChapter == 5) {

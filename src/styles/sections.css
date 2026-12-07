@@ -130,12 +130,11 @@
   .family-weight { font-size: 1.0625rem; }
 }
 
-/* Lettering made of lines: our own take on striped and dashed condensed italics. */
-.type-stripes, .type-dashes, .stack-last {
+/* Lettering made of lines: our own take on a dashed condensed italic. */
+.type-dashes, .stack-last {
   display: inline-block; font-family: var(--display); font-stretch: 75%; font-weight: 800;
   transform: skewX(-11deg); color: transparent; -webkit-background-clip: text; background-clip: text;
 }
-.type-stripes { background-image: repeating-linear-gradient(90deg, var(--flame) 0 0.06em, transparent 0.06em 0.1em); }
 .type-dashes, .stack-last {
   background-image: linear-gradient(var(--orange), var(--orange));
   -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 0.16em, transparent 0.16em 0.21em);
@@ -151,6 +150,18 @@
 .anon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-inline: var(--gutter); }
 .anon-head .kicker { flex-basis: 100%; }
 .anon-head h2 { font-size: clamp(4rem, 12vw, 10rem); line-height: 0.85; letter-spacing: 0.02em; }
+/* A fixed width: the heading is sized by its content, so a share of it would shrink the word to nothing. */
+.anon-title { display: block; width: min(3.3em, 88vw); height: 0.92em; }
+/* The initials that spell ANON light up like the title: orange, glowing, and flickering now and then. */
+.initial { color: var(--flame); font-weight: 900; text-shadow: 0 0 0.35em var(--orange), 0 0 0.08em var(--orange); }
+.live .initial { animation: initial-flicker 5s steps(1) infinite; }
+.live .initial:nth-of-type(2) { animation-delay: 0.12s; }
+.live .initial:nth-of-type(3) { animation-delay: 0.24s; }
+.live .initial:nth-of-type(4) { animation-delay: 0.36s; }
+@keyframes initial-flicker {
+  0%, 6%, 9%, 100% { opacity: 1; }
+  4%, 8% { opacity: 0.25; }
+}
 .anon-meaning { font: 800 clamp(1.25rem, 2.6vw, 2.25rem)/1.1 var(--display); }
 .anon-expand { color: var(--orange); font-stretch: 75%; font-style: oblique 10deg; }
 .anon-short { display: block; margin-top: 6px; font: 700 clamp(1rem, 1.4vw, 1.25rem)/1.3 var(--text); color: rgb(255 244 224 / 0.8); }
