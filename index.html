@@ -161,38 +161,45 @@
     </div>
   </section>
 
-  <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0">
+  <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
     <div class="scrub">
       <div class="network-stage">
-        <header class="network-head">
+        <header class="anon-head">
           <p class="kicker">The network</p>
-          <h2 id="network-title">It starts with one node in Philadelphia.</h2>
+          <h2 id="network-title"><span class="type-stripes">ANON</span></h2>
+          <p class="anon-meaning"><span class="anon-expand">A Network Of N.U.R.S.E.s</span> <span class="anon-short">and short for <em>anonymous</em>.</span></p>
         </header>
-        <div class="maps">
-          <figure class="map map-left">
-            <figcaption>The Americas</figcaption>
-            <div class="map-frame">
-              <canvas role="img" aria-label="North and South America drawn as dots, with thin lines linking the biggest cities."></canvas>
-            </div>
-          </figure>
-          <figure class="map map-right">
-            <figcaption>NarcanNet, from Philadelphia</figcaption>
-            <div class="map-frame">
-              <canvas tabindex="-1" role="img" aria-label="A planned NarcanNet network: orange lines spreading from Philadelphia along the East Coast, to the West Coast, and through the middle of the country."></canvas>
-              <div class="map-controls" role="group" aria-label="Map controls">
-                <button type="button" class="map-button" data-action="in" aria-label="Zoom in">+</button>
-                <button type="button" class="map-button" data-action="out" aria-label="Zoom out">&minus;</button>
-                <button type="button" class="map-button" data-action="reset" aria-label="Reset map">Reset</button>
-                <button type="button" class="map-button explore" data-action="explore" aria-pressed="false" aria-label="Explore the map">Explore</button>
-              </div>
-            </div>
-          </figure>
+        <div class="anon-map">
+          <canvas class="anon-liquid" aria-hidden="true"></canvas>
+          <canvas class="anon-lines" aria-hidden="true"></canvas>
+          <canvas class="anon-net" tabindex="-1" role="img" aria-label="The planned ANON network: orange lines spreading from Philadelphia along the East Coast, to the West Coast, and through the middle of the country."></canvas>
+          <div class="anon-type" aria-hidden="true">
+            <p class="stack" style="--x: 3%; --y: 6%" data-from="0.04" data-to="0.34" data-text="A Network Of N.U.R.S.E.s"></p>
+            <p class="stack" style="--x: 62%; --y: 6%" data-from="0.16" data-to="0.48" data-text="Short for Anonymous"></p>
+            <p class="stack" style="--x: 64%; --y: 66%" data-from="0.3" data-to="0.64" data-text="Bank-grade encryption"></p>
+            <p class="stack" style="--x: 36%; --y: 72%" data-from="0.46" data-to="0.8" data-text="You decide who knows"></p>
+            <p class="stack stack-last" style="--x: 3%; --y: 6%" data-from="0.66" data-lines="3" data-text="Privacy is paramount"></p>
+          </div>
+          <div class="map-controls" role="group" aria-label="Map controls">
+            <button type="button" class="button anon-show" data-action="show">Show the ANON network</button>
+            <button type="button" class="map-button" data-action="in" aria-label="Zoom in">+</button>
+            <button type="button" class="map-button" data-action="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="map-button" data-action="reset" aria-label="Reset map">Reset</button>
+            <button type="button" class="map-button explore" data-action="explore" aria-pressed="false" aria-label="Explore the map">Explore</button>
+            <button type="button" class="map-button" data-action="world">Back to the world</button>
+          </div>
         </div>
         <p class="map-notice">Planned: how the network could grow. NarcanNet is not live yet.</p>
       </div>
     </div>
     <div class="wrap network-notes">
-      <p class="small">Zoom with Ctrl or &#8984; and the mouse wheel, pinch with two fingers, or use the buttons. &ldquo;Explore the map&rdquo; lets you drag and use the arrow keys; Esc leaves it.</p>
+      <h3>Privacy and anonymity come first.</h3>
+      <div class="anon-why">
+        <p><strong>ANON</strong> stands for A Network Of N.U.R.S.E.s. Each N.U.R.S.E. is a Narcan Urgent Response System Educator. ANON is also short for anonymous, and that is the point.</p>
+        <p>We plan to protect ANON with the same kind of encryption banks use to protect your account.</p>
+        <p>Only the sponsors, family and friends a wearer chooses will know who is who. You decide who knows.</p>
+      </div>
+      <p class="small">Press &ldquo;Show the ANON network&rdquo;, zoom with Ctrl or &#8984; and the mouse wheel, or pinch with two fingers. &ldquo;Explore&rdquo; lets you drag and use the arrow keys; Esc leaves it.</p>
       <details class="every-city">
         <summary>Cities in the planned network</summary>
         <p>Philadelphia first. Then the East Coast: Camden, Wilmington, Trenton, New York, Newark, Baltimore, Washington, Boston, Providence, Hartford, Pittsburgh, Richmond, Norfolk, Charlotte, Atlanta, Jacksonville, Orlando, Tampa and Miami. Then the West Coast: Los Angeles, San Diego, San Francisco, Oakland, Sacramento, Portland, Seattle, Las Vegas and Phoenix. Then the middle: Chicago, Detroit, Columbus, Cleveland, Cincinnati, Louisville, Nashville, St. Louis, Indianapolis, Kansas City, Minneapolis, Denver, Albuquerque, Dallas and Houston.</p>

@@ -12,11 +12,16 @@ export const FIRE = {
 
 export const IMPACT = 0.15;
 
+/** How strongly the burnt-out fire still shows behind the rest of the story. */
+export const EMBERS = 0.3;
+
 /** Opacity of the fluid layer, opacity of the dark backdrop behind the dye, and whether it should move. */
 export function splashAt(p) {
   // Fully shown until the gel's flood has opened onto Chapter 1 at 0.25, so the flood itself is never seen.
-  const opacity = p < IMPACT ? 0 : 1 - span(p, 0.25, 0.27);
-  return { opacity, veil: span(p, 0.17, 0.20), running: p >= IMPACT && p < 0.28 };
+  // Then it settles to embers that stay behind every chapter; the backdrop lifts so the story shows through.
+  const out = span(p, 0.25, 0.27);
+  const opacity = p < IMPACT ? 0 : 1 - (1 - EMBERS) * out;
+  return { opacity, veil: span(p, 0.17, 0.20) * (1 - out), running: p >= IMPACT };
 }
 
 // A fixed sequence of numbers in 0..1, so the burst is the same every time.

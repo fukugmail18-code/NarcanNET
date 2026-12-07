@@ -106,4 +106,28 @@ for (const row of rows) {
 places.sort((a, b) => b.land - a.land);
 writeFileSync(`${OUT}places-us.json`, JSON.stringify(places.map(p => p.entry)));
 
+// The whole world for ANON's first look: a land mask, one bit per half-degree cell, and hub cities to link.
+const WORLD = [[-180, -58], [180, 84]], CELL = 0.5;
+const worldPolygons = geojson('ne_50m_land').features.flatMap(({ geometry }) =>
+  (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).map(rings => ({ rings, box: bbox(rings[0]) })));
+const columns = (WORLD[1][0] - WORLD[0][0]) / CELL, rowsCount = (WORLD[1][1] - WORLD[0][1]) / CELL;
+const bits = new Uint8Array(Math.ceil((columns * rowsCount) / 8));
+for (let row = 0; row < rowsCount; row++) {
+  const y = WORLD[1][1] - (row + 0.5) * CELL;
+  for (let col = 0; col < columns; col++) {
+    const x = WORLD[0][0] + (col + 0.5) * CELL;
+    if (worldPolygons.some(({ rings, box: [w, s, e, n] }) => x >= w && x <= e && y >= s && y <= n && inside(x, y, rings))) {
+      const i = row * columns + col;
+      bits[i >> 3] |= 1 << (i & 7);
+    }
+  }
+}
+const hubs = geojson('ne_10m_populated_places_simple').features
+  .filter(({ properties: p }) => p.scalerank <= 3 && p.latitude >= WORLD[0][1] && p.latitude <= WORLD[1][1])
+  .map(({ properties: p }) => [Math.round(p.longitude * 100) / 100, Math.round(p.latitude * 100) / 100]);
+writeFileSync(`${OUT}world.json`, JSON.stringify({
+  mask: { width: columns, height: rowsCount, bounds: WORLD, bits: Buffer.from(bits).toString('base64') }, hubs,
+}));
+console.log(`world mask ${columns}x${rowsCount}, hubs ${hubs.length}`);
+
 console.log(`dots ${dots.length / 2}, coast rings ${coast.length}, state lines ${states.length}, cities ${cities.length}, US places ${places.length}`);

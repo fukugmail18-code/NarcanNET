@@ -1,4 +1,4 @@
-import { burstPlan, FIRE, splashAt } from '../../src/fluid/splash.js';
+import { burstPlan, EMBERS, FIRE, splashAt } from '../../src/fluid/splash.js';
 
 test('the fluid shows only from impact until Chapter 1 has come through', () => {
   expect(splashAt(0.149).opacity).toBe(0);
@@ -6,8 +6,11 @@ test('the fluid shows only from impact until Chapter 1 has come through', () => 
   expect(splashAt(0.16).running).toBe(true);
   expect(splashAt(0.20).veil).toBe(1);
   expect(splashAt(0.249).opacity).toBe(1);
-  expect(splashAt(0.27).opacity).toBe(0);
-  expect(splashAt(0.30).running).toBe(false);
+  // After the splash the fire stays as embers behind the whole story, and keeps moving.
+  expect(splashAt(0.27).opacity).toBeCloseTo(EMBERS, 9);
+  expect(splashAt(0.9).opacity).toBeCloseTo(EMBERS, 9);
+  expect(splashAt(0.30).running).toBe(true);
+  expect(splashAt(0.30).veil).toBe(0);
 });
 
 test('the veil is clear at impact and closes before the gel floods', () => {

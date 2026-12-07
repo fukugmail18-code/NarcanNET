@@ -23,7 +23,7 @@ const DRAIN_SECONDS = 0.5;
  */
 function createSplash(stage, fluid, quality) {
   const canvas = stage.querySelector('#fluid');
-  let state = 'idle', bursts = 0, drain = 0, at = 0, view = { width: 1, height: 1 };
+  let state = 'idle', bursts = 0, drain = 0, at = 0, ember = 0, view = { width: 1, height: 1 };
   const show = () => { stage.dataset.splash = state; stage.dataset.bursts = bursts; };
   show();
   if (!fluid) return { resize() {}, update() {}, stir() {} };
@@ -36,7 +36,8 @@ function createSplash(stage, fluid, quality) {
         // Arriving in the burst from above, or straight into it after a reload: the drop has just landed.
         const drop = gelAt(IMPACT, view, 0).drop;
         fluid.clear();
-        fluid.burst(burstPlan({ x: drop.x, y: drop.y + drop.ry }, view, quality === 'light' ? 8 : 14));
+        // Centred on the screen, so the new world fills it evenly even when the logo sits to one side.
+        fluid.burst(burstPlan({ x: view.width / 2, y: drop.y + drop.ry }, view, quality === "light" ? 8 : 14));
         state = 'burst';
         bursts++;
         drain = 0;
@@ -52,6 +53,14 @@ function createSplash(stage, fluid, quality) {
       }
       canvas.style.opacity = Math.max(s.opacity, drain / DRAIN_SECONDS);
       canvas.style.backgroundColor = `rgb(30 30 30 / ${s.veil})`;
+      // Embers: now and then a faint wisp drifts up from the bottom, so the fire never quite dies.
+      if (p > 0.27 && state === 'burst') {
+        ember -= seconds;
+        if (ember <= 0) {
+          ember = 1.2 + Math.random();
+          fluid.stir(view.width * (0.1 + 0.8 * Math.random()), view.height * (0.75 + 0.2 * Math.random()), (Math.random() - 0.5) * 40, -30 - 30 * Math.random());
+        }
+      }
       if (s.running || drain > 0) fluid.step(seconds);
     },
     stir(x, y, dx, dy) { if (state === 'burst' && splashAt(at).opacity > 0) fluid.stir(x, y, dx, dy); },

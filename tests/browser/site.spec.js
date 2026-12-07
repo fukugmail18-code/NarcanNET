@@ -44,8 +44,9 @@ test('graphics lost mid-story: the still version, at the same chapter', async ({
   await expect(page.locator('html')).not.toHaveClass(/live/);
   await expect(page.locator('[data-chapter-copy="3"]')).toBeInViewport();
   await expectStill(page);
-  // The maps carry on in the still version, with the whole planned network drawn.
-  await expect.poll(() => page.locator('#network').evaluate(s => +s.dataset.lit)).toBe(44);
+  // The map carries on in the still version: the network still opens, drawn complete.
+  await page.getByRole('button', { name: 'Show the ANON network' }).click();
+  await expect.poll(() => page.locator('#network').evaluate(s => +s.dataset.lit), { timeout: 6000 }).toBe(44);
 });
 
 test('artwork that fails to load: the still version', async ({ page }) => {
