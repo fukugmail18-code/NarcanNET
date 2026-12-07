@@ -134,3 +134,26 @@ test('with motion off the words are all there and the network shows complete at 
   await page.getByRole('button', { name: 'Show the ANON network' }).click();
   expect(await lit(page)).toBe(44);
 });
+
+test('the badge drops its tear onto the map and sets it alight, once, without blocking the map', async ({ page }) => {
+  await openLive(page);
+  const section = page.locator('#network');
+  await expect(section).toHaveAttribute('data-drop', 'landed', { timeout: 15_000 });
+  const fire = page.locator('#network .anon-fire');
+  await expect(fire).toHaveAttribute('data-fire', 'on');
+  await expect(fire).toHaveCSS('pointer-events', 'none');
+  expect(+(await fire.evaluate(c => getComputedStyle(c).opacity))).toBeGreaterThan(0.5);
+  await expect(section).toHaveAttribute('data-drop', 'done', { timeout: 15_000 });
+  await expect(page.locator('#network .anon-badge .badge-drop')).not.toHaveAttribute('style', /scale\(0/);
+  await expect(page.locator('#network .anon-tear')).toHaveCSS('opacity', '0');
+});
+
+test('with motion off the badge keeps its drop and nothing falls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForSelector('#network[data-ready="true"]');
+  await page.waitForTimeout(2500);
+  await expect(page.locator('#network')).toHaveAttribute('data-drop', 'still');
+  await expect(page.locator('#network .anon-tear')).toHaveCSS('opacity', '0');
+  await expect(page.locator('#network .anon-badge')).toBeVisible();
+});

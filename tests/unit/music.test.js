@@ -34,6 +34,22 @@ describe('startMusic', () => {
     await flush();
     expect(audio.play).toHaveBeenCalledTimes(2);
   });
+  it('on a phone, a touch that does not unlock sound keeps waiting for one that does', async () => {
+    const { button, audio, fetcher } = setup();
+    const blocked = async () => { throw new DOMException('blocked', 'NotAllowedError'); };
+    // Autoplay is blocked, and so is the touchstart (it does not count as permission to play).
+    audio.play.mockImplementationOnce(blocked).mockImplementationOnce(blocked);
+    await startMusic(button, audio, fetcher, { autoplay: true });
+    await flush();
+    document.body.dispatchEvent(new Event('touchstart', { bubbles: true }));
+    await flush();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    // The tap's touchend does count.
+    document.body.dispatchEvent(new Event('touchend', { bubbles: true }));
+    await flush();
+    expect(audio.play).toHaveBeenCalledTimes(3);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
   it('a first press on the button itself plays once rather than playing and pausing', async () => {
     const { button, audio, fetcher } = setup();
     audio.play.mockImplementationOnce(async () => { throw new DOMException('blocked', 'NotAllowedError'); });

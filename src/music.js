@@ -3,7 +3,9 @@
 // has touched the page, so if that happens it starts on their first tap, click or key press instead.
 // The <audio> element loops on its own, and the button always pauses it.
 
-const GESTURES = ['pointerdown', 'keydown', 'touchstart'];
+// Only some of these count as permission to play (on a phone, touchend and click do; touchstart does not),
+// so the page keeps listening until a play actually works.
+const GESTURES = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'];
 
 /** Wire `button` to `audio`. Resolves once it knows whether the song is there. */
 export async function startMusic(button, audio, fetcher = fetch, { autoplay = false } = {}) {
@@ -21,8 +23,8 @@ export async function startMusic(button, audio, fetcher = fetch, { autoplay = fa
   const stopWaiting = () => waiting.abort();
   const onGesture = event => {
     if (button.contains(event.target)) return;
-    stopWaiting();
-    if (audio.paused) play();
+    if (!audio.paused) { stopWaiting(); return; }
+    play().then(started => { if (started) stopWaiting(); });
   };
 
   button.addEventListener('click', () => {
