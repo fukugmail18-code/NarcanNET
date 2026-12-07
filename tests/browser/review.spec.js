@@ -103,3 +103,15 @@ test('the help link steps aside once you are there', async ({ page }) => {
   await page.evaluate(() => scrollTo(0, 0));
   await expect(page.locator('.help-link')).toBeVisible();
 });
+
+for (const [width, height] of [[597, 709], [320, 568], [390, 844], [768, 1024], [844, 390], [650, 420]]) {
+  test(`the scroll hint stays clear of the logo at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openLive(page);
+    const { cue, tag } = await page.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect();
+      return { cue: box('.cue').height ? box('.cue').top : Infinity, tag: box('#logo .tag').bottom };
+    });
+    expect(tag).toBeLessThanOrEqual(Math.min(cue, height));
+  });
+}

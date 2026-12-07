@@ -11,7 +11,9 @@ const smooth = t => t * t * (3 - 2 * t);
 /** Where the logo sits. `ending` (0..1) lifts it to make room for the closing line. */
 export function logoFit({ width, height }, ending = 0) {
   if (width < NARROW) {
-    const scale = Math.min(0.88 * width / 360, 0.46 * height / 360) * mix(1, 0.62, ending);
+    // Leave room below the icon for the stacked name, the motto and the scroll hint.
+    const room = (0.62 * height - 84 - 0.213 * width) / 295;
+    const scale = Math.min(0.88 * width / 360, 0.46 * height / 360, Math.max(room, 0.2)) * mix(1, 0.62, ending);
     return { scale, x: width / 2 - DISC.x * scale, y: height * mix(0.38, 0.24, ending) - DISC.y * scale };
   }
   const scale = Math.min(0.88 * width / 1500, 0.8 * height / 560) * mix(1, 0.62, ending);
