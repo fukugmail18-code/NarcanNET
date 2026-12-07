@@ -157,6 +157,7 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
       geometry.dispose();
       material.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

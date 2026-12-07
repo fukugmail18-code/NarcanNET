@@ -1,0 +1,106 @@
+import { expect, test } from '@playwright/test';
+import { goTo, openLive } from './helpers.js';
+
+const HEADLINES = [
+  'This is where people look away.', 'First it stopped the pain. Then it stopped the sickness.',
+  'A toothache. A signature. 60 Vicodin.', 'Before all of it, there was practice.',
+  "It doesn't start on the street. It starts with one prescription.",
+];
+
+async function expectStill(page) {
+  await expect(page.locator('html')).not.toHaveClass(/live/);
+  for (const text of HEADLINES) {
+    const h = page.getByRole('heading', { name: text });
+    await h.scrollIntoViewIfNeeded();
+    await expect(h).toBeVisible();
+    expect(await h.evaluate(e => getComputedStyle(e.closest('.chapter')).opacity)).toBe('1');
+  }
+  await expect(page.getByText('988 Suicide & Crisis Lifeline')).toBeVisible();
+  await expect(page.getByText('1-800-662-4357')).toBeVisible();
+  await expect(page.locator('#logo')).toBeVisible();
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.stage')).position)).toBe('static');
+}
+
+test('less motion: the still version', async ({ browser }) => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  await page.goto('http://localhost:5183/');
+  await page.waitForLoadState('networkidle');
+  await expectStill(page);
+  await page.close();
+});
+
+test('no script: the still version', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('http://localhost:5183/');
+  for (const text of HEADLINES) await expect(page.getByRole('heading', { name: text })).toBeVisible();
+  await expect(page.getByText('988 Suicide & Crisis Lifeline')).toBeVisible();
+  await page.close();
+});
+
+test('graphics lost mid-story: the still version, at the same chapter', async ({ page }) => {
+  await openLive(page);
+  await goTo(page, 0.66);
+  await page.evaluate(() => document.querySelector('#gel').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
+  await expect(page.locator('html')).not.toHaveClass(/live/);
+  await expect(page.locator('[data-chapter-copy="3"]')).toBeInViewport();
+  await expectStill(page);
+});
+
+test('artwork that fails to load: the still version', async ({ page }) => {
+  await page.route('**/athlete.svg?url*', r => r.abort());
+  await page.route('**/athlete.svg', r => r.request().resourceType() === 'fetch' ? r.abort() : r.continue());
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('html')).not.toHaveClass(/live/);
+});
+
+test('turning motion off while reading switches over, and back', async ({ page }) => {
+  await openLive(page);
+  await goTo(page, 0.5);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('html')).not.toHaveClass(/live/);
+  await expect(page.locator('[data-chapter-copy="2"]')).toBeInViewport();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForSelector('html.gel-ready');
+});
+
+for (const width of [320, 768, 1280, 1920]) for (const reducedMotion of ['reduce', 'no-preference']) {
+  test(`no sideways scrolling at ${width}, motion ${reducedMotion}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const wide = await page.evaluate(() => {
+      const limit = document.documentElement.clientWidth;
+      return [document.documentElement.scrollWidth - limit,
+        ...[...document.querySelectorAll('h2, h3, p, label, .button')].filter(e => !e.matches('.hidden-text') && e.getBoundingClientRect().right > limit + 1).map(e => e.textContent.slice(0, 40))];
+    });
+    expect(wide).toEqual([0]);
+  });
+}
+
+test('every working control can be reached by keyboard and shows focus', async ({ page }) => {
+  await openLive(page, '/#help');
+  await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+  const seen = [];
+  for (let i = 0; i < 14; i++) {
+    await page.keyboard.press('Tab');
+    const hit = await page.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body) return null;
+      const ring = e.matches('.choice input') ? e.nextElementSibling : e;
+      return { name: e.id || e.name || e.className || e.getAttribute('href'), ring: getComputedStyle(ring).outlineStyle };
+    });
+    if (hit) seen.push(hit);
+  }
+  expect(seen.map(s => s.name)).toEqual(expect.arrayContaining(['help-link', 'frequency', 'amount', 'share', 'tel:988']));
+  for (const s of seen) expect(s, s.name).toMatchObject({ ring: 'solid' });
+});
+
+test('nothing is requested from anyone else', async ({ page }) => {
+  const outside = [];
+  page.on('request', r => { if (!/^(data|blob):/.test(r.url()) && new URL(r.url()).host !== 'localhost:5183') outside.push(r.url()); });
+  await openLive(page);
+  await goTo(page, 1);
+  expect(outside).toEqual([]);
+});

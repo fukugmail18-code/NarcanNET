@@ -7,10 +7,10 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 const MEMORY = 'narcannet-place';
 
 /** Turn scrolling through `element` into progress 0..1, and keep the reader's place when the layout changes. */
-export function startScroll({ element, onProgress }) {
+export function startScroll({ element, at, onProgress }) {
   const trigger = ScrollTrigger.create({
     trigger: element, start: 'top top', end: 'bottom bottom',
-    onUpdate: t => report(t.progress), onRefresh: t => report(t.progress),
+    onUpdate: t => onProgress(t.progress), onRefresh: t => onProgress(t.progress),
   });
   let width = window.innerWidth, height = window.innerHeight;
 
@@ -25,7 +25,6 @@ export function startScroll({ element, onProgress }) {
     ScrollTrigger.update();
     hold();
   };
-  function report(p) { onProgress(p); }
 
   const onScroll = () => { if (window.innerWidth === width) hold(); };
   const onResize = () => {
@@ -44,10 +43,11 @@ export function startScroll({ element, onProgress }) {
   history.scrollRestoration = 'manual';
   const saved = sessionStorage.getItem(MEMORY);
   const returning = ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
-  if (returning && saved) go(JSON.parse(saved));
+  if (at !== undefined) go({ p: at });
+  else if (returning && saved) go(JSON.parse(saved));
   else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   hold();
-  report(trigger.progress);
+  onProgress(trigger.progress);
 
   return {
     refresh: () => ScrollTrigger.refresh(),
