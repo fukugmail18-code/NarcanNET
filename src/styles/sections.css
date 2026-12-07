@@ -35,7 +35,7 @@
 .year-line { font: 700 clamp(1.375rem, 2.6vw, 2.25rem)/1.2 var(--display); }
 .year-line strong { color: var(--orange); }
 #count blockquote { margin: 0; padding-left: 20px; border-left: 4px solid var(--orange); font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
-#count blockquote footer { margin-top: 10px; background: none; font-size: 0.9375rem; opacity: 0.85; }
+#count .attribution { margin-top: 10px; background: none; font-size: 0.9375rem; opacity: 0.85; }
 
 .count-notes { padding-top: clamp(40px, 6vw, 88px); }
 .count-notes h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
@@ -79,5 +79,5 @@
   .count-head h2 { font-size: 2rem; }
   .year-line { font-size: 1.125rem; }
   #count blockquote { font-size: 0.875rem; }
-  #count blockquote footer { font-size: 0.8125rem; }
+  #count .attribution { font-size: 0.8125rem; }
 }
