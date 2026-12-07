@@ -1,5 +1,5 @@
 /* Default: the still version. It needs no script and no motion. */
-#gel, #pulse, .cue { display: none; }
+#gel, #fluid, #pulse, .cue { display: none; }
 .mark { font-family: 'Segoe UI Black', 'Noto Sans', sans-serif; font-weight: 900; }
 .tag { font-family: 'Segoe UI Semibold', 'Noto Sans', sans-serif; font-weight: 600; }
 
@@ -37,6 +37,8 @@
 .live #story { height: 1000vh; }
 .live .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--ground); }
 .live #gel { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+/* The fire burst sits over the gel; its backdrop closes to the ground colour as the fire spreads. */
+.live #fluid { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .live .opening { display: block; min-height: 0; padding: 0; }
 .live #logo, .live #pulse { display: block; position: absolute; pointer-events: none; }
 .live #logo { inset: 0; width: 100%; height: 100%; }

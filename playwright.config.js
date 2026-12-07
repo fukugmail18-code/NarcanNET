@@ -11,7 +11,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 800 },
   },
   webServer: {
-    command: 'npx vite --port 5183 --strictPort',
+    command: 'npx vite --port 5183 --strictPort --bypass-lock',
     url: 'http://localhost:5183',
     reuseExistingServer: true,
   },

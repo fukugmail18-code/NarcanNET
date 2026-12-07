@@ -67,7 +67,7 @@ async function shapeTexture(url) {
   return texture;
 }
 
-export async function createGel(canvas, { quality = 'full', shapes, onLost, adaptive = true }) {
+export async function createGel(canvas, { quality = 'full', shapes, onLost, adaptive = true, splatter = true }) {
   const level = QUALITY[quality];
   const textures = await Promise.all(
     ['drop', 'aftermath', 'refills', 'dentist', 'athlete'].map(name => shapeTexture(shapes[name])));
@@ -131,7 +131,8 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
       u.uGloss.value = s.chapter === 5 ? 1 - s.reform : span(p, 0.015, 0.07);
       u.uHalo.value = (150 + 120 * s.wordmark) * scale;
       u.uDisc.value.set(g.disc.x, g.disc.y, g.disc.r);
-      u.uDrop.value.set(g.drop.x, g.drop.y, g.drop.rx, g.drop.ry);
+      // Once the fire has landed, the jelly drop is gone: it became the fire.
+      u.uDrop.value.set(g.drop.x, !splatter && p >= 0.15 ? -1e4 : g.drop.y, g.drop.rx, g.drop.ry);
       u.uDropShape.value = g.dropShape;
       // The film only exists while the drop is pushing on the rim.
       u.uSkin.value = p > 0.085 ? g.skin - (1 - span(p, 0.085, 0.105)) * 78 * scale : -1e4;
@@ -142,7 +143,8 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
       u.uPinch.value.set(g.pinch.y, g.pinch.amount);
       u.uNeckR.value = g.neck ? g.neck.r : 0;
       if (g.neck) u.uNeck.value.set(g.neck.x0, g.neck.y0, g.neck.x1, g.neck.y1);
-      u.uBeadCount.value = s.impact > 0 ? g.beads.length : 0;
+      // With the fire burst running, it replaces the jelly beads.
+      u.uBeadCount.value = splatter && s.impact > 0 ? g.beads.length : 0;
       g.beads.forEach((b, i) => { u.uBeads.value[i].set(b.x, b.y, b.r); u.uTails.value[i].set(b.tx, b.ty); });
       u.uFlood.value.set(g.flood.x, g.flood.y, g.flood.r, g.flood.hole);
       u.uFigure.value.set(g.figure.x, g.figure.y, g.figure.size);
