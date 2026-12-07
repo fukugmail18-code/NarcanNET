@@ -12,7 +12,7 @@ import { mergePlaces, visibleLabels } from './labels.js';
 import { createLiquid } from './liquid.js';
 import { fitMap } from './project.js';
 import { createFluid } from '../fluid/sim.js';
-import { startAnonDrop } from './anon-drop.js';
+import { startAnonFlames } from './anon-flames.js';
 import { startAnonTitle } from './anon-title.js';
 import { scrambleLine } from './scramble.js';
 import { SITES, spreadAt } from './spread.js';
@@ -72,13 +72,9 @@ export function startNetwork(section) {
   // ---- The title: the big word made of small letters.
   const title = startAnonTitle(section.querySelector('.anon-title'), { quiet });
 
-  // ---- The badge's drop falls onto Philadelphia and sets the map on fire. Fire is light quality and
-  // short-lived: the page already runs two other 3D canvases.
-  const drop = startAnonDrop({
-    section, badge: section.querySelector('.anon-badge'), tear: section.querySelector('.anon-tear'),
-    fire: box.querySelector('.anon-fire'), map: box,
-    landing: () => (state === 'world' && liquid?.fit ? liquid.fit.project(-75.16, 39.95) : null),
-    // Fast to fade, so only the live flames show and no smoke settles over the map.
+  // ---- Flames flare up here and there round the edges. The fluid fades fast, so no smoke settles over the map.
+  const flames = startAnonFlames({
+    section, stage: section.querySelector('.network-stage'), fire: section.querySelector('.anon-fire'),
     makeFluid: canvas => createFluid(canvas, { quality: 'light', fade: 1.4 }),
   });
 
@@ -273,7 +269,6 @@ export function startNetwork(section) {
     usa = { ...americas, coastal: coastalDots(americas.dots) };
     fitNetwork();
     section.dataset.ready = 'true';
-    drop.ready();
   }).catch(error => console.warn('The map data could not load.', error));
 
   return {
@@ -282,7 +277,7 @@ export function startNetwork(section) {
       watch.disconnect(); near.disconnect(); resized.disconnect(); listeners.abort();
       scrub?.stop();
       title.stop();
-      drop.stop();
+      flames.stop();
     },
   };
 }

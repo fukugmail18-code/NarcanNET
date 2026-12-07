@@ -24,6 +24,7 @@
   <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
     <div class="scrub">
       <div class="network-stage">
+        <canvas class="anon-fire" aria-hidden="true"></canvas>
         <header class="anon-head">
           <div class="anon-top">
             <svg class="anon-badge" viewBox="130 130 340 340" aria-hidden="true" focusable="false">
@@ -36,7 +37,7 @@
               <circle cx="362" cy="214" r="8" fill="#FFFFFF"/>
               <circle cx="384" cy="194" r="6" fill="#FFFFFF" fill-opacity="0.85"/>
               <circle cx="401" cy="176" r="4.5" fill="#FFFFFF" fill-opacity="0.65"/>
-              <g class="badge-drop">
+              <g>
                 <path d="M300,180 C300,180 222,276 222,328 A78,78 0 0 0 378,328 C378,276 300,180 300,180 Z" fill="url(#badge-drop)"/>
                 <polyline points="238,334 264,334 276,300 292,368 308,288 321,350 330,334 362,334" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
@@ -49,7 +50,6 @@
         <div class="anon-map">
           <canvas class="anon-liquid" aria-hidden="true"></canvas>
           <canvas class="anon-lines" aria-hidden="true"></canvas>
-          <canvas class="anon-fire" aria-hidden="true"></canvas>
           <canvas class="anon-net" tabindex="-1" role="img" aria-label="The planned ANON network: orange lines spreading from Philadelphia along the East Coast, to the West Coast, and through the middle of the country."></canvas>
           <div class="anon-type" aria-hidden="true">
             <p class="stack" style="--x: 3%; --y: 6%" data-from="0.04" data-to="0.34" data-text="A Network Of N.U.R.S.E.s"></p>
@@ -68,9 +68,6 @@
           </div>
         </div>
         <p class="map-notice">Planned: how the network could grow. NarcanNet is not live yet.</p>
-        <div class="anon-fall" aria-hidden="true">
-          <svg class="anon-tear" viewBox="0 0 20 28"><path d="M10,0 C10,0 1,12 1,18 A9,9 0 0 0 19,18 C19,12 10,0 10,0 Z" fill="#FF7A1F"/></svg>
-        </div>
       </div>
     </div>
     <div class="wrap network-notes">
