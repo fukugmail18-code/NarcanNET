@@ -135,12 +135,15 @@ test('with motion off the words are all there and the network shows complete at 
   expect(await lit(page)).toBe(44);
 });
 
-test('flames burn round the edges of the map without getting in its way', async ({ page }) => {
+test('a line of fire runs round the map once you scroll, without getting in its way', async ({ page }) => {
   await openLive(page);
-  const section = page.locator('#network');
-  await expect(section).toHaveAttribute('data-flames', 'burning', { timeout: 15_000 });
-  const fire = page.locator('#network .anon-fire');
-  await expect(fire).toHaveAttribute('data-fire', 'on');
+  const section = page.locator('#network'), fire = page.locator('#network .anon-fire');
+  // Ready, but nothing shows until the visitor scrolls.
+  await expect(fire).toHaveAttribute('data-fire', 'on', { timeout: 15_000 });
+  await expect(section).toHaveAttribute('data-flames', 'waiting');
+  await expect(fire).toHaveCSS('opacity', '0');
+  await goToNetwork(page, 0.3);
+  await expect(section).toHaveAttribute('data-flames', 'burning');
   await expect(fire).toHaveCSS('pointer-events', 'none');
   await expect(fire).toHaveCSS('opacity', '1');
   // The map's own button still takes the click through the flames.

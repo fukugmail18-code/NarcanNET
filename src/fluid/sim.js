@@ -297,8 +297,9 @@ function context(canvas) {
  * The fire burst. Rejects when this device cannot run it, so the page can fall back to the gel splatter.
  * Positions and sizes given to burst() and stir() are in page pixels of the canvas (y down).
  * `fade` is how fast the colour thins out; higher leaves less smoke behind.
+ * `swirl` is how much it swirls; 0 lets it flow without spinning.
  */
-export async function createFluid(canvas, { quality = 'full', fade = CONFIG.DENSITY_DISSIPATION } = {}) {
+export async function createFluid(canvas, { quality = 'full', fade = CONFIG.DENSITY_DISSIPATION, swirl = CONFIG.CURL } = {}) {
   const level = QUALITY[quality] ?? QUALITY.full;
   const { gl, ext } = context(canvas);
   const bloomOn = level.bloom && ext.linear;
@@ -468,7 +469,7 @@ export async function createFluid(canvas, { quality = 'full', fade = CONFIG.DENS
     gl.uniform2f(vorticity.uniforms.texelSize, velocity.texelX, velocity.texelY);
     gl.uniform1i(vorticity.uniforms.uVelocity, velocity.read.attach(0));
     gl.uniform1i(vorticity.uniforms.uCurl, curl.attach(1));
-    gl.uniform1f(vorticity.uniforms.curl, CONFIG.CURL);
+    gl.uniform1f(vorticity.uniforms.curl, swirl);
     gl.uniform1f(vorticity.uniforms.dt, dt);
     blit(velocity.write);
     velocity.swap();

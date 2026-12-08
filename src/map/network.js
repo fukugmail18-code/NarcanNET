@@ -72,10 +72,11 @@ export function startNetwork(section) {
   // ---- The title: the big word made of small letters.
   const title = startAnonTitle(section.querySelector('.anon-title'), { quiet });
 
-  // ---- Flames flare up here and there round the edges. The fluid fades fast, so no smoke settles over the map.
+  // ---- A line of fire round the map, drawn by an invisible cursor as you scroll. No swirl, so it flows
+  // along the frame instead of spinning, and it fades fast enough that no smoke settles over the map.
   const flames = startAnonFlames({
-    section, stage: section.querySelector('.network-stage'), fire: section.querySelector('.anon-fire'),
-    makeFluid: canvas => createFluid(canvas, { quality: 'light', fade: 1.4 }),
+    section, stage: section.querySelector('.network-stage'), map: box, fire: section.querySelector('.anon-fire'),
+    makeFluid: canvas => createFluid(canvas, { quality: 'light', fade: 1, swirl: 0 }),
   });
 
   // ---- The network view.
