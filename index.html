@@ -18,7 +18,7 @@
 <button type="button" class="music" aria-pressed="false" aria-label="Play music" hidden>
   <svg viewBox="0 0 16 16" aria-hidden="true"><path class="music-play" d="M4 2.5v11l9-5.5z"/><path class="music-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
 </button>
-<audio class="song" src="/audio/song.m4a" loop preload="auto"></audio>
+<audio class="song" src="/audio/song.m4a" loop preload="auto" autoplay></audio>
 
 <main>
   <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
@@ -214,20 +214,25 @@
         <div class="losses">
           <p>I lost three of my four best friends.</p>
           <p>I lost about 40% of my graduating class.</p>
-          <p>I lost my brother John and my little cousin.</p>
         </div>
         <div class="remembered">
           <ol class="names" aria-label="Some of the people I lost">
-            <li>John</li><li>Jeff</li><li>Vince</li><li>Dave</li><li>Jason</li><li>Danny</li><li>Bear</li><li>Billy</li>
+            <li>John C.</li><li>Jeff S.</li><li>Vince M.</li><li>Dave E.</li><li>Jason S.</li><li>Danny S.</li>
+            <li>Bear <small>(the one and only)</small></li><li>Billy B. &amp; Nick B.</li><li>Billy&rsquo;s lil cousin</li><li>JJ C.</li>
           </ol>
-          <p class="more" data-type-motion="sway">And the list goes on.</p>
+          <p class="more" data-type-motion="sway">And the list goes on and on&hellip;</p>
         </div>
         <div class="family">
           <p>My mom found John. She had a heart attack on the spot, and another six months later. My dad had his first stroke six months after John died, and three more after it. The last one took him three years ago.</p>
-          <p class="family-weight">One overdose took my whole family down with it. Countless families have the same story.</p>
-          <p class="attribution">&mdash; <span class="founder-name">NarcanNet&rsquo;s founder, Philadelphia</span></p>
+          <p class="family-weight">One overdose took my whole family down with it.</p>
         </div>
       </div>
+    </div>
+    <div class="letter">
+      <p>I lost my brother John along with 3 of 4 of my best friends, brothers from another mother, as well as some of the kindest and dopest friends I could have the privilege of getting to know. They were soldiers, brothers, athletes and definitely the type of guys you want standing next to you when you gotta throw hands, because we&rsquo;re from Philly and that&rsquo;s just how we do over here. Even now I still miss them!!!</p>
+      <p>That&rsquo;s what kind of people they were and the kind of impact they made on you. Each one of these guys were studs with hearts of gold. You may view them one way because of how they died, but I gotta tell you that&rsquo;s the very, very last thing I would bring up to give you a picture of who they were. You would&rsquo;ve loved them!</p>
+      <p>So let&rsquo;s help the next generation to not have the same unfortunate fate. <strong>Stand on Business!</strong></p>
+      <p class="sign-off" data-type-motion="write">With Love, J Cannon</p>
     </div>
   </section>
 
@@ -292,6 +297,8 @@
     </div>
 
     <div class="wrap join">
+      <p class="note note-left" id="note-love" data-type-motion="write">If you want to show us love and help cover costs for upkeep, bug removal, but mainly the AI, we would greatly appreciate it.</p>
+
       <section id="nurse" aria-labelledby="nurse-title">
         <h3 id="nurse-title">Become a N.U.R.S.E.</h3>
         <p>Narcan Urgent Response System Educator. Put your name down now, and we'll write when training and signups open.</p>
@@ -328,6 +335,11 @@
         </form>
         <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
       </section>
+
+      <div class="note note-right">
+        <p id="note-ask" data-type-motion="write" data-write-after="note-love">But we&rsquo;re only asking that you buy as many bracelets for your loved ones as possible, especially the ones you know need it and definitely the ones that you&rsquo;re not sure about.</p>
+        <p class="note-shout" data-type-motion="write" data-write-after="note-ask">Get them on the Network b4 it&rsquo;s too late!</p>
+      </div>
     </div>
   </section>
 </main>

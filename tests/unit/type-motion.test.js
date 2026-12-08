@@ -1,4 +1,4 @@
-import { burstDelays, splitLetters, startTypeMotion } from '../../src/type-motion.js';
+import { burstDelays, splitLetters, startTypeMotion, waitFor, writeDelays } from '../../src/type-motion.js';
 
 test('machine-gun: letters fire left to right, fast, in short bursts', () => {
   const d = burstDelays(12, 'gun', 1);
@@ -34,4 +34,19 @@ test('with motion off nothing is hidden', () => {
   const stop = startTypeMotion(document);
   expect(document.documentElement.classList.contains('type-armed')).toBe(false);
   stop();
+});
+
+test('handwriting: letters follow on in reading order, a breath between words, a pause after punctuation', () => {
+  const d = writeDelays(['Hi,', 'you', 'there']);
+  expect(d).toHaveLength(11);
+  d.slice(1).forEach((ms, i) => expect(ms).toBeGreaterThan(d[i]));
+  const inWord = d[1] - d[0], newWord = d[6] - d[5], afterComma = d[3] - d[2];
+  expect(newWord).toBeGreaterThan(inWord);
+  expect(afterComma).toBeGreaterThan(newWord);
+});
+
+test('a note written after another waits only for what is left of that one', () => {
+  expect(waitFor(null, 1000)).toBe(0);
+  expect(waitFor({ firedAt: 1000, length: 3000 }, 1500)).toBe(2500);
+  expect(waitFor({ firedAt: 1000, length: 3000 }, 9000)).toBe(0);
 });

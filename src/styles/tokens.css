@@ -26,6 +26,10 @@
   --dashes: 'Faster One', 'Bricolage Grotesque Variable', sans-serif;
   --shade: 'Bungee Shade', 'Bricolage Grotesque Variable', sans-serif;
   --spray: 'Rubik Spray Paint', 'Bricolage Grotesque Variable', sans-serif;
+  /* Handwriting, for notes written to a friend. */
+  --hand: 'Sedgwick Ave Display', 'Bricolage Grotesque Variable', sans-serif;
+  /* Pen ink: dark blue, readable on the orange. */
+  --pen: #0F1A55;
   --gutter: clamp(20px, 6vw, 104px);
 }
 

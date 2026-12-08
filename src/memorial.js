@@ -2,9 +2,12 @@
 import { span } from './timeline.js';
 
 /** Some of the people the founder lost, John first. */
-export const NAMES = ['John', 'Jeff', 'Vince', 'Dave', 'Jason', 'Danny', 'Bear', 'Billy'];
+export const NAMES = [
+  'John C.', 'Jeff S.', 'Vince M.', 'Dave E.', 'Jason S.', 'Danny S.', 'Bear (the one and only)',
+  'Billy B. & Nick B.', "Billy's lil cousin", 'JJ C.',
+];
 
-const NAMES_FROM = 0.25, SLICE = 0.05;
+const NAMES_FROM = 0.25, SLICE = 0.04;
 
 /** Opacity 0..1 of each part at section progress 0..1. Each name fades in over its own slice and stays. */
 export function memorialAt(progress) {

@@ -95,15 +95,23 @@
 .why-head h2 { margin-top: 0.15em; font-size: clamp(2.25rem, 5vw, 4.5rem); }
 .losses { grid-area: story; display: grid; gap: 0.4em; font: 700 clamp(1.25rem, 2.2vw, 2rem)/1.2 var(--display); }
 .remembered { grid-area: names; align-self: center; }
-.names { display: flex; flex-wrap: wrap; gap: 0 0.45em; margin: 0; padding: 0; list-style: none; font: 800 clamp(2.25rem, 5vw, 4.75rem)/1.05 var(--display); letter-spacing: -0.03em; }
-.names li::after { content: '.'; color: var(--orange); }
+.names { display: flex; flex-wrap: wrap; gap: 0 0.45em; margin: 0; padding: 0; list-style: none; font: 800 clamp(1.75rem, 3.6vw, 3.5rem)/1.1 var(--display); letter-spacing: -0.03em; }
+/* A dot between names. */
+.names li:not(:first-child, :last-child)::after { content: '•'; margin-left: 0.35em; color: var(--orange); }
+.names small { font-size: 0.45em; font-weight: 700; letter-spacing: 0; }
 /* John comes first, alone, and largest. */
 .names li:first-child { flex-basis: 100%; margin-bottom: 0.1em; color: var(--orange); font-size: 1.6em; }
-.names li:first-child::after { color: var(--flame); }
 .more { margin-top: 0.6em; font: 700 italic clamp(1.25rem, 2.2vw, 2rem)/1.2 var(--display); color: var(--orange); }
 .family { grid-area: family; display: grid; gap: 14px; max-width: 52ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .family-weight { font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--display); }
-#why .attribution { font-size: 0.9375rem; opacity: 0.85; }
+/* The founder's letter, after the moving part, signed by hand. */
+#why .letter {
+  display: grid; gap: 1em; max-width: calc(64ch + 2 * var(--gutter)); margin-inline: auto;
+  padding: clamp(24px, 4vw, 64px) var(--gutter) clamp(72px, 9vw, 128px);
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.6; color: var(--lime);
+}
+#why .letter strong { color: var(--orange); }
+#why .sign-off { justify-self: end; font: 400 clamp(1.75rem, 3vw, 2.75rem)/1.2 var(--hand); color: var(--orange); rotate: -3deg; }
 
 /* Moving version: one screen; the family's story takes the losses' place. */
 .live #why .scrub { height: 360vh; }
@@ -118,14 +126,14 @@
   .why-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'story' 'names' 'family'; }
   .live #why .why-stage { grid-template-rows: auto auto 1fr; grid-template-areas: 'head' 'story' 'names'; align-content: start; }
   .live #why .remembered { align-self: start; }
-  .names { font-size: clamp(2rem, 10vw, 3rem); }
+  .names { font-size: clamp(1.375rem, 6.4vw, 2.25rem); }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
   .live #why .why-stage { padding-block: 56px 16px; gap: 12px 32px; }
   .why-head h2 { font-size: 2rem; }
   .losses { font-size: 1.125rem; }
-  .names { font-size: 1.75rem; }
+  .names { font-size: 1.25rem; }
   .family { font-size: 0.875rem; gap: 6px; }
   .family-weight { font-size: 1.0625rem; }
 }

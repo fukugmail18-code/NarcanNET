@@ -58,6 +58,14 @@ footer .notice { font-family: var(--stencil); font-weight: 900; letter-spacing: 
   100% { opacity: 1; transform: none; }
 }
 
+/* Write: each letter is drawn in, left to right, like a pen stroke. --after waits for an earlier note. */
+.type-armed [data-type-motion="write"].fired .ch { animation: pen 150ms ease-out calc(var(--d) + var(--after, 0ms)) both; }
+@keyframes pen {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(0.03em); }
+  99% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+  100% { opacity: 1; clip-path: none; transform: none; }
+}
+
 /* Sway: once landed, each word rocks like a boat on the water, a little out of step with the next. */
 @keyframes rock {
   0%, 100% { transform: translateY(0) rotate(-2.4deg); }

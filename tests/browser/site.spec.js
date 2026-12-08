@@ -125,3 +125,30 @@ test('right after where the gift goes, the promise to keep it free stands out bi
   expect(parseFloat(await promise.locator('.free-shout').evaluate(e => getComputedStyle(e).fontSize))).toBeGreaterThan(40);
   await expect(promise.locator('.free-shout')).toHaveCSS('text-transform', 'uppercase');
 });
+
+test('either side of the sign-up cards, a note to a friend writes itself out', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  const left = page.locator('#help .note-left'), right = page.locator('#help .note-right');
+  await expect(left).toContainText('If you want to show us love and help cover costs for upkeep, bug removal, but mainly the AI, we would greatly appreciate it.');
+  await expect(right).toContainText('But we’re only asking that you buy as many bracelets for your loved ones as possible, especially the ones you know need it and definitely the ones that you’re not sure about.');
+  await expect(right).toContainText('Get them on the Network b4 it’s too late!');
+  // On a wide screen they sit beside the cards: left of the N.U.R.S.E. card, right of the sponsor card.
+  await page.locator('#nurse').scrollIntoViewIfNeeded();
+  const [l, n, b, r] = await Promise.all([left, page.locator('#nurse'), page.locator('#bracelet'), right].map(x => x.boundingBox()));
+  expect(l.x + l.width).toBeLessThanOrEqual(n.x);
+  expect(r.x).toBeGreaterThanOrEqual(b.x + b.width);
+  expect(l.y).toBeLessThan(n.y + n.height);
+  // Written by hand, letter by letter: the left note first, then the right.
+  const firstLeft = left.locator('.ch').first(), lastRight = right.locator('.ch').last();
+  await expect(firstLeft).toHaveCSS('opacity', '1');
+  expect(await lastRight.evaluate(e => getComputedStyle(e).opacity)).toBe('0');
+  await expect(lastRight).toHaveCSS('opacity', '1', { timeout: 30_000 });
+});
+
+test('with motion off the notes are simply there', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#help .note-right')).toBeVisible();
+  await expect(page.locator('#help .note-right')).toHaveText(/too late!/);
+});

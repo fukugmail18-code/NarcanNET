@@ -1,13 +1,16 @@
 import { founderLabel, signFounder } from '../../src/founder.js';
 import { memorialAt, NAMES } from '../../src/memorial.js';
 
-test('eight names, John first', () => {
-  expect(NAMES).toEqual(['John', 'Jeff', 'Vince', 'Dave', 'Jason', 'Danny', 'Bear', 'Billy']);
+test('ten names, John first', () => {
+  expect(NAMES).toEqual([
+    'John C.', 'Jeff S.', 'Vince M.', 'Dave E.', 'Jason S.', 'Danny S.', 'Bear (the one and only)',
+    'Billy B. & Nick B.', "Billy's lil cousin", 'JJ C.',
+  ]);
 });
 
 test('no name shows at the start, every name at the end', () => {
-  expect(memorialAt(0).names).toEqual(Array(8).fill(0));
-  expect(memorialAt(1).names).toEqual(Array(8).fill(1));
+  expect(memorialAt(0).names).toEqual(Array(10).fill(0));
+  expect(memorialAt(1).names).toEqual(Array(10).fill(1));
 });
 
 test('halfway, the first names have arrived and the last have not', () => {
