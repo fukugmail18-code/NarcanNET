@@ -111,7 +111,7 @@
   font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.6; color: var(--lime);
 }
 #why .letter strong { color: var(--orange); }
-#why .sign-off { justify-self: end; font: 400 clamp(1.75rem, 3vw, 2.75rem)/1.2 var(--hand); color: var(--orange); rotate: -3deg; }
+#why .sign-off { justify-self: end; font: 700 clamp(2.25rem, 3.6vw, 3.5rem)/1.2 var(--hand); color: var(--orange); rotate: -3deg; }
 
 /* Moving version: one screen; the family's story takes the losses' place. */
 .live #why .scrub { height: 360vh; }

@@ -5,7 +5,12 @@ import { startMusic } from '../../src/music.js';
 function setup(contentType = 'audio/mp4') {
   document.body.innerHTML = '<button class="music" aria-pressed="false" aria-label="Play music" hidden></button>';
   const button = document.querySelector('.music');
-  const audio = { src: '/audio/song.m4a', paused: true, play: vi.fn(async () => { audio.paused = false; }), pause: vi.fn(() => { audio.paused = true; }), addEventListener: vi.fn() };
+  // A stand-in for <audio> that fires play and pause events like the real one.
+  const audio = Object.assign(new EventTarget(), {
+    src: '/audio/song.m4a', paused: true,
+    play: vi.fn(async () => { audio.paused = false; audio.dispatchEvent(new Event('play')); }),
+    pause: vi.fn(() => { audio.paused = true; audio.dispatchEvent(new Event('pause')); }),
+  });
   const fetcher = vi.fn(async () => ({ ok: true, headers: { get: () => contentType } }));
   return { button, audio, fetcher };
 }
@@ -13,6 +18,26 @@ function setup(contentType = 'audio/mp4') {
 const flush = () => new Promise(r => setTimeout(r, 0));
 
 describe('startMusic', () => {
+  it('asks to play straight away, without waiting for the file check', async () => {
+    const { button, audio } = setup();
+    startMusic(button, audio, () => new Promise(() => {}), { autoplay: true });
+    await flush();
+    expect(audio.play).toHaveBeenCalledTimes(1);
+  });
+  it('the button follows the song when the page starts it on its own', async () => {
+    const { button, audio, fetcher } = setup();
+    await startMusic(button, audio, fetcher);
+    audio.paused = false;
+    audio.dispatchEvent(new Event('play'));
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.getAttribute('aria-label')).toBe('Pause music');
+  });
+  it('stops a song that started if the file turns out not to be a song', async () => {
+    const { button, audio, fetcher } = setup('text/html');
+    await startMusic(button, audio, fetcher, { autoplay: true });
+    expect(button.hidden).toBe(true);
+    expect(audio.paused).toBe(true);
+  });
   it('starts the song as soon as the page opens', async () => {
     const { button, audio, fetcher } = setup();
     await startMusic(button, audio, fetcher, { autoplay: true });

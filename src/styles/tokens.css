@@ -5,6 +5,8 @@
 @import '@fontsource/noto-sans/latin-900.css';
 /* Street display faces, one mix per section. All SIL Open Font License, served by this site. */
 @import '@fontsource/sedgwick-ave-display/latin-400.css';
+@import '@fontsource/caveat/latin-600.css';
+@import '@fontsource/caveat/latin-700.css';
 @import '@fontsource/big-shoulders-stencil-display/latin-700';
 @import '@fontsource/big-shoulders-stencil-display/latin-900';
 @import '@fontsource/monoton/latin-400.css';
@@ -27,7 +29,7 @@
   --shade: 'Bungee Shade', 'Bricolage Grotesque Variable', sans-serif;
   --spray: 'Rubik Spray Paint', 'Bricolage Grotesque Variable', sans-serif;
   /* Handwriting, for notes written to a friend. */
-  --hand: 'Sedgwick Ave Display', 'Bricolage Grotesque Variable', sans-serif;
+  --hand: 'Caveat', 'Sedgwick Ave Display', cursive;
   /* Pen ink: dark blue, readable on the orange. */
   --pen: #0F1A55;
   --gutter: clamp(20px, 6vw, 104px);

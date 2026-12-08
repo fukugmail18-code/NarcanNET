@@ -61,11 +61,11 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 .join { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 0; }
 /* Notes to a friend, in pen, either side of the cards: above and below them when there is no room beside. */
-.note { grid-column: 1 / -1; max-width: 34ch; font: 400 clamp(1.375rem, 1.7vw, 1.875rem)/1.3 var(--hand); color: var(--pen); }
+.note { grid-column: 1 / -1; max-width: 34ch; font: 600 clamp(1.625rem, 2vw, 2.25rem)/1.2 var(--hand); color: var(--pen); }
 .note p + p { margin-top: 0.7em; }
 .note-left { justify-self: start; rotate: -2.5deg; }
 .note-right { justify-self: end; rotate: 2deg; }
-.note-shout { font-size: 1.25em; }
+.note-shout { font-size: 1.2em; font-weight: 700; }
 @media (min-width: 1360px) {
   .join {
     max-width: 1880px; padding-inline: clamp(24px, 3vw, 64px); align-items: start;

@@ -1,5 +1,6 @@
 // The song: a tiny play and pause button. It only shows when the song file is on this site.
-// With autoplay on, the song starts as the page opens. Browsers often block sound until the visitor
+// With autoplay on, the song starts as the page opens: the <audio autoplay> tag starts it as early as the
+// browser allows, and this asks again at once, before checking the file. Browsers often block sound until the visitor
 // has touched the page, so if that happens it starts on their first tap, click or key press instead.
 // The <audio> element loops on its own, and the button always pauses it.
 
@@ -33,6 +34,10 @@ export async function startMusic(button, audio, fetcher = fetch, { autoplay = fa
     else { audio.pause(); show(false); }
   });
   audio.addEventListener('error', () => { button.hidden = true; stopWaiting(); });
+  // The button follows the song, however it started.
+  audio.addEventListener('play', () => show(true));
+  audio.addEventListener('pause', () => show(false));
+  const started = autoplay ? play() : Promise.resolve(false);
   try {
     // A missing file can come back as the site's own page, so check that it really is audio.
     const answer = await fetcher(audio.src, { method: 'HEAD' });
@@ -40,8 +45,12 @@ export async function startMusic(button, audio, fetcher = fetch, { autoplay = fa
   } catch {
     button.hidden = true;
   }
-  if (!autoplay || button.hidden) return;
-  if (!(await play())) {
+  if (button.hidden) {
+    stopWaiting();
+    if (!audio.paused) audio.pause();
+    return;
+  }
+  if (autoplay && !(await started) && audio.paused) {
     for (const type of GESTURES) document.addEventListener(type, onGesture, { capture: true, signal: waiting.signal });
   }
 }
