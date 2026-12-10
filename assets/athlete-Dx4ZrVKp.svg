@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <!-- The clothes are painted only where the body is. -->
+    <mask id="body" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000" style="mask-type:alpha"><use href="#figure"/></mask>
+  </defs>
+  <g id="props" fill="none" stroke="#D54715" stroke-linecap="round">
+    <circle cx="500" cy="420" r="345" fill="#D54715" stroke="none"/>
+    <path d="M60 880 Q500 820 940 880" stroke-width="18"/>
+    <path d="M20 945 Q500 880 980 945" stroke-width="22"/>
+  </g>
+  <g id="figure" fill="none" stroke="#DAF1CA" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="628" cy="150" r="70" fill="#DAF1CA" stroke="none"/>
+    <!-- A fitted cap worn backwards: the brim sticks out behind him as he runs. -->
+    <path d="M553.2 131.9 A77 77 0 1 1 697.1 183.9 Z" fill="#DAF1CA" stroke="none"/>
+    <path d="M560.7 134.6 L497.3 111.6" stroke-width="22"/>
+    <path d="M600 205 L580 260" stroke-width="66"/>
+    <path d="M565 300 L490 500" stroke-width="136"/>
+    <path d="M590 285 L705 400 L820 300" stroke-width="52"/>
+    <path d="M540 285 L385 330 L318 458" stroke-width="52"/>
+    <path d="M500 530 L715 560" stroke-width="98"/>
+    <path d="M715 560 L690 770" stroke-width="70"/>
+    <path d="M692 790 L770 800" stroke-width="50"/>
+    <path d="M485 530 L400 700" stroke-width="96"/>
+    <path d="M400 700 L190 715" stroke-width="68"/>
+    <path d="M172 712 L150 640" stroke-width="48"/>
+  </g>
+  <!-- An Eagles jersey and matching fitted cap, blue jeans and Timberland-style boots. Tattoos on both forearms. -->
+  <g id="paint" mask="url(#body)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M553.2 131.9 A77 77 0 1 1 697.1 183.9 Z" fill="#004C54"/>
+    <path d="M560.7 134.6 L497.3 111.6" stroke="#004C54" stroke-width="24"/>
+    <path d="M556 140 L700 190" stroke="#A5ACAF" stroke-width="6"/>
+    <text x="0" y="11" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="32" fill="#fff" stroke="#A5ACAF" stroke-width="2" paint-order="stroke" text-anchor="middle" transform="translate(604 104) rotate(20)">E</text>
+    <ellipse cx="654" cy="182" rx="7" ry="9" fill="#1A1210" transform="rotate(20 654 182)"/>
+    <path d="M565 300 L490 500" stroke="#004C54" stroke-width="140"/>
+    <path d="M590 285 L634 329" stroke="#004C54" stroke-width="56"/>
+    <path d="M540 285 L482 302" stroke="#004C54" stroke-width="56"/>
+    <path d="M628 323 L640 335 M488 300 L476 304" stroke="#A5ACAF" stroke-width="8"/>
+    <text x="0" y="0" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="72" fill="#fff" stroke="#A5ACAF" stroke-width="4" paint-order="stroke" text-anchor="middle" transform="translate(536 428) rotate(21)">20</text>
+    <circle cx="492" cy="528" r="62" fill="#3D5F8F"/>
+    <path d="M500 530 L715 560 L692 752" stroke="#3D5F8F" stroke-width="102"/>
+    <path d="M485 530 L400 700 L210 714" stroke="#3D5F8F" stroke-width="100"/>
+    <path d="M520 512 L700 538 M470 540 L392 700" stroke="#2E4A72" stroke-width="4"/>
+    <path d="M692 752 L690 770 M692 790 L770 800" stroke="#D9A25A" stroke-width="58"/>
+    <path d="M690 812 L772 822" stroke="#3B2A1A" stroke-width="10"/>
+    <path d="M210 714 L190 715 M172 712 L150 640" stroke="#D9A25A" stroke-width="58"/>
+    <path d="M150 712 L128 640" stroke="#3B2A1A" stroke-width="10"/>
+    <g stroke="#1D2B3A" stroke-width="4" opacity="0.85">
+      <path d="M735 362 l18 -14 l6 20 Z M770 345 q10 -4 14 6 q-4 10 -14 6"/>
+      <path d="M362 382 q-12 10 -4 24 q14 4 18 -10 Z M346 428 l10 -16 M336 420 l24 6"/>
+    </g>
+  </g>
+</svg>

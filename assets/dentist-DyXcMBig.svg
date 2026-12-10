@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <mask id="script" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <rect width="1000" height="1000" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M722 240 V170 H746 Q770 170 770 190 T746 210 H722 M746 210 L792 262 M792 216 L752 262"/>
+        <path d="M790 310 Q735 318 735 372 A30 30 0 1 0 737 358"/>
+        <ellipse cx="848" cy="358" rx="30" ry="44"/>
+        <path d="M724 450 Q750 424 772 450 T820 450 T880 446"/>
+      </g>
+    </mask>
+    <!-- The clothes are painted only where the body is. -->
+    <mask id="body" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000" style="mask-type:alpha"><use href="#figure"/></mask>
+  </defs>
+  <g id="props" fill="none" stroke="#A3300C" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 560 L430 775 L665 742 L880 850" stroke-width="54"/>
+    <path d="M520 790 V905" stroke-width="64"/>
+    <path d="M370 932 H680" stroke-width="36"/>
+    <path d="M560 40 L470 130 L385 190" stroke-width="24"/>
+    <path d="M250 215 Q300 110 420 160 L440 235 L285 300 Z" fill="#A3300C" stroke-width="20"/>
+    <g mask="url(#script)"><rect x="680" y="120" width="240" height="370" rx="18" fill="#A3300C" stroke="none"/></g>
+  </g>
+  <g id="figure" fill="none" stroke="#FFFAF0" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="205" cy="462" r="72" fill="#FFFAF0" stroke="none"/>
+    <!-- A fitted cap worn forward: the crown over the head, the brim straight out from its bottom edge. -->
+    <path d="M163.9 529.3 A79 79 0 1 1 259.7 405.2 Z" fill="#FFFAF0" stroke="none"/>
+    <path d="M254.8 411.6 L297.1 356.9" stroke-width="22"/>
+    <path d="M235 500 L300 550" stroke-width="70"/>
+    <path d="M310 568 L460 662" stroke-width="136"/>
+    <path d="M470 672 L672 600" stroke-width="96"/>
+    <path d="M672 600 L842 742" stroke-width="72"/>
+    <path d="M858 742 L896 676" stroke-width="50"/>
+    <path d="M335 520 L470 552 L560 530" stroke-width="48"/>
+  </g>
+  <!-- Phillies gear: a red fitted cap with a white P, a red tee, blue sports shorts and white sneakers. -->
+  <g id="paint" mask="url(#body)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M163.9 529.3 A79 79 0 1 1 259.7 405.2 Z" fill="#E81828"/>
+    <path d="M254.8 411.6 L297.1 356.9" stroke="#C3121F" stroke-width="24"/>
+    <path d="M-9 18 V-26 H5 A11 11 0 0 1 5 -4 H-9" stroke="#fff" stroke-width="9" transform="translate(196 424) rotate(-52)"/>
+    <ellipse cx="244" cy="447" rx="7" ry="9" fill="#1A1210" transform="rotate(-52 244 447)"/>
+    <path d="M310 568 L460 662" stroke="#E81828" stroke-width="140"/>
+    <path d="M335 520 L405 537" stroke="#E81828" stroke-width="52"/>
+    <text x="0" y="10" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="28" fill="#fff" text-anchor="middle" transform="translate(390 612) rotate(-58)">PHILLY</text>
+    <path d="M455 676 L620 619" stroke="#002D72" stroke-width="100"/>
+    <path d="M462 698 L622 643" stroke="#fff" stroke-width="7"/>
+    <path d="M858 742 L896 676" stroke="#F7F7F7" stroke-width="54"/>
+    <path d="M854 718 L874 730 M862 704 L882 716 M870 690 L890 702" stroke="#111" stroke-width="5"/>
+  </g>
+</svg>

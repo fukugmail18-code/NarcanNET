@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <mask id="screen" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <rect width="1000" height="1000" fill="#fff"/>
+      <rect x="112" y="452" width="96" height="150" rx="8" fill="#000"/>
+      <path d="M138 492 H182 M138 526 H182 M138 560 H166" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+    </mask>
+    <mask id="labels" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <rect width="1000" height="1000" fill="#fff"/>
+      <rect x="762" y="772" width="76" height="66" rx="6" fill="#000"/>
+      <rect x="880" y="682" width="76" height="90" rx="6" fill="#000"/>
+    </mask>
+    <!-- The clothes are painted only where the body is. -->
+    <mask id="body" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000" style="mask-type:alpha"><use href="#figure"/></mask>
+  </defs>
+  <g id="props" fill="#FF4F00">
+    <rect x="50" y="712" width="520" height="92" rx="34"/>
+    <rect x="80" y="790" width="36" height="130" rx="14"/>
+    <rect x="480" y="790" width="36" height="130" rx="14"/>
+    <g mask="url(#screen)"><rect x="94" y="424" width="132" height="212" rx="24"/></g>
+    <circle cx="226" cy="428" r="32"/>
+    <g mask="url(#labels)">
+      <rect x="744" y="742" width="112" height="178" rx="18"/><rect x="736" y="690" width="128" height="42" rx="12"/>
+      <rect x="866" y="640" width="104" height="280" rx="18"/><rect x="858" y="588" width="120" height="42" rx="12"/>
+    </g>
+  </g>
+  <g id="figure" fill="none" stroke="#DAF1CA" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M375 625 Q300 420 465 365" stroke-width="150"/>
+    <circle cx="592" cy="405" r="76" fill="#DAF1CA" stroke="none"/>
+    <!-- A fitted cap worn forward, its brim pointing down at the floor with his head. -->
+    <path d="M603 322.8 A83 83 0 1 1 563.4 482.8 Z" fill="#DAF1CA" stroke="none"/>
+    <path d="M565.3 475.1 L547.9 545.5" stroke-width="22"/>
+    <path d="M475 365 L555 385" stroke-width="80"/>
+    <path d="M385 648 L625 640" stroke-width="102"/>
+    <path d="M630 645 L622 868" stroke-width="78"/>
+    <path d="M625 888 H700" stroke-width="54"/>
+    <path d="M470 415 L590 590 L672 455" stroke-width="48"/>
+  </g>
+  <!-- Sixers everything: fitted cap, jersey, shorts and sneakers. -->
+  <g id="paint" mask="url(#body)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M603 322.8 A83 83 0 1 1 563.4 482.8 Z" fill="#006BB6"/>
+    <path d="M565.3 475.1 L547.9 545.5" stroke="#ED174C" stroke-width="24"/>
+    <text x="0" y="12" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#fff" stroke="#ED174C" stroke-width="3" paint-order="stroke" text-anchor="middle" transform="translate(632 410) rotate(104)">76</text>
+    <path d="M555 431 q7 6 14 2" stroke="#1A1210" stroke-width="5"/>
+    <path d="M375 625 Q300 420 465 365" stroke="#ED174C" stroke-width="154"/>
+    <path d="M375 625 Q300 420 465 365" stroke="#006BB6" stroke-width="138"/>
+    <text x="0" y="0" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="66" fill="#fff" stroke="#ED174C" stroke-width="4" paint-order="stroke" text-anchor="middle" transform="translate(364 498) rotate(19)">76</text>
+    <path d="M385 648 L575 642" stroke="#006BB6" stroke-width="106"/>
+    <path d="M395 690 L575 685" stroke="#ED174C" stroke-width="10"/>
+    <path d="M622 855 L622 868" stroke="#fff" stroke-width="82"/>
+    <path d="M625 888 H700" stroke="#F7F7F7" stroke-width="58"/>
+    <path d="M632 896 H698" stroke="#ED174C" stroke-width="10"/>
+    <path d="M625 875 L655 885" stroke="#006BB6" stroke-width="8"/>
+  </g>
+</svg>

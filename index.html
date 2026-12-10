@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NarcanNet: one spray at a time</title>
+<meta name="description" content="NarcanNet is a volunteer overdose-response network in the making. Help us launch.">
+<meta name="theme-color" content="#1E1E1E">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-5iCMG5Df.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cfym08g3.css">
+</head>
+<body>
+<a class="r2r-link" href="#console">Ready2Respond</a>
+<a class="help-link" href="#help">Help us launch</a>
+<button type="button" class="music" aria-pressed="false" aria-label="Play music" hidden>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="music-play" d="M4 2.5v11l9-5.5z"/><path class="music-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+</button>
+<audio class="song" src="./audio/song.m4a" loop preload="auto" autoplay></audio>
+
+<main>
+  <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
+    <div class="scrub">
+      <div class="network-stage">
+        <div class="anon-top">
+          <svg class="anon-badge" viewBox="130 130 340 340" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="badge-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F00"/><stop offset="1" stop-color="#D54715"/></linearGradient>
+              <linearGradient id="badge-drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC15A"/><stop offset="1" stop-color="#FF7A1F"/></linearGradient>
+            </defs>
+            <circle cx="300" cy="300" r="150" fill="url(#badge-orange)"/>
+            <circle cx="300" cy="300" r="138" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+            <circle cx="362" cy="214" r="8" fill="#FFFFFF"/>
+            <circle cx="384" cy="194" r="6" fill="#FFFFFF" fill-opacity="0.85"/>
+            <circle cx="401" cy="176" r="4.5" fill="#FFFFFF" fill-opacity="0.65"/>
+            <g>
+              <path d="M300,180 C300,180 222,276 222,328 A78,78 0 0 0 378,328 C378,276 300,180 300,180 Z" fill="url(#badge-drop)"/>
+              <polyline points="238,334 264,334 276,300 292,368 308,288 321,350 330,334 362,334" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="kicker anon-brand">NarcanNET</span>
+        </div>
+        <canvas class="anon-fire" aria-hidden="true"></canvas>
+        <header class="anon-head">
+          <h2 id="network-title"><span class="hidden-text">ANON, short for anonymous</span><canvas class="anon-title" aria-hidden="true"></canvas></h2>
+          <p class="anon-meaning"><span class="anon-expand"><b class="initial">A</b> <b class="initial">N</b>etwork <b class="initial">O</b>f <b class="initial">N</b>urse&rsquo;s</span></p>
+        </header>
+        <div class="anon-map">
+          <canvas class="anon-liquid" aria-hidden="true"></canvas>
+          <canvas class="anon-lines" aria-hidden="true"></canvas>
+          <canvas class="anon-net" tabindex="-1" role="img" aria-label="The planned ANON network: orange lines spreading from Philadelphia along the East Coast, to the West Coast, and through the middle of the country."></canvas>
+          <div class="anon-type" aria-hidden="true">
+            <p class="stack" style="--x: 3%; --y: 6%" data-from="0.04" data-to="0.34" data-text="A Network Of N.U.R.S.E&rsquo;s"></p>
+            <p class="stack" style="--x: 62%; --y: 6%" data-from="0.16" data-to="0.48" data-text="Short for Anonymous"></p>
+            <p class="stack" style="--x: 64%; --y: 66%" data-from="0.3" data-to="0.64" data-text="Bank-grade encryption"></p>
+            <p class="stack" style="--x: 36%; --y: 72%" data-from="0.46" data-to="0.8" data-text="You decide who knows"></p>
+            <p class="stack stack-last" style="--x: 3%; --y: 6%" data-from="0.66" data-lines="3" data-text="Privacy is paramount"></p>
+          </div>
+          <div class="map-controls" role="group" aria-label="Map controls">
+            <button type="button" class="button anon-show" data-action="show">Show the ANON network</button>
+            <button type="button" class="map-button" data-action="in" aria-label="Zoom in">+</button>
+            <button type="button" class="map-button" data-action="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="map-button" data-action="reset" aria-label="Reset map">Reset</button>
+            <button type="button" class="map-button explore" data-action="explore" aria-pressed="false" aria-label="Explore the map">Explore</button>
+            <button type="button" class="map-button" data-action="world">Back to the world</button>
+            <button type="button" class="anon-pause" data-paused="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M4 2.5v11l9-5.5z"/><path class="pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span>Pause letters</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap network-notes">
+      <h3 data-type-motion="gun">Privacy and anonymity come first.</h3>
+      <div class="anon-why">
+        <p class="anon-hand"><strong>NarcanNET</strong> = We intend on using the surrounding communities to solve the Opiate Epidemic by having neighbors just like yourself sign up to become a N.U.R.S.E. = Narcan Urgent Response System Educator, which simply means they are willing to have Narcan Nearby, on their person, in their pocketbook, in their car or at home. If they are the closest responder in proximity to an Overdose, they are willing to Respond, and if they can&rsquo;t respond that day they are willing to at least pass off their Narcan to someone who can.</p>
+        <p class="anon-hand"><strong>ANON = A Network Of N.U.R.S.E&rsquo;s</strong><br>ANON is also short for anonymous, and that is what each User will be called online.<br>We plan to protect ANON with the same kind of encryption banks use to protect your account.</p>
+        <p><span class="anon-hand">Only the sponsors, family and Nurse&rsquo;s an ANON chooses will know who is who. You decide who knows.<br>There has been enough finger pointing and shaming to go around and in our opinion it is a gift and honor to work with these individuals who are struggling. Believe it or not, these people might just be some of the best human beings we have in this country, so your damn right this will be our privilege to help these people on their journey</span> and they may just be what&rsquo;s missing in this Country. They might just be what stops this Country from crumbling. You&rsquo;ll have to ask them how! Godspeed, Jc</p>
+      </div>
+      <p class="small">Press &ldquo;Show the ANON network&rdquo;, zoom with Ctrl or &#8984; and the mouse wheel, or pinch with two fingers. &ldquo;Explore&rdquo; lets you drag and use the arrow keys; Esc leaves it.</p>
+      <details class="every-city">
+        <summary>Cities in the planned network</summary>
+        <p>Philadelphia first. Then the East Coast: Camden, Wilmington, Trenton, New York, Newark, Baltimore, Washington, Boston, Providence, Hartford, Pittsburgh, Richmond, Norfolk, Charlotte, Atlanta, Jacksonville, Orlando, Tampa and Miami. Then the West Coast: Los Angeles, San Diego, San Francisco, Oakland, Sacramento, Portland, Seattle, Las Vegas and Phoenix. Then the middle: Chicago, Detroit, Columbus, Cleveland, Cincinnati, Louisville, Nashville, St. Louis, Indianapolis, Kansas City, Minneapolis, Denver, Albuquerque, Dallas and Houston.</p>
+      </details>
+      <p class="small">Map data: Natural Earth and the US Census Bureau, both public domain.</p>
+    </div>
+  </section>
+
+  <section id="story" aria-label="One story, from the start" data-chapter="0" data-progress="0">
+    <div class="stage">
+      <canvas id="gel" aria-hidden="true"></canvas>
+      <canvas id="fluid" aria-hidden="true"></canvas>
+
+      <header class="opening">
+        <h1 class="hidden-text">NarcanNet. One spray at a time.</h1>
+        <svg id="logo" viewBox="0 0 1500 560" aria-hidden="true">
+          <defs>
+            <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF4F00"/><stop offset="1" stop-color="#D54715"/>
+            </linearGradient>
+          </defs>
+          <g id="icon">
+            <circle id="halo" cx="285" cy="280" r="270" fill="#FF5A00" fill-opacity="0.8"/>
+            <g transform="translate(-20,-20)">
+              <circle id="disc" cx="300" cy="300" r="150" fill="url(#orange)"/>
+              <g id="trim">
+                <circle cx="300" cy="300" r="138" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+                <circle cx="362" cy="214" r="8" fill="#FFFFFF"/>
+                <circle cx="384" cy="194" r="6" fill="#FFFFFF" fill-opacity="0.85"/>
+                <circle cx="401" cy="176" r="4.5" fill="#FFFFFF" fill-opacity="0.65"/>
+              </g>
+              <path id="drop" d="M300,180 C300,180 222,276 222,328 A78,78 0 0 0 378,328 C378,276 300,180 300,180 Z" fill="#DAF1CA"/>
+            </g>
+          </g>
+          <polyline id="beat" points="218,314 244,314 256,280 272,348 288,268 301,330 310,314 342,314" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="wordmark">
+            <text class="mark" x="490" y="300" font-size="130" letter-spacing="4"><tspan fill="#DAF1CA">NARCAN</tspan><tspan fill="url(#orange)">NET</tspan></text>
+            <rect x="496" y="338" width="90" height="6" rx="3" fill="url(#orange)"/>
+            <path d="M598 341 H1388" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+            <text class="tag" x="494" y="410" font-size="36" letter-spacing="14" fill="#FFFFFF">ONE SPRAY <tspan fill="#FF4F00">•</tspan> AT A TIME</text>
+          </g>
+        </svg>
+        <p class="cue" aria-hidden="true">Scroll to let it fall</p>
+      </header>
+
+      <article class="chapter" data-chapter-copy="1">
+        <img src="./assets/dentist-DyXcMBig.svg" alt="A young man in Phillies gear, a red fitted cap with a P, a red tee, shorts and white sneakers, lying back in a dental chair under a lamp, with a prescription for 60 pills." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Where it began</p>
+          <h2>Seventeen. A toothache. Sixty Vicodin, no questions asked.</h2>
+          <blockquote><p>Doctors and dentists handed OxyContin and extra-strength Vicodin to kids in high school. I was one of them.</p></blockquote>
+        </div>
+      </article>
+      <article class="chapter" data-chapter-copy="2">
+        <img src="./assets/aftermath-D465fqCb.svg" alt="A young man slumped on the ground beneath a streetlight, in a black tank top, brown pants, work boots and a backwards fitted cap, a Sixers backpack on his back and tattoos on his arm." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Around 2001</p>
+          <h2>OxyContin hit the streets of Philly.</h2>
+          <p>Looking back, the Percocets were just the warm-up.</p>
+          <blockquote class="story"><p>Within a year or two of us being introduced to Percocets, we invaded Afghanistan, and OxyContin hit the street. It hit Philly like nowhere else I&rsquo;ve seen. MTV came down to film it. Kids who the year before were eating a Percocet a few times a week were now broke, homeless, and stealing anything that wasn&rsquo;t nailed down, strung out in alleyways and run-down parks. Most of them hit rock bottom before they ever graduated high school.</p><p><strong>Is it just bad luck, or is it by design?</strong></p></blockquote>
+        </div>
+      </article>
+      <article class="chapter" data-chapter-copy="3">
+        <img src="./assets/refills-llvFrz9z.svg" alt="A young man in Sixers everything, cap, jersey, shorts and sneakers, hunched on the edge of a bed, head in hand, beside empty pill bottles and a phone full of missed calls." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">Then</p>
+          <h2>Fentanyl came around, and everybody started dying.</h2>
+          <p>I was losing multiple friends in a month.</p>
+          <blockquote class="story"><p>As bad as we thought OxyContin was, Oxy had a big brother, and that brother had an even bigger one: fentanyl. Just as the people who could no longer afford Oxy were turning to heroin, along came the new spider. She wrapped every one of them up in her web and began the slow process of suffocating them before she killed them. They never had a chance.</p><p><strong>So again I ask you: is it just bad luck, or is it by design?</strong></p></blockquote>
+        </div>
+      </article>
+      <article class="chapter" data-chapter-copy="4">
+        <img src="./assets/athlete-Dx4ZrVKp.svg" alt="A young man running in full stride in front of the sun, in an Eagles jersey, a matching fitted cap worn backwards, blue jeans and work boots, with tattoos on his forearms." width="1000" height="1000">
+        <div class="copy">
+          <p class="when">In the end</p>
+          <h2>Everybody tried to outrun it. Nobody made it, including myself.</h2>
+          <p>No matter where you go, you always bring yourself with you.</p>
+          <blockquote class="story"><p>And the drug kept changing. The fentanyl got stronger. Then came tranq, a sedative that Narcan can&rsquo;t touch because it isn&rsquo;t an opioid. It got harder and harder to bring people back. Sometimes it takes two or three sprays now. That&rsquo;s not a reason to give up on Narcan. It&rsquo;s the reason to carry more than one.</p><p>We were told the cartels were behind it all. Maybe. But OxyContin&rsquo;s maker pleaded guilty, twice, over how it sold that drug. This was a new drug rollout and Big Pharma didn&rsquo;t care about costs, which was us. Their only concerns were the profits and prophets.</p><p><strong>Luck had nothing to do with it.</strong></p></blockquote>
+        </div>
+      </article>
+      <article class="chapter ending" data-chapter-copy="5">
+        <div class="copy">
+          <h2 class="redo">So was it bad luck? Do drug traffickers go out of their way to extend the half-life of their product to outlast the little bit of help the addicts are receiving? I think they like repeat customers! They don&rsquo;t strike me as a group who&rsquo;s too concerned with overpopulation. Like I already said, luck had nothing to do with it. <em>I guess we are just a Company after all and not a Country.</em></h2>
+          <p class="motto">ONE SPRAY • AT A TIME</p>
+          <a class="button" href="#help">Help us launch</a>
+        </div>
+      </article>
+
+      <svg id="pulse" aria-hidden="true"><polyline class="ahead"/><polyline class="done"/></svg>
+    </div>
+  </section>
+
+  <section id="count" aria-labelledby="count-title" data-progress="0">
+    <div class="scrub">
+      <div class="count-stage">
+        <header class="count-head">
+          <p class="kicker" data-type-motion="gun">United States, 1999 to 2025</p>
+          <h2 id="count-title" data-type-motion="scatter">The Count</h2>
+        </header>
+        <p class="tally"><span class="tally-number">1,403,297</span> <span class="tally-label">Americans dead of overdoses since 1999</span></p>
+        <figure class="chart">
+          <svg class="chart-svg" viewBox="-36 -12 1152 428" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="estimate" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#4F9CC7"/><rect width="4" height="10" fill="#89CFF0"/></pattern></defs><line class="ground-line" x1="0" x2="1080" y1="372" y2="372"/><rect class="bar" data-year="1999" x="5.6" y="320.5" width="28.8" height="51.5"/><rect class="bar" data-year="2000" x="45.6" y="318.8" width="28.8" height="53.2"/><rect class="bar" data-year="2001" x="85.6" y="312.7" width="28.8" height="59.3"/><rect class="bar" data-year="2002" x="125.6" y="300.1" width="28.8" height="71.9"/><rect class="bar" data-year="2003" x="165.6" y="293.2" width="28.8" height="78.8"/><rect class="bar" data-year="2004" x="205.6" y="288.2" width="28.8" height="83.8"/><rect class="bar" data-year="2005" x="245.6" y="280.9" width="28.8" height="91.1"/><rect class="bar" data-year="2006" x="285.6" y="266.8" width="28.8" height="105.2"/><rect class="bar" data-year="2007" x="325.6" y="261.9" width="28.8" height="110.1"/><rect class="bar" data-year="2008" x="365.6" y="260.6" width="28.8" height="111.4"/><rect class="bar" data-year="2009" x="405.6" y="258.9" width="28.8" height="113.1"/><rect class="bar" data-year="2010" x="445.6" y="254.8" width="28.8" height="117.2"/><rect class="bar" data-year="2011" x="485.6" y="245.6" width="28.8" height="126.4"/><rect class="bar" data-year="2012" x="525.6" y="245.1" width="28.8" height="126.9"/><rect class="bar" data-year="2013" x="565.6" y="237.5" width="28.8" height="134.5"/><rect class="bar" data-year="2014" x="605.6" y="228.1" width="28.8" height="143.9"/><rect class="bar" data-year="2015" x="645.6" y="211.8" width="28.8" height="160.2"/><rect class="bar" data-year="2016" x="685.6" y="177.5" width="28.8" height="194.5"/><rect class="bar" data-year="2017" x="725.6" y="157.3" width="28.8" height="214.7"/><rect class="bar" data-year="2018" x="765.6" y="166.0" width="28.8" height="206.0"/><rect class="bar" data-year="2019" x="805.6" y="156.1" width="28.8" height="215.9"/><rect class="bar" data-year="2020" x="845.6" y="91.3" width="28.8" height="280.7"/><rect class="bar" data-year="2021" x="885.6" y="45.8" width="28.8" height="326.2"/><rect class="bar" data-year="2022" x="925.6" y="42.0" width="28.8" height="330.0"/><rect class="bar" data-year="2023" x="965.6" y="51.0" width="28.8" height="321.0"/><rect class="bar provisional" data-year="2024" x="1005.6" y="123.4" width="28.8" height="248.6"/><rect class="bar provisional" data-year="2025" x="1045.6" y="158.1" width="28.8" height="213.9"/><text class="year" x="20.0" y="406">1999</text><text class="year" x="260.0" y="406">2005</text><text class="year" x="460.0" y="406">2010</text><text class="year" x="660.0" y="406">2015</text><text class="year" x="860.0" y="406">2020</text><text class="year" x="1060.0" y="406">2025</text><text class="callout" data-for="2022" x="940.0" y="28.0">107,941</text><text class="callout" data-for="2025" x="1060.0" y="144.1">69,973</text></svg>
+          <figcaption>Drug overdose deaths each year. Striped bars are provisional CDC estimates.</figcaption>
+        </figure>
+        <div class="count-end">
+          <p class="year-line"><strong>2025: 69,973.</strong> They call it progress.</p>
+          <blockquote class="dashes">
+            <p>&ldquo;Something about this chart bothered me. I couldn&rsquo;t understand why or how overdose deaths dropped so sharply, so I did a deep dive.&rdquo;</p>
+            <p class="attribution">&mdash; <span class="founder-name">NarcanNet&rsquo;s founder, Philadelphia</span>. <a href="#count-truth" class="read-more" aria-controls="count-truth" aria-expanded="false">Read what I found</a></p>
+          </blockquote>
+          <!-- Drawn by hand: a circled "Please READ" with an arrow up to the link. -->
+          <svg class="please-read" viewBox="0 0 520 220" aria-hidden="true">
+            <path class="pr-arrow" d="M300 118 C 300 70, 230 72, 214 22 M 196 44 L 212 18 L 238 36"/>
+            <path class="pr-ring" d="M118 132 C 104 92, 196 66, 300 70 C 420 74, 494 102, 486 150 C 478 198, 360 214, 250 210 C 140 206, 70 186, 84 146 C 92 122, 150 104, 214 100"/>
+            <text class="pr-words" x="284" y="172" text-anchor="middle">Please READ</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="wrap count-notes">
+      <div class="count-truth dashes" id="count-truth" tabindex="-1" hidden>
+        <p>Something about this chart bothered me. I couldn&rsquo;t understand why or how overdose deaths dropped so sharply. I knew budgets were being cut, and nothing new had been introduced that could bend the curve like that. So I did my due diligence and took a deep dive.</p>
+        <p>As usual, our politicians and managers didn&rsquo;t let me down. It turns out they really have no bottom and no shame. They cooked the books: they reclassified what an opiate overdose is, and took out the opiate overdose deaths of people who died with both fentanyl and tranq in their system.</p>
+        <p>It didn&rsquo;t matter that they were found with a needle in their arm and fetty in their system. Under the new classification, tranq isn&rsquo;t an opiate, so they could blame the death on the tranq instead of the fentanyl. That dropped 20,000 to 30,000 deaths in one year, so they could claim what they&rsquo;re doing is working and that maybe the tide is turning on this epidemic. That&rsquo;s what they were selling, at least.</p>
+        <p>Just so you know, these are the same people responsible for bringing the fentanyl into our country. That&rsquo;s for another time!</p>
+        <p class="attribution">&mdash; <span class="founder-name">NarcanNet&rsquo;s founder, Philadelphia</span>. This is the founder&rsquo;s belief, not a CDC finding.</p>
+      </div>
+      <h3 data-type-motion="gun">Every number here is a minimum.</h3>
+      <ul class="minimum">
+        <li>Tranq (xylazine) has no medical code of its own, so it is easy to miss on a death certificate.</li>
+        <li>Testing for it isn&rsquo;t routine. It happens only when a medical examiner asks for it.</li>
+        <li>Some Pennsylvania counties under-report which drugs were involved in a death.</li>
+      </ul>
+      <details class="every-year">
+        <summary>See every year</summary>
+        <table><thead><tr><th scope="col">Year</th><th scope="col">Overdose deaths</th></tr></thead><tbody><tr><th scope="row">1999</th><td>16,849</td></tr><tr><th scope="row">2000</th><td>17,415</td></tr><tr><th scope="row">2001</th><td>19,394</td></tr><tr><th scope="row">2002</th><td>23,518</td></tr><tr><th scope="row">2003</th><td>25,785</td></tr><tr><th scope="row">2004</th><td>27,424</td></tr><tr><th scope="row">2005</th><td>29,813</td></tr><tr><th scope="row">2006</th><td>34,425</td></tr><tr><th scope="row">2007</th><td>36,010</td></tr><tr><th scope="row">2008</th><td>36,450</td></tr><tr><th scope="row">2009</th><td>37,004</td></tr><tr><th scope="row">2010</th><td>38,329</td></tr><tr><th scope="row">2011</th><td>41,340</td></tr><tr><th scope="row">2012</th><td>41,502</td></tr><tr><th scope="row">2013</th><td>43,982</td></tr><tr><th scope="row">2014</th><td>47,055</td></tr><tr><th scope="row">2015</th><td>52,404</td></tr><tr><th scope="row">2016</th><td>63,632</td></tr><tr><th scope="row">2017</th><td>70,237</td></tr><tr><th scope="row">2018</th><td>67,367</td></tr><tr><th scope="row">2019</th><td>70,630</td></tr><tr><th scope="row">2020</th><td>91,799</td></tr><tr><th scope="row">2021</th><td>106,699</td></tr><tr><th scope="row">2022</th><td>107,941</td></tr><tr><th scope="row">2023</th><td>105,007</td></tr><tr><th scope="row">2024</th><td>81,313 (provisional)</td></tr><tr><th scope="row">2025</th><td>69,973 (provisional)</td></tr></tbody></table>
+      </details>
+      <h4>Sources</h4>
+      <ul class="sources"><li><a href="https://www.cdc.gov/nchs/data/databriefs/db428-tables.pdf">CDC NCHS Data Brief 428: Drug Overdose Deaths in the United States, 1999–2020 (data tables)</a></li><li><a href="https://www.cdc.gov/nchs/products/databriefs/db522.htm">CDC NCHS Data Brief 522: Drug Overdose Deaths in the United States, 2003–2023</a></li><li><a href="https://www.cdc.gov/nchs/pressroom/releases/20260513.html">CDC NCHS, 13 May 2026: U.S. Overdose Deaths Decrease for Third Consecutive Year in 2025</a></li><li><a href="https://www.cdc.gov/nchs/data/vsrr/vsrr030.pdf">CDC NCHS: Drug Overdose Deaths Involving Xylazine</a></li></ul>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="why-title" data-progress="0">
+    <div class="scrub">
+      <div class="why-stage">
+        <header class="why-head">
+          <p class="kicker" data-type-motion="gun">In my own words</p>
+          <h2 id="why-title" data-type-motion="gun">Why I started NarcanNet</h2>
+        </header>
+        <div class="losses">
+          <p class="ink-note" data-type-motion="write">I lost my brother and 3 of 4 best friends and almost half my graduating class along with guys who were in my inner circle of friends and were as good of brothers as they come.</p>
+        </div>
+        <div class="remembered">
+          <ol class="names" aria-label="Some of the people I lost">
+            <li>John C. Pooh Bear</li><li>Jeff S.</li><li>Vince M.</li><li>Dave E.</li><li>Jason S.</li><li>Danny S.</li>
+            <li>Bear <small>(the one and only)</small></li><li>Billy B. &amp; Nick B.</li><li>Billy lil cousin</li><li>JJ Coleman</li>
+          </ol>
+          <p class="more" data-type-motion="sway">And the list goes on and on&hellip;</p>
+        </div>
+        <div class="family">
+          <p>My mom found John. She had a heart attack on the spot, and another six months later. My dad had his first stroke six months after John died, and three more after it. The last one took him three years ago.</p>
+          <p class="family-weight">One overdose took my whole family down with it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="letter">
+      <p>I lost my brother John along with 3 of 4 of my best friends, brothers from another mother, as well as some of the kindest and dopest friends I could have the privilege of getting to know. They were soldiers, brothers, athletes and definitely the type of guys you want standing next to you when you gotta throw hands, because we&rsquo;re from Philly and that&rsquo;s just how we do over here. Even now I still miss them!!!</p>
+      <p>That&rsquo;s what kind of people they were and the kind of impact they made on you. Each one of these guys were studs with hearts of gold. You may view them one way because of how they died, but I gotta tell you that&rsquo;s the very, very last thing I would bring up to give you a picture of who they were. You would&rsquo;ve loved them!</p>
+      <p>So let&rsquo;s help the next generation to not have the same unfortunate fate. <strong>Stand on Business!</strong></p>
+      <p class="sign-off" data-type-motion="write">With Love, J Cannon</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap what">
+      <div>
+        <h2 data-type-motion="gun">Be the closest person with Narcan.</h2>
+        <p class="lead">NarcanNet will be a network of N.U.R.S.E. volunteers. It stands for Narcan Urgent Response System Educator. You sign up, you carry Narcan, and when someone nearby overdoses, you may be the one who can reach them first.</p>
+      </div>
+      <div class="what-side">
+      <p class="acrostic" aria-hidden="true"><span><b>N</b>arcan</span><span><b>U</b>rgent</span><span><b>R</b>esponse</span><span><b>S</b>ystem</span><span><b>E</b>ducator</span></p>
+      <div class="figure" data-figure="hub" data-label="A hub with eight volunteers around it; the one nearest you lights up"></div>
+      </div>
+      <ul class="promises">
+        <li><h3>Carry it</h3><p>Keep Narcan in your bag, at home or in your car.</p></li>
+        <li><h3>Go if you can</h3><p>If you're the closest and you're able, you respond.</p></li>
+        <li><h3>Hand it off if you can't</h3><p>Pass your Narcan to a volunteer who can get there.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="how-head">
+        <div>
+          <h2 data-type-motion="scatter">When a bracelet senses trouble</h2>
+          <p class="lead"><span class="planned">Planned</span> Someone you love wears a bracelet that reads heart rate and oxygen. This is what we're building it to do.</p>
+        </div>
+        <div class="figure" data-figure="relay" data-label="An alert travelling from a hub out along four branches to the volunteers nearest the wearer"></div>
+      </div>
+      <ol class="steps">
+        <li>The bracelet notices dangerous changes in heart rate or oxygen.</li>
+        <li>Our AI tries to reach the wearer.</li>
+        <li>No answer? 911 and the two closest N.U.R.S.E. volunteers are alerted together.</li>
+        <li>Then their sponsor and family.</li>
+      </ol>
+      <p class="privacy">We're designing the network around public and private keys, so only the right people can read an alert.</p>
+      <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+    </div>
+  </section>
+
+  <section id="console" aria-labelledby="console-title">
+    <div class="wrap">
+      <h2 id="console-title" data-type-motion="scatter">The responder console</h2>
+      <p class="lead"><span class="planned">Planned</span> What a N.U.R.S.E. volunteer could see when the bracelet raises an alert. Try it: everything here is demo data.</p>
+      <div class="console" data-ready="idle">
+        <article class="panel ready" aria-labelledby="ready-title">
+          <header class="panel-head"><h3 id="ready-title">READY2RESPOND</h3><span class="chip">Demo data</span></header>
+          <p class="ready-status" role="status">On call. Not alerted.</p>
+          <div class="ready-body">
+            <button class="thumb" type="button" aria-describedby="thumb-help" disabled>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="thumb-track" cx="60" cy="60" r="54"/>
+                <circle class="thumb-fill" cx="60" cy="60" r="54" pathLength="100"/>
+                <g class="thumb-print">
+                  <path d="M42 78c-4-8-5-18 0-26 6-9 20-11 28-3 6 6 7 15 5 24"/>
+                  <path d="M50 84c-4-8-6-18-1-25 4-5 12-6 16-1 4 5 4 13 2 22"/>
+                  <path d="M58 86c-3-8-4-15-2-20 2-3 6-3 7 1 2 6 1 13-1 19"/>
+                  <path d="M36 66c-1-10 4-22 15-27 11-5 24-2 31 8"/>
+                  <path d="M34 50c7-12 22-18 36-13"/>
+                </g>
+              </svg>
+              <span class="thumb-label">Hold</span>
+            </button>
+            <div class="ready-side">
+              <p id="thumb-help" class="ready-help">When an alert comes in, hold your thumb on the pad for one second to confirm you have Narcan with you.</p>
+              <button class="console-button ready-alert" type="button">Simulate an alert</button>
+              <button class="console-button ready-fallback" type="button" hidden>Confirm without print</button>
+              <button class="console-button ready-reset" type="button" hidden>Start over</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel route" aria-labelledby="route-title">
+          <header class="panel-head"><h3 id="route-title">Route</h3><span class="chip">Demo data</span></header>
+          <p class="route-next" aria-live="polite">Waiting for an alert.</p>
+          <div class="route-map">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Street map: your location, the route, and the overdose two blocks away">
+              <g class="route-streets">
+                <path d="M0 40H320M0 92H320M0 168H320M34 0V200M134 0V200M200 0V200M262 0V200"/>
+                <path class="route-minor" d="M0 130H320M84 0V200M300 0V200"/>
+              </g>
+              <path class="route-line" d="M34 168H134V92H262"/>
+              <circle class="route-od" cx="262" cy="92" r="7"/>
+              <circle class="route-od-ring" cx="262" cy="92" r="7"/>
+              <g class="route-car" transform="translate(34 168)">
+                <rect x="-9" y="-5.5" width="18" height="11" rx="3"/>
+                <rect class="route-car-glass" x="1" y="-4" width="5" height="8" rx="1.5"/>
+              </g>
+            </svg>
+            <p class="route-lock">Confirm READY2RESPOND to see the route.</p>
+          </div>
+          <p class="route-eta"><strong class="route-eta-value">--</strong></p>
+          <ol class="route-steps"></ol>
+        </article>
+
+        <form class="panel ask" aria-labelledby="ask-title">
+          <header class="panel-head"><h3 id="ask-title">Talk to ANON</h3><span class="chip">Demo replies</span></header>
+          <div class="ask-voice">
+            <button class="mic" type="button" aria-pressed="false" aria-label="Speak to ANON">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mic-body" x="9" y="3" width="6" height="11" rx="3"/><path class="mic-stand" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><rect class="mic-stop" x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </button>
+            <canvas class="ask-wave" aria-hidden="true"></canvas>
+          </div>
+          <p class="ask-hint">Voice first. Press the mic and speak, or type below. This demo plays a sample question and does not use your microphone.</p>
+          <div class="ask-type">
+            <label class="hidden-text" for="ask-text">Ask ANON</label>
+            <input id="ask-text" name="ask" type="text" autocomplete="off" placeholder="Ask about Narcan, breathing, the route…">
+            <button class="console-button" type="submit">Send</button>
+          </div>
+        </form>
+
+        <article class="panel answer" aria-labelledby="answer-title">
+          <header class="panel-head"><h3 id="answer-title">ANON says</h3><span class="chip">Demo replies</span></header>
+          <div class="answer-log" aria-live="polite"></div>
+        </article>
+
+        <article class="panel vital bpm" aria-labelledby="bpm-title">
+          <header class="panel-head"><h3 id="bpm-title">Heart rate</h3><span class="chip">Demo</span></header>
+          <p class="vital-read"><span class="vital-num">72</span> <span class="vital-unit">BPM</span></p>
+          <canvas class="vital-trace" role="img" aria-label="Heart rate trace"></canvas>
+          <p class="vital-state">Normal</p>
+        </article>
+
+        <article class="panel vital spo2" aria-labelledby="spo2-title">
+          <header class="panel-head"><h3 id="spo2-title">Oxygen</h3><span class="chip">Demo</span></header>
+          <p class="vital-read"><span class="vital-num">97</span> <span class="vital-unit">SpO&#8322; %</span></p>
+          <canvas class="vital-trace" role="img" aria-label="Oxygen trace"></canvas>
+          <p class="vital-state">Normal</p>
+        </article>
+
+        <figure class="panel block">
+          <canvas class="philly" role="img" aria-label="City blocks of brick buildings at night, all the same height, with black roofs, lit windows and light running along the streets. Police cars and old sedans on big rims drive by, and people walk the pavements. One building is marked as the volunteer and, once there is an alert, another as the overdose."></canvas>
+          <div class="tag tag-you" aria-hidden="true"><span>You<small>On call</small></span></div>
+          <div class="tag tag-od" aria-hidden="true"><span>Overdose<small>0.9 mi away</small></span></div>
+          <figcaption class="block-key"><span class="key-you">You</span> <span class="key-od">Overdose</span> <span class="chip">Demo data</span></figcaption>
+        </figure>
+      </div>
+      <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+    </div>
+  </section>
+
+  <section id="help" tabindex="-1">
+    <div class="wrap give">
+      <div>
+        <h2 data-type-motion="sway">Keep the Pulse</h2>
+        <p class="lead">Volunteers carry the Narcan. You keep the network awake.</p>
+        <p>Your gift goes to the part nobody sees: building the network, testing it, fixing it, and keeping it running day and night. Give before we launch and you're a Founding Donor.</p>
+      </div>
+      <div id="giving">
+        <fieldset class="choice">
+          <legend>How often</legend>
+          <label><input type="radio" name="frequency" value="monthly" checked><span>Monthly</span></label>
+          <label><input type="radio" name="frequency" value="once"><span>One time</span></label>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>How much</legend>
+          <div id="amounts"></div>
+        </fieldset>
+        <button class="button" id="donate" type="button" disabled>Opening soon</button>
+        <p class="small">Gifts will be handled by a donation provider. Card details never touch this site.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="free-forever">
+        <p class="free-shout" data-type-motion="gun">We have to keep it free.</p>
+        <p class="free-why">We have to keep it so those that need to be on the network can be on the network for as long as they need, <em>free of charge!</em></p>
+        <p class="free-thanks">You can thank my brothers for that when you see them&hellip;</p>
+      </div>
+    </div>
+
+    <div class="wrap join">
+      <p class="note note-left" id="note-love" data-type-motion="write">If you want to show us love and help cover costs for upkeep, bug removal, but mainly the AI, we would greatly appreciate it.</p>
+
+      <section id="nurse" aria-labelledby="nurse-title">
+        <h3 id="nurse-title">Become a N.U.R.S.E.</h3>
+        <p>Narcan Urgent Response System Educator. Put your name down now, and we'll write when training and signups open.</p>
+        <form id="nurse-form">
+          <fieldset disabled>
+            <legend class="hidden-text">Your details</legend>
+            <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+            <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}" title="Five digits" required></label>
+            <div class="roles" role="radiogroup" aria-label="How you can help">
+              <label><input type="radio" name="role" value="respond" required> I can respond</label>
+              <label><input type="radio" name="role" value="handoff"> I can hand off my Narcan</label>
+              <label><input type="radio" name="role" value="both"> Both</label>
+            </div>
+          </fieldset>
+          <p class="small soon">Signups aren't open yet.</p>
+          <button class="button" type="submit" disabled>Opening soon</button>
+          <p role="status"></p>
+        </form>
+      </section>
+
+      <section id="bracelet" aria-labelledby="bracelet-title">
+        <h3 id="bracelet-title">Sponsor someone you love</h3>
+        <p>They choose to wear it. You help make it possible. Join the waitlist, and we'll write when bracelets are ready.</p>
+        <form id="bracelet-form">
+          <fieldset disabled>
+            <legend class="hidden-text">Your details</legend>
+            <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          </fieldset>
+          <p class="small soon">The waitlist isn't open yet.</p>
+          <button class="button" type="submit" disabled>Opening soon</button>
+          <p role="status"></p>
+        </form>
+        <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+      </section>
+
+      <div class="note note-right">
+        <p id="note-ask" data-type-motion="write" data-write-after="note-love">But we&rsquo;re only asking that you buy as many bracelets for your loved ones as possible, especially the ones you know need it and definitely the ones that you&rsquo;re not sure about.</p>
+        <p class="note-shout" data-type-motion="write" data-write-after="note-ask">Get them on the Network b4 it&rsquo;s too late!</p>
+      </div>
+    </div>
+
+    <div class="wrap final-word">
+      <h2 class="hidden-text">A final word</h2>
+      <p>If we do this right, we save a million people over the next ten years, and that&rsquo;s just the overdose side of this network.</p>
+      <p>From there we move on to EpiPens and heart attacks, sleep apnea and diabetes, and then, dare I say it, kidnappings, rapes and murders.</p>
+      <p>If we actually become a community, and don&rsquo;t just use the word, we can stop the bad things happening in this country.</p>
+      <p class="final-you">You deserve it. Your kids deserve a fair shot at life, and you can be the one to give it to them. I don&rsquo;t think you want to miss that.</p>
+      <p class="godspeed" data-type-motion="write">Godspeed!</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="notice">NarcanNet is not live. In an emergency, call 911.</p>
+    <ul>
+      <li><a href="tel:988">988 Suicide &amp; Crisis Lifeline: call or text 988</a></li>
+      <li><a href="tel:+18006624357">SAMHSA National Helpline: 1-800-662-4357</a></li>
+    </ul>
+    <p><button class="plain" id="share" type="button" hidden>Share this story</button> <span id="share-status" role="status"></span></p>
+    <p class="small motto">ONE SPRAY • AT A TIME</p>
+  </div>
+</footer>
+</body>
+</html>
