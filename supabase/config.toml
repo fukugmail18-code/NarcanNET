@@ -1,0 +1,8 @@
+# Only the parts of the Supabase config that NarcanNET changes.
+# The site calls these functions without a Supabase sign-in, so the gateway's JWT
+# check is off. Each function checks the caller's origin and rate-limits by a hash of its IP.
+[functions.signup]
+verify_jwt = false
+
+[functions.ask-anon]
+verify_jwt = false
