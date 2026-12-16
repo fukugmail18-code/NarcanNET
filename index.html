@@ -3,14 +3,16 @@
 <head>
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))location.replace("https:"+location.href.substring(5));</script>
 <meta charset="utf-8">
+<style>html.dressing{background:#000}html.dressing body{visibility:hidden}</style>
+<script>(function(e){e.classList.add("dressing");setTimeout(function(){e.classList.remove("dressing")},3500)})(document.documentElement);</script>
+<script src="./narcannet-backend.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NarcanNet: one spray at a time</title>
 <meta name="description" content="NarcanNet is a volunteer overdose-response network in the making. Help us launch.">
 <meta name="theme-color" content="#1E1E1E">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script src="./narcannet-backend.js"></script>
-  <script type="module" crossorigin src="./assets/index-5iCMG5Df.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cfym08g3.css">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-nob0kiwI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-PZKu6tLS.css">
 </head>
 <body>
 <a class="r2r-link" href="#console">Ready2Respond</a>
@@ -18,7 +20,7 @@
 <button type="button" class="music" aria-pressed="false" aria-label="Play music" hidden>
   <svg viewBox="0 0 16 16" aria-hidden="true"><path class="music-play" d="M4 2.5v11l9-5.5z"/><path class="music-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
 </button>
-<audio class="song" src="./audio/song.m4a" loop preload="auto" autoplay></audio>
+<audio class="song" src="./audio/song.m4a" loop preload="auto"></audio>
 
 <main>
   <section id="network" aria-labelledby="network-title" data-progress="0" data-lit="0" data-state="world">
@@ -58,8 +60,8 @@
             <p class="stack" style="--x: 36%; --y: 72%" data-from="0.46" data-to="0.8" data-text="You decide who knows"></p>
             <p class="stack stack-last" style="--x: 3%; --y: 6%" data-from="0.66" data-lines="3" data-text="Privacy is paramount"></p>
           </div>
-          <div class="map-controls" role="group" aria-label="Map controls">
-            <button type="button" class="button anon-show" data-action="show">Show the ANON network</button>
+          <div class="map-controls" role="group" aria-label="Map controls" hidden>
+            <button type="button" class="button anon-show" data-action="show" aria-label="ANON-NET: Show the ANON network">ANON-NET</button>
             <button type="button" class="map-button" data-action="in" aria-label="Zoom in">+</button>
             <button type="button" class="map-button" data-action="out" aria-label="Zoom out">&minus;</button>
             <button type="button" class="map-button" data-action="reset" aria-label="Reset map">Reset</button>
@@ -77,7 +79,6 @@
         <p class="anon-hand"><strong>ANON = A Network Of N.U.R.S.E&rsquo;s</strong><br>ANON is also short for anonymous, and that is what each User will be called online.<br>We plan to protect ANON with the same kind of encryption banks use to protect your account.</p>
         <p><span class="anon-hand">Only the sponsors, family and Nurse&rsquo;s an ANON chooses will know who is who. You decide who knows.<br>There has been enough finger pointing and shaming to go around and in our opinion it is a gift and honor to work with these individuals who are struggling. Believe it or not, these people might just be some of the best human beings we have in this country, so your damn right this will be our privilege to help these people on their journey</span> and they may just be what&rsquo;s missing in this Country. They might just be what stops this Country from crumbling. You&rsquo;ll have to ask them how! Godspeed, Jc</p>
       </div>
-      <p class="small">Press &ldquo;Show the ANON network&rdquo;, zoom with Ctrl or &#8984; and the mouse wheel, or pinch with two fingers. &ldquo;Explore&rdquo; lets you drag and use the arrow keys; Esc leaves it.</p>
       <details class="every-city">
         <summary>Cities in the planned network</summary>
         <p>Philadelphia first. Then the East Coast: Camden, Wilmington, Trenton, New York, Newark, Baltimore, Washington, Boston, Providence, Hartford, Pittsburgh, Richmond, Norfolk, Charlotte, Atlanta, Jacksonville, Orlando, Tampa and Miami. Then the West Coast: Los Angeles, San Diego, San Francisco, Oakland, Sacramento, Portland, Seattle, Las Vegas and Phoenix. Then the middle: Chicago, Detroit, Columbus, Cleveland, Cincinnati, Louisville, Nashville, St. Louis, Indianapolis, Kansas City, Minneapolis, Denver, Albuquerque, Dallas and Houston.</p>
@@ -124,7 +125,7 @@
       </header>
 
       <article class="chapter" data-chapter-copy="1">
-        <img src="./assets/dentist-DyXcMBig.svg" alt="A young man in Phillies gear, a red fitted cap with a P, a red tee, shorts and white sneakers, lying back in a dental chair under a lamp, with a prescription for 60 pills." width="1000" height="1000">
+        <img src="./assets/dentist-DkgZ1y3z.svg" alt="A young man in Phillies gear, a red fitted cap with a P, a red tee, shorts and white low-top sneakers splashed with dripping red paint, lying back in a dental chair under a lamp, with a prescription for 60 pills." width="1000" height="1000">
         <div class="copy">
           <p class="when">Where it began</p>
           <h2>Seventeen. A toothache. Sixty Vicodin, no questions asked.</h2>
@@ -132,7 +133,7 @@
         </div>
       </article>
       <article class="chapter" data-chapter-copy="2">
-        <img src="./assets/aftermath-D465fqCb.svg" alt="A young man slumped on the ground beneath a streetlight, in a black tank top, brown pants, work boots and a backwards fitted cap, a Sixers backpack on his back and tattoos on his arm." width="1000" height="1000">
+        <img src="./assets/aftermath-hVgI_P4W.svg" alt="A young man slumped on the ground beneath a streetlight, in a black tank top, brown pants, black high-tops with red toes, heels and collars, and a backwards fitted cap, a Sixers backpack on his back and tattoos on his arm." width="1000" height="1000">
         <div class="copy">
           <p class="when">Around 2001</p>
           <h2>OxyContin hit the streets of Philly.</h2>
@@ -141,7 +142,7 @@
         </div>
       </article>
       <article class="chapter" data-chapter-copy="3">
-        <img src="./assets/refills-llvFrz9z.svg" alt="A young man in Sixers everything, cap, jersey, shorts and sneakers, hunched on the edge of a bed, head in hand, beside empty pill bottles and a phone full of missed calls." width="1000" height="1000">
+        <img src="./assets/refills-llu4SXnw.svg" alt="A young man in Sixers everything, cap, jersey, shorts and white high-tops with grey elephant-print toes and royal-blue collars, hunched on the edge of a bed, head in hand, beside empty pill bottles and a phone full of missed calls." width="1000" height="1000">
         <div class="copy">
           <p class="when">Then</p>
           <h2>Fentanyl came around, and everybody started dying.</h2>
@@ -150,7 +151,7 @@
         </div>
       </article>
       <article class="chapter" data-chapter-copy="4">
-        <img src="./assets/athlete-Dx4ZrVKp.svg" alt="A young man running in full stride in front of the sun, in an Eagles jersey, a matching fitted cap worn backwards, blue jeans and work boots, with tattoos on his forearms." width="1000" height="1000">
+        <img src="./assets/athlete--mNQWj0f.svg" alt="A young man running in full stride in front of the sun, in an Eagles jersey, a matching fitted cap worn backwards, blue jeans and wheat work boots with dark brown collars and gold eyelets, with tattoos on his forearms." width="1000" height="1000">
         <div class="copy">
           <p class="when">In the end</p>
           <h2>Everybody tried to outrun it. Nobody made it, including myself.</h2>
@@ -429,7 +430,6 @@
         <form id="nurse-form">
           <fieldset disabled>
             <legend class="hidden-text">Your details</legend>
-            <label class="hidden-text" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
             <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
             <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
             <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}" title="Five digits" required></label>
@@ -451,7 +451,6 @@
         <form id="bracelet-form">
           <fieldset disabled>
             <legend class="hidden-text">Your details</legend>
-            <label class="hidden-text" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
             <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
             <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
           </fieldset>
@@ -489,6 +488,6 @@
     <p><button class="plain" id="share" type="button" hidden>Share this story</button> <span id="share-status" role="status"></span></p>
     <p class="small motto">ONE SPRAY • AT A TIME</p>
   </div>
-</footer>
+</footer>
 </body>
 </html>
