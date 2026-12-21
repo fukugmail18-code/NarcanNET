@@ -1,6 +1,6 @@
 import {
   DataTexture, DataUtils, GLSL3, HalfFloatType, LinearFilter, Mesh, OrthographicCamera,
-  PlaneGeometry, RawShaderMaterial, RGFormat, Scene, Vector2, Vector3, Vector4, WebGLRenderer,
+  PlaneGeometry, RawShaderMaterial, RGBAFormat, RGFormat, Scene, Vector2, Vector3, Vector4, WebGLRenderer,
 } from 'three';
 import { sceneAt, span } from '../timeline.js';
 import { distanceField } from './distance.js';
@@ -12,23 +12,28 @@ const QUALITY = {
   full: { pixelRatio: 2, beads: 24, split: 1 },
   light: { pixelRatio: 1.25, beads: 10, split: 0 },
 };
-const FIELD = 256;        // distance texture size
+const FIELD = 384;        // distance texture size: fine enough for fingers, noses and laces
 const DRAWN = FIELD * 2;  // artwork is measured at twice that, then averaged down
+const PAINTED = 1024;     // the clothes, faces and shoes are drawn this many pixels across
+
+async function draw(svg, size = DRAWN) {
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  const image = new Image();
+  image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(image, 0, 0, size, size);
+  return context.getImageData(0, 0, size, size).data;
+}
 
 async function measure(svg, keep) {
   const copy = svg.cloneNode(true);
-  for (const id of ['figure', 'props']) if (id !== keep) copy.querySelector(`#${id}`)?.remove();
+  for (const id of ['figure', 'props', 'paint']) if (id !== keep) copy.querySelector(`#${id}`)?.remove();
   if (!copy.querySelector(`#${keep}`)) return null;
-  copy.setAttribute('width', DRAWN);
-  copy.setAttribute('height', DRAWN);
-  const image = new Image();
-  image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
-  await image.decode();
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = DRAWN;
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  context.drawImage(image, 0, 0, DRAWN, DRAWN);
-  const { data } = context.getImageData(0, 0, DRAWN, DRAWN);
+  const data = await draw(copy);
   const alpha = new Uint8ClampedArray(DRAWN * DRAWN);
   for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3];
   return distanceField(alpha, DRAWN, DRAWN);
@@ -48,29 +53,54 @@ function settle(field) {
   return out;
 }
 
-/** SVG artwork to a texture: red is distance to #figure, green to #props, in box widths. */
-async function shapeTexture(url) {
+/**
+ * The clothes: #paint drawn alone, in colour. It is masked by the body, so the body moves into <defs>,
+ * where the mask can still use it but it is not drawn itself.
+ */
+async function paintTexture(svg) {
+  let pixels = new Uint8Array(4), size = 1;
+  if (svg?.querySelector('#paint')) {
+    const copy = svg.cloneNode(true);
+    copy.querySelector('#props')?.remove();
+    const defs = copy.querySelector('defs') ?? copy.insertBefore(document.createElementNS(copy.namespaceURI, 'defs'), copy.firstChild);
+    defs.append(copy.querySelector('#figure'));
+    pixels = new Uint8Array(await draw(copy, PAINTED));
+    // Premultiplied, so smoothing between pixels never darkens the edges of a colour.
+    for (let i = 0; i < pixels.length; i += 4) for (let k = 0; k < 3; k++) pixels[i + k] = Math.round(pixels[i + k] * pixels[i + 3] / 255);
+    size = PAINTED;
+  }
+  const texture = new DataTexture(pixels, size, size, RGBAFormat);
+  texture.minFilter = texture.magFilter = LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** SVG artwork to a shape texture (red is distance to #figure, green to #props, in box widths) and a paint texture. */
+async function artTextures(url) {
   const pixels = new Uint16Array(FIELD * FIELD * 2).fill(DataUtils.toHalfFloat(4));
+  let svg = null;
   if (url) {
     const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
     if (!response.ok) throw new Error(`Artwork did not load: ${url}`);
-    const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+    svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
     const fields = [await measure(svg, 'figure'), await measure(svg, 'props')];
     fields.forEach((field, channel) => {
       if (!field) return;
       settle(field).forEach((d, i) => { pixels[i * 2 + channel] = DataUtils.toHalfFloat(d); });
     });
   }
-  const texture = new DataTexture(pixels, FIELD, FIELD, RGFormat, HalfFloatType);
-  texture.minFilter = texture.magFilter = LinearFilter;
-  texture.needsUpdate = true;
-  return texture;
+  const shape = new DataTexture(pixels, FIELD, FIELD, RGFormat, HalfFloatType);
+  shape.minFilter = shape.magFilter = LinearFilter;
+  shape.needsUpdate = true;
+  return [shape, await paintTexture(svg)];
 }
 
-export async function createGel(canvas, { quality = 'full', shapes, onLost, adaptive = true, splatter = true }) {
+export async function createGel(canvas, { quality = 'full', shapes, onLost, adaptive = true, splatter = true,
+  moving = !matchMedia('(prefers-reduced-motion: reduce)').matches }) {
   const level = QUALITY[quality];
-  const textures = await Promise.all(
-    ['drop', 'aftermath', 'refills', 'dentist', 'athlete'].map(name => shapeTexture(shapes[name])));
+  const art = await Promise.all(
+    ['drop', 'dentist', 'aftermath', 'refills', 'athlete'].map(name => artTextures(shapes[name])));
+  const textures = art.map(([shape]) => shape), paints = art.map(([, paint]) => paint);
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   const lost = event => { event.preventDefault(); onLost?.(); };
   canvas.addEventListener('webglcontextlost', lost);
@@ -79,13 +109,14 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
   const uniforms = {
     uView: value(new Vector2()), uPixelRatio: value(1), uTime: value(0), uGloss: value(0), uHalo: value(0),
     uSplit: value(level.split), uDisc: value(new Vector3()), uDrop: value(new Vector4()), uDropShape: value(1),
-    uSkin: value(0), uRim: value(0), uBlend: value(1), uUnit: value(1), uOpening: value(1),
+    uMove: value(moving ? 1 : 0), uSkin: value(0), uRim: value(0), uBlend: value(1), uUnit: value(1), uOpening: value(1),
     uPinch: value(new Vector2()), uNeck: value(new Vector4()), uNeckR: value(0),
     uBeads: value(Array.from({ length: MAX_BEADS }, () => new Vector3())), uTails: value(Array.from({ length: MAX_BEADS }, () => new Vector2())), uBeadCount: value(0),
     uFlood: value(new Vector4()), uFigure: value(new Vector3()), uChapter: value(0), uMorph: value(0),
     uDistortion: value(0), uDents: value(Array.from({ length: MAX_DENTS }, () => new Vector4())), uDentCount: value(0),
     tDrop: value(textures[0]), tOne: value(textures[1]), tTwo: value(textures[2]),
     tThree: value(textures[3]), tFour: value(textures[4]),
+    pOne: value(paints[1]), pTwo: value(paints[2]), pThree: value(paints[3]), pFour: value(paints[4]),
   };
   const material = new RawShaderMaterial({ glslVersion: GLSL3, uniforms, vertexShader: `in vec3 position;\n${vertexShader}`, fragmentShader, depthTest: false });
   const geometry = new PlaneGeometry(2, 2);
@@ -158,7 +189,7 @@ export async function createGel(canvas, { quality = 'full', shapes, onLost, adap
     },
     dispose() {
       canvas.removeEventListener('webglcontextlost', lost);
-      textures.forEach(t => t.dispose());
+      [...textures, ...paints].forEach(t => t.dispose());
       geometry.dispose();
       material.dispose();
       renderer.dispose();

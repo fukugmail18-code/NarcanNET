@@ -1,0 +1,9 @@
+/* Extra display faces the founder added, for trying out in the colour and font editor.
+   A face is only downloaded once some text uses it. Each folder in public/fonts keeps the font's own licence note:
+   Kidazoo: free for personal and commercial use, not to be sold or modified (so it is served as supplied).
+   Kremlin Premier: GPL 3, its notice travels with it. Misakishevik: public domain.
+   Truetypewriter PolyGlott: SIL Open Font License. */
+@font-face { font-family: 'Kidazoo'; src: url('/fonts/kidazoo/Kidazoo-ARjm2.otf') format('opentype'); font-display: swap; }
+@font-face { font-family: 'Kremlin Premier'; src: url('/fonts/kremlin-premier/KremlinPremier-xxoR.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Misakishevik'; src: url('/fonts/misakishevik/Misakishevik-rla9.otf') format('opentype'); font-display: swap; }
+@font-face { font-family: 'Truetypewriter PolyGlott'; src: url('/fonts/truetypewriter-polyglott/TruetypewriterPolyglott-mELa.ttf') format('truetype'); font-display: swap; }

@@ -1,0 +1,53 @@
+/* The founder's console editor. Loaded on the dev server only. The panel itself is the paint studio's. */
+#console .wrap { position: relative; }
+.ce-panel { width: min(400px, calc(100vw - 24px)); gap: 12px; }
+.ce-panel p { margin: 0; }
+.ce-panel fieldset { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 12px 0 0; border: 0; border-top: 1px solid rgb(255 244 224 / 0.18); }
+.ce-panel fieldset.ce-here { border-top-color: var(--orange); }
+.ce-panel legend { float: left; width: 100%; padding: 0; font: 700 0.9375rem/1.2 var(--text); color: var(--flame); }
+.ce-panel fieldset.ce-here legend { color: var(--orange); }
+.ce-panel label { font-size: 0.8125rem; }
+.ce-panel select { margin-left: 4px; padding: 0 6px; border: 1px solid rgb(255 244 224 / 0.3); background: #000; color: inherit; }
+.ce-pair { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ce-range { display: grid; grid-template-columns: 5.25em minmax(0, 1fr) 3.25em; gap: 8px; align-items: center; }
+.ce-range input { width: 100%; min-width: 0; margin: 0; accent-color: var(--orange); }
+.ce-range output { text-align: right; font-variant-numeric: tabular-nums; }
+.ce-button {
+  min-height: 36px; padding: 0 12px; border: 1px solid rgb(255 244 224 / 0.4); border-radius: 8px;
+  background: var(--ink); color: var(--flame); font: 700 0.8125rem/1 var(--text); cursor: pointer;
+}
+.ce-button:hover, .ce-panel .se-actions button:hover { border-color: var(--orange); }
+.ce-button[aria-pressed="true"] { border-color: var(--orange); background: var(--orange); color: var(--ink); }
+.ce-panel button:disabled { opacity: 0.45; cursor: default; }
+.ce-panel :focus-visible, .ce-open:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.ce-open { position: absolute; top: 0; right: var(--gutter, 24px); }
+
+.ce-frames { position: absolute; inset: 0; z-index: 5; }
+.ce-frames[hidden] { display: none; }
+.console:has(> .ce-frames) { position: relative; }
+.ce-frame { position: absolute; border: 2px dashed #89CFF0; border-radius: 18px; background: rgb(137 207 240 / 0.07); cursor: move; touch-action: none; }
+.ce-frame:hover, .ce-frame:focus { border-color: var(--orange); background: rgb(255 79 0 / 0.1); outline: none; z-index: 1; }
+.ce-frame[data-box="block"]:hover { z-index: 0; }
+.ce-frame span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: var(--flame); font: 700 0.8125rem/1 var(--text); white-space: nowrap; pointer-events: none; }
+.ce-frame i { position: absolute; }
+.ce-frame i[data-edge="n"], .ce-frame i[data-edge="s"] { left: 14px; right: 14px; height: 14px; cursor: ns-resize; }
+.ce-frame i[data-edge="e"], .ce-frame i[data-edge="w"] { top: 14px; bottom: 14px; width: 14px; cursor: ew-resize; }
+.ce-frame i:is([data-edge="n"], [data-edge="nw"], [data-edge="ne"]) { top: -7px; }
+.ce-frame i:is([data-edge="s"], [data-edge="sw"], [data-edge="se"]) { bottom: -7px; }
+.ce-frame i:is([data-edge="e"], [data-edge="ne"], [data-edge="se"]) { right: -7px; }
+.ce-frame i:is([data-edge="w"], [data-edge="nw"], [data-edge="sw"]) { left: -7px; }
+.ce-frame i:is([data-edge="nw"], [data-edge="ne"], [data-edge="sw"], [data-edge="se"]) { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 5px; background: #89CFF0; }
+.ce-frame i:is([data-edge="nw"], [data-edge="se"]) { cursor: nwse-resize; }
+.ce-frame i:is([data-edge="ne"], [data-edge="sw"]) { cursor: nesw-resize; }
+
+/* The ANON letter editor. */
+.ae-panel { top: auto; bottom: 12px; }
+.ae-letters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ae-group { width: 6.5em; min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: 600 0.8125rem/1.2 var(--text); text-align: left; text-decoration: underline; cursor: pointer; }
+.ae-letter { width: 36px; padding: 0; font-size: 1rem; }
+.ae-inks label { display: flex; align-items: center; gap: 6px; }
+.ae-inks label.ce-range { display: grid; }
+.ae-inks:disabled { opacity: 0.45; }
+.ae-open { position: absolute; z-index: 3; right: clamp(12px, 3vw, 48px); bottom: 6px; }
+@media (max-width: 700px) { .ae-open { position: static; justify-self: end; } }
+.ae-open:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }

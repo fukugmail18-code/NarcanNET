@@ -15,11 +15,12 @@ test('opening beats run in order', () => {
   expect(sceneAt(0.25).flood).toBe(1);
 });
 
-test('the picture clears and the pulse recovers', () => {
-  const d = [0.3, 0.5, 0.65, 0.8].map(p => sceneAt(p).distortion);
-  expect(d[0] > d[1] && d[1] > d[2] && d[2] > d[3]).toBe(true);
-  expect(d[3]).toBe(0);
-  expect(sceneAt(0.3).pulse.strength).toBeLessThan(0.4);
+test('the picture darkens as the story goes on, and the pulse recovers at the end', () => {
+  const d = [0.25, 0.42, 0.58, 0.75].map(p => sceneAt(p).distortion);
+  expect(d[0] < d[1] && d[1] < d[2] && d[2] < d[3]).toBe(true);
+  expect(d[0]).toBe(0);
+  expect(sceneAt(0.3).pulse.strength).toBeGreaterThan(0.6);
+  expect(sceneAt(0.75).pulse.strength).toBeLessThan(0.3);
   expect(sceneAt(1)).toMatchObject({ reform: 1, pulse: { strength: 1, irregular: 0 } });
 });
 

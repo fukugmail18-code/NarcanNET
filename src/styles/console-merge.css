@@ -1,0 +1,59 @@
+/* The responder console's six boxes as three (the founder's sheet of 2026-12-13): Oxygen with the Route, ANON says
+   with Talk to ANON, Heart rate with READY2RESPOND. Each pair is one slab of glass in one rim colour, the monitor on
+   top and its partner below, joined along a fine line. The AIs' buttons sit on top of their rows (glass-parts.js).
+   The founder's console editor still sets the city and the materials; these places win over its saved boxes. */
+#console .panel.spo2.spo2, #console .panel.route.route { --rim: #3EE6CF; }
+#console .panel.answer.answer, #console .panel.ask.ask { --rim: #DCE7F2; }
+#console .panel.bpm.bpm, #console .panel.ready.ready { --rim: #FF7A1F; }
+
+@media (min-width: 1181px) {
+  #console .console.console { display: block; position: relative; height: 2030px; }
+  #console .console .panel.panel.panel:not(.block) { position: absolute; z-index: 1; box-sizing: border-box; min-height: 0; aspect-ratio: auto; overflow: hidden; }
+  #console .console .panel.panel.spo2, #console .console .panel.panel.answer, #console .console .panel.panel.bpm { top: 90px; height: 400px; }
+  #console .console .panel.panel.route, #console .console .panel.panel.ask, #console .console .panel.panel.ready { top: 490px; height: 330px; }
+  #console .console .panel.panel.spo2, #console .console .panel.panel.route { left: 0; width: 32%; }
+  #console .console .panel.panel.answer, #console .console .panel.panel.ask { left: 34%; width: 32%; }
+  #console .console .panel.panel.bpm, #console .console .panel.panel.ready { left: 68%; width: 32%; }
+  #console .console .panel.panel.block { left: 0; top: 870px; width: 100%; height: 1143px; }
+  #console .console .panel.panel.vital .vital-trace { flex: 1 1 64px; min-height: 24px; height: 0; }
+
+  /* One slab: the top half keeps its round top corners, the bottom half its round bottom corners, and between them
+     only a fine line. The thick edge and the shadow belong to the whole slab, so only the bottom half casts them. */
+  #console .console .panel.panel.spo2, #console .console .panel.panel.answer, #console .console .panel.panel.bpm {
+    border-radius: 30px 30px 0 0;
+    box-shadow: inset 2px 0 0 var(--rim), inset -2px 0 0 var(--rim), inset 0 2px 0 var(--rim), inset 0 5px 0 rgb(255 255 255 / 0.12),
+      0 -6px 30px color-mix(in srgb, var(--rim) 30%, transparent);
+  }
+  #console .console .panel.panel.route, #console .console .panel.panel.ask, #console .console .panel.panel.ready {
+    border-radius: 0 0 30px 30px;
+    box-shadow: inset 2px 0 0 var(--rim), inset -2px 0 0 var(--rim), inset 0 -2px 0 var(--rim), inset 0 1px 0 color-mix(in srgb, var(--rim) 35%, transparent),
+      1px 2px 0 var(--rim), 1px 4px 0 color-mix(in srgb, var(--rim) 85%, #000), 2px 6px 0 color-mix(in srgb, var(--rim) 70%, #000),
+      2px 8px 0 color-mix(in srgb, var(--rim) 55%, #000), 0 16px 30px color-mix(in srgb, var(--rim) 30%, transparent), 0 24px 40px rgb(0 0 0 / 0.5);
+  }
+  /* The streak of light down the left runs the whole slab, so it is not cut where the halves meet. */
+  #console .console .panel.panel.spo2::before, #console .console .panel.panel.answer::before, #console .console .panel.panel.bpm::before { top: 12%; bottom: 0; }
+  #console .console .panel.panel.route::before, #console .console .panel.panel.ask::before, #console .console .panel.panel.ready::before { top: 0; bottom: 12%; }
+  #console .console .panel.panel.route::after, #console .console .panel.panel.ask::after, #console .console .panel.panel.ready::after { background: none; }
+}
+@media (max-width: 1180px) {
+  #console .console.console { grid-template-areas: "spo2 route" "answer ask" "bpm ready" "block block"; }
+}
+@media (max-width: 700px) {
+  #console .console.console { grid-template-areas: "spo2" "route" "answer" "ask" "bpm" "ready" "block"; }
+}
+
+/* The AIs' buttons on top of their rows: solid, clear colour, each the colour of its row's rim. */
+#console .ai-rows { gap: 22px; padding-top: 14px; }
+#console .ai-row { position: relative; padding-top: 22px; box-shadow: inset 0 1px 0 #FFF, inset 0 0 0 2px var(--ai), 0 3px 10px rgb(0 0 0 / 0.25); }
+#console .ai-said { margin: 0; }
+#console .ai-row .ai-pill {
+  position: absolute; left: 14px; top: -15px; min-height: 0; height: 30px; padding: 0 18px; font: 800 0.8125rem/1 var(--text); letter-spacing: 0.08em;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ai) 55%, #FFF) 0%, var(--ai) 42%, color-mix(in srgb, var(--ai) 78%, #000) 100%);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.7), inset 0 -3px 6px color-mix(in srgb, var(--ai) 55%, #000), 0 3px 8px rgb(0 0 0 / 0.35);
+}
+#console .ai-row .ai-pill::before { left: 10px; right: 10px; top: 2px; }
+#console .ai-row .ai-pill[aria-pressed="true"] {
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.7), 0 0 0 2.5px #FFF, 0 0 16px var(--ai), 0 3px 8px rgb(0 0 0 / 0.35);
+}
+#console .ai-row .ai-pill.speaking { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { #console .ai-row .ai-pill.speaking { transform: none; } }

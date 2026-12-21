@@ -1,0 +1,305 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "shots/site/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:30.943Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "shots/site/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.025Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "shots/site/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.102Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "shots/site/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.187Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "shots/site/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.270Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "shots/site/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.350Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "shots/site/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.433Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "shots/site/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.520Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "shots/site/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.604Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "shots/site/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.686Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "shots/site/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.767Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "shots/site/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.852Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "shots/site/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:31.936Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "shots/site/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.019Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "shots/site/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.103Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.185Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.268Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.351Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.435Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/respond-first.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.520Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.602Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.685Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.770Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.854Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/public/ready2respond.html"
+        ],
+        "createdAt": "2026-12-11T19:11:32.939Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:33.016Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:33.092Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:33.173Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:33.254Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "backup-20261211-masterpiece/index.html"
+        ],
+        "createdAt": "2026-12-11T19:11:33.335Z",
+        "reason": "Claude: generated test build / pre-edit backup copy, not site source"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/net/net.css"
+        ],
+        "createdAt": "2026-12-20T21:34:08.253Z",
+        "reason": "brand: wordmark fill matches the user's NarcanNET banner image (green-yellow-orange graffiti gradient)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T21:54:25.033Z",
+        "reason": "false positive: type sizes live in src/net/net.css and lookout.css, imported from JS, which the HTML scan cannot see (h1 up to 72-76px over 15-20px body)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "lookout.html"
+        ],
+        "createdAt": "2026-12-20T21:54:25.185Z",
+        "reason": "false positive: type sizes live in src/net/net.css and lookout.css, imported from JS, which the HTML scan cannot see (h1 up to 72-76px over 15-20px body)"
+      }
+    ]
+  }
+}

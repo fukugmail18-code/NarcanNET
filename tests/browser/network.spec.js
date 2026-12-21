@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openLive } from './helpers.js';
 
-const NET = '#network .anon-net';
-
 /** Scroll to a point in the ANON section's scrubbed part and wait until the section shows it. */
 async function goToNetwork(page, p) {
   await page.evaluate(p => {
@@ -15,9 +13,6 @@ async function goToNetwork(page, p) {
   await page.waitForTimeout(300);
 }
 const state = page => page.locator('#network').evaluate(s => s.dataset.state);
-const lit = page => page.locator('#network').evaluate(s => +s.dataset.lit);
-const zoom = page => page.locator(NET).evaluate(c => +c.dataset.zoom);
-const view = page => page.locator(NET).evaluate(c => JSON.parse(c.dataset.view));
 const words = page => page.locator('#network .stack').evaluateAll(stacks => stacks.map(s => s.textContent));
 async function overMap(page) {
   const box = await page.locator('#network .anon-map').boundingBox();
@@ -27,11 +22,6 @@ async function ctrlWheel(page, dy) {
   await page.keyboard.down('Control');
   await page.mouse.wheel(0, dy);
   await page.keyboard.up('Control');
-}
-/** The map's edges are all outside the frame. */
-function covers(v) {
-  const [x0, y0, x1, y1] = v.rect.map((n, i) => n * v.k + (i % 2 ? v.y : v.x));
-  return x0 <= 0.5 && y0 <= 0.5 && x1 >= v.width - 0.5 && y1 >= v.height - 0.5;
 }
 
 test('the world comes first, and a plain wheel over it scrolls the page', async ({ page }) => {
@@ -46,61 +36,48 @@ test('the world comes first, and a plain wheel over it scrolls the page', async 
   expect(await state(page)).toBe('world');
 });
 
-test('ctrl+wheel opens the network, then zooms; Reset and + work', async ({ page }) => {
+test('ctrl+wheel no longer opens a second page: the world stays', async ({ page }) => {
   await openLive(page);
   await goToNetwork(page, 0.9);
   await overMap(page);
   await ctrlWheel(page, -300);
-  await expect.poll(() => state(page)).toBe('network');
-  await ctrlWheel(page, -300);
-  await expect.poll(() => zoom(page)).toBeGreaterThan(1);
-  await page.getByRole('button', { name: 'Reset map' }).click();
-  await expect.poll(() => zoom(page)).toBe(1);
-  await page.getByRole('button', { name: 'Zoom in' }).click();
-  await expect.poll(() => zoom(page)).toBeGreaterThan(1);
-});
-
-test('the network draws itself out from Philadelphia, and goes back to the world', async ({ page }) => {
-  await openLive(page);
-  await goToNetwork(page, 0.9);
-  expect(await lit(page)).toBe(0);
-  await page.getByRole('button', { name: 'Show the ANON network' }).click();
   await page.waitForTimeout(400);
-  expect(await lit(page)).toBeLessThan(44);
-  await expect.poll(() => lit(page), { timeout: 6000 }).toBe(44);
-  await page.getByRole('button', { name: 'Back to the world' }).click();
-  await expect.poll(() => state(page)).toBe('world');
-  await expect(page.getByRole('button', { name: 'Show the ANON network' })).toBeFocused();
+  expect(await state(page)).toBe('world');
 });
 
-test('explore mode pans with arrow keys and leaves on Escape', async ({ page }) => {
+test('no buttons at the bottom right of the map', async ({ page }) => {
   await openLive(page);
   await goToNetwork(page, 0.9);
-  await page.getByRole('button', { name: 'Show the ANON network' }).click();
-  await page.getByRole('button', { name: 'Zoom in' }).click();
-  await page.getByRole('button', { name: 'Zoom in' }).click();
-  const explore = page.getByRole('button', { name: 'Explore the map' });
-  await explore.click();
-  await expect(explore).toHaveAttribute('aria-pressed', 'true');
-  const before = await view(page);
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(async () => (await view(page)).x).not.toBe(before.x);
-  await page.keyboard.press('Escape');
-  await expect(explore).toHaveAttribute('aria-pressed', 'false');
+  for (const name of ['ANON-NET: Show the ANON network', 'Pause letters', 'Zoom in', 'Back to the world']) {
+    await expect(page.getByRole('button', { name })).toHaveCount(0);
+  }
 });
 
-test('zoomed map stays in frame after resize', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('the triangle: three globes bounce round in it, its nubs go round the site, its tip opens Planets', async ({ page }) => {
   await openLive(page);
   await goToNetwork(page, 0.9);
-  await page.getByRole('button', { name: 'Show the ANON network' }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Zoom in' }).click();
-  await expect.poll(() => zoom(page)).toBe(8);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(800);
-  const v = await view(page);
-  expect(v.k).toBeGreaterThanOrEqual(1);
-  expect(covers(v)).toBe(true);
+  const nubs = page.locator('#network a.tri-nub');
+  await expect(nubs).toHaveCount(8);
+  // The last notch opens the letters' editor; its old corner button is gone.
+  await expect(page.locator('#network .network-stage > .ae-open')).toBeHidden();
+  if (await page.locator('#network .ae-open').count()) {
+    await page.locator('#network .tri-nub-edit').click();
+    await expect(page.locator('#network .ae-open')).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+  } else await expect(page.locator('#network .tri-nub-edit')).toBeHidden();
+  await expect(nubs.first()).toHaveAttribute('href', '#story');
+  const tip = page.getByRole('button', { name: 'Planets: change the globes' });
+  await tip.click();
+  await expect(page.locator('#planet-panel')).toBeVisible();
+  await expect(tip).toHaveAttribute('aria-expanded', 'true');
+  const bells = page.getByRole('button', { name: 'Bells' });
+  await bells.click();
+  await expect(bells).toHaveAttribute('aria-pressed', 'false');
+  // The globes move: the canvas changes from one moment to the next.
+  const shot = () => page.locator('#network .anon-tri').evaluate(c => c.toDataURL().length + ':' + c.toDataURL().slice(-200));
+  const first = await shot();
+  await page.waitForTimeout(500);
+  expect(await shot()).not.toBe(first);
 });
 
 test('the words rewind exactly', async ({ page }) => {
@@ -119,20 +96,17 @@ test('no outside requests while using the map', async ({ page }) => {
   page.on('request', r => { if (!/^(data|blob):/.test(r.url()) && new URL(r.url()).origin !== origin) outside.push(r.url()); });
   await openLive(page);
   await goToNetwork(page, 1);
-  await page.getByRole('button', { name: 'Show the ANON network' }).click();
-  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Planets: change the globes' }).click();
   await page.waitForTimeout(500);
   expect(outside).toEqual([]);
 });
 
-test('with motion off the words are all there and the network shows complete at once', async ({ page }) => {
+test('with motion off the words are all there', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.waitForFunction(() => document.querySelector('#network').dataset.ready === 'true');
   expect((await words(page)).every(w => w.includes('\n') || w.trim().length > 0)).toBe(true);
-  await expect(page.locator('#network')).toContainText('Planned: how the network could grow. NarcanNet is not live yet.');
-  await page.getByRole('button', { name: 'Show the ANON network' }).click();
-  expect(await lit(page)).toBe(44);
+  await expect(page.locator('#network')).not.toContainText('NarcanNet is not live yet.');
 });
 
 test('a line of fire runs round the map once you scroll, without getting in its way', async ({ page }) => {
@@ -146,9 +120,9 @@ test('a line of fire runs round the map once you scroll, without getting in its 
   await expect(section).toHaveAttribute('data-flames', 'burning');
   await expect(fire).toHaveCSS('pointer-events', 'none');
   await expect(fire).toHaveCSS('opacity', '1');
-  // The map's own button still takes the click through the flames.
-  await page.getByRole('button', { name: 'Show the ANON network' }).click();
-  await expect(section).toHaveAttribute('data-state', 'network');
+  // The triangle's tip still takes the click through the flames.
+  await page.getByRole('button', { name: 'Planets: change the globes' }).click();
+  await expect(page.locator('#planet-panel')).toBeVisible();
   // Scrolled well past, the flames rest.
   await page.evaluate(() => document.querySelector('#why').scrollIntoView());
   await expect(section).toHaveAttribute('data-flames', 'resting');

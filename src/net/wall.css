@@ -1,0 +1,14 @@
+/* The wall behind the page (wall.js), the clear brown-rimmed boxes that stand on it, and the light that travels round them. */
+.wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--wall-base, #070302); }
+.wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wall i { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--wall-hot, #fff) 12%, transparent) 50%, transparent 58%); mix-blend-mode: screen; animation: gleam 26s ease-in-out infinite alternate; }
+@keyframes gleam { from { transform: translateX(-34%); } to { transform: translateX(34%); } }
+html.has-wall body { background: none; }
+
+/* A slow light, always on its way round the edge of every box */
+@property --go { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes go-round { to { --go: 360deg; } }
+/* 24 a second is smooth for a slow light, and leaves the drawing its time */
+.has-wall :is(.tile, .card, .nav, .ticker, .wordmark) { position: relative; }
+.has-wall :is(.card):nth-child(2n)::after, .has-wall .tile:nth-child(2n)::after { animation-delay: -4.5s; }
+@media (prefers-reduced-motion: reduce) { .wall i, .has-wall *::after { animation: none !important; } }

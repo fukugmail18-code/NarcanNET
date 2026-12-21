@@ -1,0 +1,27 @@
+/**
+ * The shimmer: a light always travelling round the outline of every box, gold on the outer ones and baby blue on the
+ * buttons and text boxes inside them. shimmer.js sets the colours, the speed, the brightness, and where it starts:
+ *   from the top of the page: a wave, each box a little later the lower it sits;
+ *   on a click: dark until something inside a box is pressed, then once round that box and that button.
+ */
+@property --go { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes go-round { to { --go: 360deg; } }
+:root { --sh-out: #ffcf5c; --sh-in: #89cff0; --sh-sec: 7s; --sh-steps: 168; --sh-bright: 1; --sh-show: 1; }
+
+:is(.tile, .card, .steps li, .dock, .nav, .ticker, .pick-card, .sx-form, .scan, .song-panel, .fit-panel, .res, .wordmark, .slate, .sx-chosen, .monitor, .dv-turn, .dv-eta, .dv-views, .dv-strip > *, .dv form)::after,
+:is(.tile, .dock, .pick-card, .fund, .band, .sx-form, .sx-controls, .sx-chips, .fit-panel, .song-panel, .dv, .seg) :is(button, .big-btn, .check):not(.scan, .ai-dot, .portal-cursor, .song, .pc-x, .fit-now)::after, .dock > a::after {
+  content: ''; position: absolute; inset: -1px; z-index: 3; padding: calc(1px + 1.1px * var(--sh-bright)); border-radius: inherit; pointer-events: none; --c: var(--sh-in);
+  background: conic-gradient(from calc(var(--go) + var(--at, 0deg)), color-mix(in srgb, var(--c) 34%, transparent) 0 56%, color-mix(in srgb, var(--c) 70%, transparent) 68%, var(--c) 77%, #fff 82%, var(--c) 87%, color-mix(in srgb, var(--c) 60%, transparent) 95%, color-mix(in srgb, var(--c) 34%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: calc(min(1, var(--sh-bright)) * var(--sh-show)); transition: opacity .6s; animation: go-round var(--sh-sec) steps(var(--sh-steps)) infinite; animation-delay: var(--late, 0s); }
+:is(.tile, .card, .steps li, .dock, .nav, .ticker, .pick-card, .sx-form, .scan, .song-panel, .fit-panel, .res, .wordmark, .slate, .sx-chosen, .monitor, .dv-turn, .dv-eta, .dv-views, .dv-strip > *, .dv form)::after { --c: var(--sh-out); }
+:is(.tile, .card, .steps li, .nav, .ticker, .wordmark, .scan) { position: relative; }
+:is(.tile, .dock, .pick-card, .fund, .band, .sx-form, .sx-controls, .sx-chips, .fit-panel, .song-panel, .dv-side, .dv-top, .seg) :is(button, .big-btn, .check):not(.scan, .ai-dot, .portal-cursor), .dock > a { position: relative; }
+.tile .check { padding: 10px 14px; border-radius: 16px; }
+/* A text box cannot hold a drawing of its own: its outline is the same light, painted as its border. */
+:is(.tile, .dock, .dv) input:is([type="text"], :not([type])) { border: 1.5px solid transparent; background: linear-gradient(#060708, #060708) padding-box, conic-gradient(from calc(var(--go) + var(--at, 0deg)), color-mix(in srgb, var(--sh-in) 45%, #0b1420) 0 60%, var(--sh-in) 76%, #fff 82%, var(--sh-in) 88%, color-mix(in srgb, var(--sh-in) 45%, #0b1420) 100%) border-box; animation: go-round var(--sh-sec) steps(var(--sh-steps)) infinite; animation-delay: var(--late, 0s); }
+
+.sh-off { --sh-show: 0; }
+.sh-click { --sh-show: 0; } .sh-click .is-lit { --sh-show: 1; } .sh-click .is-lit .is-lit ~ *, .sh-click .is-lit > *:not(.is-lit, :has(.is-lit)) { --sh-show: 0; }
+.sh-click :is(.tile, .dock, .dv) input:not(.is-lit), .sh-off input { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { *::after, input { animation: none !important; } }

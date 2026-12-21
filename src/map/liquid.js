@@ -3,7 +3,7 @@
 // This runs on the clock. With motion off it settles once and holds still.
 import { landAt, readMask } from './mask.js';
 
-const FADE = 0.05, SPEED = 2.2; // trail fade per frame; degrees per second
+const FADE = 0.05, SPEED = 2.2, PHILLY = [-75.16, 39.95]; // trail fade per frame; degrees per second
 
 const FOCUS = -40; // on a tall frame, the crop centres on the Atlantic: the Americas, Europe and Africa
 
@@ -68,7 +68,8 @@ export function createLiquid(trails, lines, world, { count = 9000 } = {}) {
   });
 
   function resize() {
-    const box = trails.getBoundingClientRect();
+    // Its own size, not its size on screen: the map may be zoomed in with a transform.
+    const box = { width: trails.clientWidth, height: trails.clientHeight };
     ratio = Math.min(2, window.devicePixelRatio || 1);
     size = { width: Math.max(1, Math.round(box.width)), height: Math.max(1, Math.round(box.height)) };
     for (const c of [trails, lines]) { c.width = Math.round(size.width * ratio); c.height = Math.round(size.height * ratio); }
@@ -79,30 +80,55 @@ export function createLiquid(trails, lines, world, { count = 9000 } = {}) {
     return fit;
   }
 
+  // What the streaks look like: broken rings of light that spread out from Philadelphia over all the land (their
+  // colour, thickness and speed can be changed), and North America taken over in orange once the triangle has
+  // become a rectangle (`orange.amount` 0 to 1 spreads it from the tip of Mexico to the far north).
+  const paint = { rings: { on: true, color: '#3DEBC4', width: 1, speed: 1 }, orange: { color: '#FF6A1A', amount: 0, south: 0 } };
+  const rgb = hex => `${parseInt(hex.slice(1, 3), 16)} ${parseInt(hex.slice(3, 5), 16)} ${parseInt(hex.slice(5, 7), 16)}`;
+  // Streak ends per kind: 0 faint, 1 bright, 2 faint orange, 3 bright orange, 4 ring light.
+  const kinds = Array.from({ length: 5 }, () => []);
+  const kindOf = (i, lon, lat) => {
+    const bright = i % 3 === 1 ? 1 : 0, { rings, orange } = paint;
+    if (orange.amount > 0 && lon < -50 && lat > 14 && Math.hypot((lon + 92) * 0.7, lat - 15) < orange.amount * 80) return 2 + bright;
+    // Then South America, spreading down from Panama.
+    if (orange.south > 0 && lon < -30 && lon > -95 && lat <= 14 && Math.hypot((lon + 79) * 0.8, lat - 9) < orange.south * 72) return 2 + bright;
+    if (rings.on) {
+      const far = Math.hypot((lon - PHILLY[0]) * 0.76, lat - PHILLY[1]);
+      if (far < 260) {
+        const wave = Math.sin(far * 0.16 - t * 1.5 * rings.speed), gap = Math.sin(Math.atan2(lat - PHILLY[1], lon - PHILLY[0]) * 9 + far * 0.05);
+        if (wave > 1 - 0.06 * rings.width && gap > -0.35) return 4;
+      }
+    }
+    return bright;
+  };
+
   // Move every particle one step, and draw its streak.
   function flowStep(ctx, seconds) {
     t += seconds;
     const step = SPEED * seconds;
-    for (const [alpha, start] of [[0.22, 0], [0.55, 1]]) {
+    for (const k of kinds) k.length = 0;
+    for (let i = 0; i < count; i++) {
       // Every third particle is brighter: the wisps in the smoke.
-      ctx.strokeStyle = `rgb(185 205 235 / ${alpha})`;
-      ctx.beginPath();
-      for (let i = start; i < count; i += start ? 3 : 1) {
-        if (!start && i % 3 === 1) continue;
-        let lon = particles[i * 3], lat = particles[i * 3 + 1];
-        const angle = flow(lon, lat, t);
-        const nlon = lon + Math.cos(angle) * step / Math.max(0.35, Math.cos(lat * Math.PI / 180));
-        const nlat = lat + Math.sin(angle) * step;
-        particles[i * 3 + 2] -= seconds;
-        const col = Math.floor((nlon - mask.west) / mask.cell), row = Math.floor((mask.north - nlat) / mask.cell);
-        if (particles[i * 3 + 2] <= 0 || !landAt(mask, col, row)) { spawn(i); continue; }
-        const [ax, ay] = fit.project(lon, lat), [bx, by] = fit.project(nlon, nlat);
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(bx, by);
-        particles[i * 3] = nlon; particles[i * 3 + 1] = nlat;
-      }
-      ctx.stroke();
+      let lon = particles[i * 3], lat = particles[i * 3 + 1];
+      const angle = flow(lon, lat, t);
+      const nlon = lon + Math.cos(angle) * step / Math.max(0.35, Math.cos(lat * Math.PI / 180));
+      const nlat = lat + Math.sin(angle) * step;
+      particles[i * 3 + 2] -= seconds;
+      const col = Math.floor((nlon - mask.west) / mask.cell), row = Math.floor((mask.north - nlat) / mask.cell);
+      if (particles[i * 3 + 2] <= 0 || !landAt(mask, col, row)) { spawn(i); continue; }
+      const [ax, ay] = fit.project(lon, lat), [bx, by] = fit.project(nlon, nlat);
+      kinds[kindOf(i, nlon, nlat)].push(ax, ay, bx, by);
+      particles[i * 3] = nlon; particles[i * 3 + 1] = nlat;
     }
+    const white = '185 205 235', orange = rgb(paint.orange.color), ring = rgb(paint.rings.color);
+    [[white, 0.22, 0.8], [white, 0.55, 0.8], [orange, 0.6, 1.1], [orange, 0.95, 1.1], [ring, 0.85, 0.8 + paint.rings.width * 0.5]].forEach(([colour, alpha, width], k) => {
+      const ends = kinds[k];
+      if (!ends.length) return;
+      ctx.strokeStyle = `rgb(${colour} / ${alpha})`; ctx.lineWidth = width;
+      ctx.beginPath();
+      for (let n = 0; n < ends.length; n += 4) { ctx.moveTo(ends[n], ends[n + 1]); ctx.lineTo(ends[n + 2], ends[n + 3]); }
+      ctx.stroke();
+    });
   }
 
   function drawLines(ctx, now) {
@@ -144,5 +170,5 @@ export function createLiquid(trails, lines, world, { count = 9000 } = {}) {
   /** Redraw only the hub lines, clearing whatever was drawn over them. */
   const redrawLines = now => fit && drawLines(contexts()[1], now);
 
-  return { resize, frame, settle, redrawLines, get fit() { return fit; } };
+  return { resize, frame, settle, redrawLines, paint, get fit() { return fit; } };
 }

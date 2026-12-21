@@ -51,6 +51,13 @@ function setupGiving(root, { donateUrl, amounts }) {
     Object.assign(input, { type: 'radio', name: 'amount', value: String(amount), defaultChecked: amount === first });
     text.textContent = amount === 'other' ? 'Other' : `$${amount}`;
     label.append(input, text);
+    // The founder's offer: $50 crossed out by hand in red, and $.99 written above it in baby blue.
+    if (amount === 50) {
+      label.classList.add('crossed');
+      text.insertAdjacentHTML('beforeend', '<svg class="strike" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 27 C 22 21, 40 24, 58 17 S 88 12, 97 9"/><path d="M8 30 C 30 25, 55 23, 94 14"/></svg>');
+      label.insertAdjacentHTML('beforeend', '<span class="deal" aria-hidden="true">$.99</span>');
+      text.setAttribute('aria-label', '$50, now $.99');
+    }
     return label;
   }));
   if (!url) return;

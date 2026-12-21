@@ -1,0 +1,73 @@
+{
+  "city": {
+    "walls": {
+      "color": "#640C0C",
+      "texture": "stone"
+    },
+    "roofs": {
+      "color": "#251D1D",
+      "texture": "pavers"
+    },
+    "lamps": {
+      "color": "#FF6600",
+      "level": 1.4
+    },
+    "streets": {
+      "color": "#FFFFFF",
+      "level": 3
+    }
+  },
+  "boxes": {
+    "all": {
+      "material": "none",
+      "color": "#1F0B00",
+      "strength": 100,
+      "scale": 80,
+      "dot": 66
+    }
+  },
+  "layout": {
+    "answer": {
+      "x": 0.333,
+      "y": 90,
+      "w": 0.327,
+      "h": 443
+    },
+    "bpm": {
+      "x": 0.68,
+      "y": 90,
+      "w": 0.32,
+      "h": 400
+    },
+    "spo2": {
+      "x": 0,
+      "y": 90,
+      "w": 0.32,
+      "h": 400
+    },
+    "ask": {
+      "x": 0.34,
+      "y": 490,
+      "w": 0.32,
+      "h": 330
+    },
+    "ready": {
+      "x": 0.68,
+      "y": 490,
+      "w": 0.32,
+      "h": 330
+    },
+    "route": {
+      "x": 0,
+      "y": 490,
+      "w": 0.32,
+      "h": 330
+    },
+    "block": {
+      "x": 0,
+      "y": 870,
+      "w": 1,
+      "h": 1143
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "built-site", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--port", "4183", "--strictPort"], "port": 4183 },
-    { "name": "dev-site", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5184", "--strictPort", "--bypass-lock"], "port": 5184 }
+    { "name": "net-dev", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5194", "--strictPort", "--bypass-lock"], "port": 5194 },
+    { "name": "net-built", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--port", "4194", "--strictPort"], "port": 4194 }
   ]
 }

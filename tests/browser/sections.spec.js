@@ -46,7 +46,7 @@ test('the names arrive one at a time and rewind exactly', async ({ page }) => {
   await openLive(page);
   await goToSection(page, 'why', 0.5);
   const half = await shownNames(page);
-  expect(half[0]).toBe('John C.');
+  expect(half[0]).toBe('John C. Pooh Bear');
   expect(half.length).toBeGreaterThan(0);
   expect(half.length).toBeLessThan(10);
   await goToSection(page, 'why', 1);

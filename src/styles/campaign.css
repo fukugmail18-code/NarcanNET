@@ -8,12 +8,19 @@
 /* What it is: the lime world the drop made. */
 #what { background: var(--lime); color: var(--ink); border-radius: clamp(32px, 7vw, 96px) clamp(32px, 7vw, 96px) 0 0; }
 .what { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px clamp(32px, 6vw, 96px); align-items: center; }
+.what-side { display: grid; gap: 32px; }
 .acrostic { display: grid; font: 600 clamp(1.5rem, 3vw, 2.5rem)/1.02 var(--display); letter-spacing: -0.02em; }
 .acrostic span { display: flex; align-items: baseline; }
 .acrostic b { margin-right: 0.02em; font-size: 1.9em; font-weight: 800; color: var(--ember); }
 .promises { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
 .promises li { padding-top: 20px; border-top: 4px solid var(--ink); }
 .promises h3 { margin-bottom: 10px; font-size: 1.625rem; }
+
+/* Hairline figures: plates are filled, so each one gets the colour of the section it sits on. */
+.figure { --hairline-plate: var(--ink); width: 100%; max-width: 480px; justify-self: center; }
+#what .figure { --hairline-plate: var(--lime); --hairline-hi: var(--ink); --hairline-edge: #0A0A0A; --hairline-mid: #3a5430; --hairline-lo: #86ad76; }
+#how .figure { --hairline-hi: var(--lime); --hairline-edge: #cfe8bf; --hairline-mid: #7a8f70; --hairline-lo: #2b3327; }
+.how-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
 
 /* How it will work: steps strung along one line. */
 #how { background: var(--ink); }
@@ -105,9 +112,26 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 footer .motto { margin-top: 32px; }
 
 @media (max-width: 899px) {
-  .what, .give, .join { grid-template-columns: 1fr; }
+  .what, .give, .join, .how-head { grid-template-columns: 1fr; }
   .promises { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .steps li { min-height: 96px; padding: 10px 0 32px 80px; }
   .steps li::after { top: 0; bottom: 0; left: 25px; right: auto; width: 3px; height: auto; }
+}
+
+/* The founder's final word, on the orange at the very end of the page. */
+.final-word { display: grid; gap: clamp(16px, 2vw, 28px); padding-top: clamp(24px, 4vw, 56px); }
+.final-word p { margin: 0; max-width: 34ch; font: 800 clamp(1.375rem, 2.6vw, 2.5rem)/1.18 var(--display); letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
+.final-word .final-you { color: #fff; }
+.final-word .godspeed { font: 400 clamp(3rem, 9vw, 8rem)/1 var(--graffiti); color: var(--ink); }
+
+
+/* $50 crossed out by hand, with the new price written above its right side. */
+.choice label.crossed > span:first-of-type { position: relative; }
+.choice .strike { position: absolute; left: 8%; top: 12%; width: 84%; height: 76%; overflow: visible; pointer-events: none; }
+.choice .strike path { fill: none; stroke: #E0161B; stroke-width: 3.6; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1px #2A0004) drop-shadow(0 1px 0 #2A0004); }
+.choice .strike path + path { stroke-width: 2; opacity: 0.85; }
+.choice span.deal { text-shadow: 0 2px 0 #0A2A3F, 0 0 6px rgb(10 42 63 / 0.6); 
+  position: absolute; right: -18px; top: -1.05em; z-index: 1; display: block; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0;
+  background: none; font: 700 2.6rem/1 var(--hand); color: #89CFF0; transform: rotate(-8deg); pointer-events: none;
 }

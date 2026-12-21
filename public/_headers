@@ -1,0 +1,4 @@
+/respond-first.html
+  Cache-Control: no-cache, must-revalidate
+/ready2respond.html
+  Cache-Control: no-cache, must-revalidate

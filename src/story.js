@@ -69,7 +69,7 @@ export function createStory(root) {
       done.style.clipPath = `inset(-10px ${(1 - p) * 100}% -10px 0)`;
       pulse.style.opacity = span(p, 0.09, 0.10);
       const front = scene.morph > 0.5 ? scene.chapter + 1 : scene.chapter;
-      pulse.style.color = front === 3 || front === 4 || (ending && scene.reform < 0.5) ? 'var(--ink)' : 'var(--lime)';
+      pulse.style.color = front === 1 || (ending && scene.reform < 0.5) ? 'var(--ink)' : 'var(--lime)';
 
       for (const [n, element] of copies) {
         const opacity = copyOpacity(n, p);

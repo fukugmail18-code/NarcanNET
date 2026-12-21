@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lookout · NarcanNET</title>
+  <meta name="theme-color" content="#050605" />
+</head>
+<body class="lookout">
+  <header class="topbar" data-part="topbar">
+    <a class="wordmark" data-part="wordmark" href="./" aria-label="NarcanNET home"><b>NarcanNET</b><small>ONE SPRAY AT A TIME</small></a>
+    <div class="ticker" data-ai="ticker" aria-live="polite">LOOKOUT · SIMULATION · NOTHING HERE CONTACTS ANYONE</div>
+    <nav class="nav" data-part="nav" aria-label="Main">
+      <a href="./">Network</a>
+      <a href="lookout.html" aria-current="page">Lookout</a>
+      <a href="search.html">Search</a>
+      <a href="./#fund">Fund</a>
+    </nav>
+  </header>
+
+  <main class="lk">
+    <div class="lk-head">
+      <h1 data-ai="hero">Lookout</h1>
+      <div class="seg" role="tablist" aria-label="Dashboard">
+        <button role="tab" aria-selected="true" data-view="nurse">NURSE</button>
+        <button role="tab" aria-selected="false" data-view="member">Member</button>
+      </div>
+      <span class="sim">Simulation</span>
+    </div>
+
+    <!-- ── NURSE dashboard ── -->
+    <section class="lk-grid" id="nurse" aria-label="NURSE dashboard">
+      <article class="tile ready" data-ai="ready">
+        <h2>READY2RESPOND</h2>
+        <p class="hint">Check in once a day. The scan says you are here; the box says Narcan is on you. No passkey needed to practice.</p>
+        <label class="check"><input type="checkbox" id="narcan" /> <span>I have Narcan with me today</span></label>
+        <button class="thumb" id="thumb" type="button" aria-describedby="thumb-state"></button>
+        <p class="state" id="thumb-state" role="status">Not checked in</p>
+      </article>
+
+      <article class="tile alert" id="alert" data-ai="alert" hidden>
+        <h2><span class="dot"></span> Possible overdose nearby</h2>
+        <dl class="facts">
+          <div><dt>Distance</dt><dd id="a-dist">0.4 mi</dd></div>
+          <div><dt>Member</dt><dd>M-207</dd></div>
+          <div><dt>Heart</dt><dd id="a-bpm">38 BPM</dd></div>
+          <div><dt>Oxygen</dt><dd id="a-spo2">84%</dd></div>
+        </dl>
+        <p class="hint">You are one of the 3 nearest NURSEs. The first 2 who confirm get the go.</p>
+        <div class="row"><button class="big-btn" id="accept" type="button">I’M GOING</button><button class="big-btn ghost" id="decline" type="button">Can’t go</button></div>
+        <p class="state" id="accept-state" role="status"></p>
+        <p class="hint" id="countdown"></p>
+      </article>
+
+      <article class="tile idle" id="idle">
+        <h2>All quiet</h2>
+        <p class="hint">When a wearable near you calls for help, it shows up here, loud. Check in first so DISPATCH can send you.</p>
+        <button class="big-btn ghost" id="drill" type="button">Run a practice alert</button>
+        <button class="big-btn ghost" id="steps-practice" type="button">Practice the Narcan steps</button>
+      </article>
+
+      <article class="tile vitals-tile" id="member-vitals" data-ai="vitals" hidden>
+        <h2>M-207 live</h2>
+        <div class="vitals-2">
+          <div class="monitor" id="lk-bpm"><div class="read"><b>38</b><span>BPM</span></div><canvas></canvas></div>
+          <div class="monitor" id="lk-spo2"><div class="read"><b>84%</b><span>SpO₂</span></div><canvas></canvas></div>
+        </div>
+      </article>
+
+      <article class="tile guide" id="guide" hidden>
+        <h2>Narcan, step by step</h2>
+        <p class="big-step" id="step-text" aria-live="assertive"></p>
+        <div class="row"><button class="big-btn" id="next-step" type="button">NEXT</button><button class="big-btn ghost" id="done" type="button">Done</button></div>
+        <div class="prog"><i id="step-bar"></i></div>
+      </article>
+
+      <aside class="tile ai" aria-label="AIs">
+        <h2>WATCH · DISPATCH · HOST</h2>
+        <div class="log" id="log" role="log" aria-live="polite"></div>
+        <form class="ask" id="ask"><button class="mic" type="button" id="mic" aria-pressed="false" aria-label="Talk by voice"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="q" autocomplete="off" placeholder="Talk hands-free…" aria-label="Message the AIs" /><button type="submit">Send</button></form>
+      </aside>
+    </section>
+
+    <!-- ── Member dashboard ── -->
+    <section class="lk-grid" id="member" aria-label="Member dashboard" hidden>
+      <article class="tile ready">
+        <h2>Check in</h2>
+        <p class="hint">A quick “I’m OK” resets your timer. Miss it and WATCH tries your phone, then the network.</p>
+        <button class="thumb ok" id="checkin" type="button"><span class="ok-word">I’M OK</span><span id="next-check">Next check-in in 4:00:00</span></button>
+      </article>
+      <article class="tile">
+        <h2>Spotter mode</h2>
+        <p class="hint">About to use? Turn this on. WATCH watches closer for the next hour and alerts faster. No judgment, just company.</p>
+        <label class="switch"><input type="checkbox" id="spotter" /><span>Watch me for 1 hour</span></label>
+        <p class="state" id="spotter-state" role="status">Off</p>
+      </article>
+      <article class="tile">
+        <h2>My wearable</h2>
+        <div class="vitals-2">
+          <div class="monitor" id="me-bpm"><div class="read"><b>76</b><span>BPM</span></div><canvas></canvas></div>
+          <div class="monitor" id="me-spo2"><div class="read"><b>98%</b><span>SpO₂</span></div><canvas></canvas></div>
+        </div>
+        <p class="hint">Band · connected · battery 64% (demo)</p>
+      </article>
+      <article class="tile">
+        <h2>Who gets told</h2>
+        <ul class="who">
+          <li><b>Sponsor</b><span>Aunt Lisa (bought your band)</span><label class="switch"><input type="checkbox" checked disabled /><span>Always</span></label></li>
+          <li><b>Family</b><span>Kev (brother)</span><label class="switch"><input type="checkbox" checked /><span>On</span></label></li>
+          <li><b>Nearest NURSEs</b><span>3, during an incident only</span><label class="switch"><input type="checkbox" checked disabled /><span>Always</span></label></li>
+          <li><b>911</b><span>after first confirmed contact</span><label class="switch"><input type="checkbox" checked disabled /><span>Always</span></label></li>
+          <li><b>Share my location</b><span>only during an incident</span><label class="switch"><input type="checkbox" checked /><span>On</span></label></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <div class="liquid" id="liquid" aria-live="assertive"><div class="goo"></div><h2></h2></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquid-fx"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="3" seed="4" /><feDisplacementMap in="SourceGraphic" scale="90" /></filter>
+    <filter id="liquid-text"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" /><feDisplacementMap in="SourceGraphic" scale="14" /></filter>
+  </svg>
+  <script type="module" src="/src/net/lookout.js"></script>
+</body>
+</html>

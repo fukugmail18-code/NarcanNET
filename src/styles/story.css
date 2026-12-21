@@ -20,12 +20,14 @@
 .chapter blockquote { margin: 0; padding-left: 0.9em; border-left: 4px solid var(--orange); max-width: 34ch; }
 .chapter blockquote p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-style: italic; text-wrap: pretty; }
 .chapter .when + h2 { margin-top: 0.2em; }
-[data-chapter-copy="1"] .when { color: var(--lime); }
-[data-chapter-copy="2"] { background: color-mix(in srgb, var(--ember) 24%, var(--ink)); }
+[data-chapter-copy="1"] { background: color-mix(in srgb, var(--orange) 88%, #FFF4E0); color: var(--ink); }
 [data-chapter-copy="2"] .when { color: var(--lime); }
-[data-chapter-copy="3"] { background: var(--lime); color: var(--ink); }
+[data-chapter-copy="3"] { background: color-mix(in srgb, var(--ember) 24%, var(--ink)); }
+[data-chapter-copy="3"] .when { color: var(--lime); }
 [data-chapter-copy="4"] { background: var(--orange); color: var(--ink); }
-[data-chapter-copy="3"] .when, [data-chapter-copy="4"] .when { color: var(--ink); }
+[data-chapter-copy="1"] .when, [data-chapter-copy="4"] .when { color: var(--ink); }
+/* In the moving version the runner's room fills with black smoke, so its words turn light. */
+.live [data-chapter-copy="4"], .live [data-chapter-copy="4"] .when { color: var(--lime); }
 .ending { grid-template-columns: 1fr; text-align: center; background: var(--ground); }
 .ending h2 { max-width: 17ch; margin-inline: auto; font-size: clamp(2rem, 4.6vw, 4.5rem); }
 .ending .copy > p { max-width: none; }
@@ -78,3 +80,83 @@
   .live .ending { bottom: 24px; }
   .live .chapter .copy > * + * { margin-top: 0.5em; }
 }
+
+/* The warning on the OxyContin page is long, so it sits a size smaller than the other lines. */
+.chapter blockquote.warning p { font-size: clamp(0.9375rem, 1.25vw, 1.1875rem); font-style: normal; max-width: 44ch; }
+.live .chapter blockquote.warning p { font-size: clamp(0.875rem, min(1.2vw, 2.1vh), 1.125rem); }
+@media (max-height: 500px) {
+  .live .chapter blockquote.warning p { font-size: 0.75rem; line-height: 1.3; max-width: 60ch; }
+  .live .chapter .copy > blockquote.warning { margin-top: 0.4em; }
+}
+
+
+/* The founder's longer story passages: wider lines a size smaller, so each page fits on the screen. */
+.chapter blockquote.story { max-width: 62ch; }
+.chapter blockquote.story p { font-size: clamp(0.9375rem, 1.2vw, 1.1875rem); font-style: normal; }
+.chapter blockquote.story p + p { margin-top: 0.55em; }
+.live .chapter:has(blockquote.story) { width: min(46vw, 860px); }
+.live .chapter:has(blockquote.story) .copy > * + * { margin-top: 0.6em; }
+.live .chapter blockquote.story p { font-size: clamp(0.875rem, min(1.05vw, 2vh), 1.125rem); line-height: 1.45; }
+@media (max-width: 699px) {
+  .live .chapter:has(blockquote.story) { width: auto; }
+  .live .chapter blockquote.story p { font-size: 0.8125rem; line-height: 1.35; }
+}
+@media (max-height: 500px) {
+  .live .chapter blockquote.story p { font-size: 0.75rem; line-height: 1.3; }
+}
+
+/* The closing words: the same black stencil slab as "We have to keep it free". */
+.chapter.ending h2.redo {
+  max-width: min(100%, 72ch); margin-inline: auto; padding: clamp(14px, 2.4vw, 32px); border-radius: 6px;
+  background: var(--ink); color: var(--flame); box-shadow: 8px 8px 0 rgb(0 0 0 / 0.25); rotate: -1deg;
+  font: 900 clamp(1rem, 1.9vw, 1.75rem)/1.1 var(--stencil); letter-spacing: 0.02em; text-transform: uppercase; text-align: left;
+  text-wrap: pretty;
+}
+.chapter.ending h2.redo em { font-style: normal; color: var(--orange); }
+/* Long-ways: a wide, short block that sits under the re-formed NarcanNET logo. */
+.live .chapter.ending h2.redo { max-width: min(100%, 1100px); font-size: clamp(0.9375rem, min(1.6vw, 2.9vh), 1.625rem); }
+@media (max-width: 699px) {
+  .live .chapter.ending h2.redo { font-size: clamp(0.8125rem, min(4vw, 2.3vh), 1.0625rem); line-height: 1.08; padding: 12px 14px; }
+}
+
+/* The closing words under the logo, larger so they read easily. */
+.live .chapter.ending h2.redo { font-size: clamp(1.125rem, min(2.15vw, 3.7vh), 2.125rem); line-height: 1.12; }
+@media (max-width: 699px) {
+  .live .chapter.ending h2.redo { font-size: clamp(1rem, min(5vw, 3vh), 1.375rem); }
+}
+
+/* "Autoscroll activated" / "Start scrolling": shown only to visitors coming from the nurse-first edition. */
+.tour-banner {
+  position: fixed; left: 50%; top: 50%; z-index: 40; margin: 0; width: max-content; max-width: 92vw;
+  font: 400 clamp(2.25rem, 7.4vw, 6.5rem)/0.95 var(--graffiti); text-align: center; text-transform: uppercase;
+  color: var(--lime); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--ink), 9px 9px 0 var(--orange);
+  pointer-events: none; translate: -50% -50%;
+  animation: tour-banner-in 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both, tour-banner-out 0.8s ease-in 3.2s forwards;
+}
+@keyframes tour-banner-in {
+  0% { opacity: 0; scale: 2.6; rotate: -14deg; filter: blur(6px); }
+  60% { opacity: 1; filter: none; }
+  100% { opacity: 1; scale: 1; rotate: -4deg; }
+}
+@keyframes tour-banner-out { to { opacity: 0; scale: 0.92; rotate: -4deg; } }
+@media (max-width: 699px) { .tour-banner { font-size: clamp(2rem, 11vw, 3.25rem); } }
+
+/* The page timer, same graffiti letters as the signs: fills as the reading time runs out; hold it for more time. */
+.tour-timer {
+  position: fixed; left: 50%; bottom: calc(72px + 100lvh - 100svh); z-index: 39; translate: -50% 12px;
+  min-width: min(340px, 88vw); min-height: 56px; padding: 10px 22px; overflow: hidden; isolation: isolate;
+  border: 3px solid var(--ink); border-radius: 999px; background: var(--lime); color: var(--ink);
+  font: 400 clamp(1.125rem, 2.2vw, 1.5rem)/1.05 var(--graffiti); text-transform: uppercase; letter-spacing: 0.02em;
+  box-shadow: 5px 5px 0 var(--ink); cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s, translate 0.35s;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.tour-timer.on { opacity: 1; pointer-events: auto; translate: -50% 0; }
+.tour-timer-fill { position: absolute; inset: 0; z-index: -1; background: var(--orange); transform-origin: left; transform: scaleX(0); }
+.tour-timer-label { position: relative; }
+.tour-timer.last-call { animation: tour-timer-nudge 0.6s ease-in-out infinite alternate; }
+.tour-timer.held { background: var(--ink); color: var(--lime); box-shadow: 2px 2px 0 var(--orange); }
+.tour-timer.held .tour-timer-fill { background: color-mix(in srgb, var(--orange) 55%, var(--ink)); }
+@keyframes tour-timer-nudge { to { scale: 1.06; rotate: -2deg; } }
+@media (prefers-reduced-motion: reduce) { .tour-timer.last-call { animation: none; } }

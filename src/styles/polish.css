@@ -1,0 +1,42 @@
+/* Finishing touches over the whole page (see src/polish.js). */
+
+/* Blur fade (after Magic UI's Blur Fade on 21st.dev): blocks rise 6px out of a soft blur as they reach the screen.
+   Individual properties (translate, not transform) so the notes keep their tilt and nothing else is overridden. */
+.bf { opacity: 0; translate: 0 6px; filter: blur(6px); }
+.bf.bf-in {
+  opacity: 1; translate: 0 0; filter: none;
+  transition: opacity 0.5s ease-out var(--bf-delay, 0.04s), translate 0.5s ease-out var(--bf-delay, 0.04s), filter 0.5s ease-out var(--bf-delay, 0.04s);
+}
+
+/* The header pills: a darker pane of glass, so their words read on the orange pages too, and they slip up out of
+   the way while you scroll down to read and drop back when you scroll up. */
+.help-link:not(:hover), .r2r-link:not(:hover):not(.alerted) {
+  background:
+    radial-gradient(120px 70px at var(--gx, 30%) var(--gy, 0%), rgb(255 255 255 / 0.2), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 50%),
+    rgb(12 12 14 / 0.86);
+}
+.help-link, .r2r-link {
+  transition: transform 0.25s ease, translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, background-color 0.2s ease;
+}
+/* Only on phones, and only Ready2Respond (stacked under "Help us launch", which always stays put). */
+@media (max-width: 599px) {
+  .pills-tucked .r2r-link:not(.alerted) { translate: 0 -120px; opacity: 0; pointer-events: none; }
+}
+@media (hover: hover) {
+  .help-link:hover, .r2r-link:hover:not(.alerted) { translate: 0 -1px; }
+}
+.pills-quiet .help-link, .pills-quiet .r2r-link { transition: none; }
+.pills-quiet.pills-tucked .r2r-link:not(.alerted) { translate: none; }
+
+/* The Count: as the closing words take the chart's place, the chart's caption goes first, so the two never cross. */
+.live #count .chart figcaption { opacity: calc(0.8 * (1 - min(1, var(--closing, 0) * 2.5))); }
+
+/* READY2RESPOND: when an alert lifts the thumb pad, the status line above it makes room. */
+.ready-status { transition: margin-bottom 0.35s ease; }
+.console[data-ready="alerted"] .ready-status, .console[data-ready="scanning"] .ready-status { margin-bottom: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bf { opacity: 1; translate: none; filter: none; }
+  .help-link, .r2r-link, .ready-status { transition: none; }
+}

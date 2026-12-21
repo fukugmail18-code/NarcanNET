@@ -3,14 +3,16 @@ import athlete from './art/athlete.svg?url';
 import dentist from './art/dentist.svg?url';
 import drop from './art/drop.svg?url';
 import refills from './art/refills.svg?url';
-import { burstPlan, IMPACT, splashAt } from './fluid/splash.js';
+import { burstPlan, CURSORS, cursorAt, IMPACT, splashAt } from './fluid/splash.js';
 import { createFluid } from './fluid/sim.js';
 import { createGel } from './gel/renderer.js';
-import { gelAt } from './gel/geometry.js';
+import { figureBox, gelAt } from './gel/geometry.js';
 import { createRipple } from './gel/ripple.js';
 import { startScroll } from './scroll.js';
 import { startSections } from './sections.js';
 import { createStory } from './story.js';
+import { startTour } from './tour.js';
+import { announce, cameFromRespond, createTimer } from './banner.js';
 import { sceneAt } from './timeline.js';
 
 const page = document.documentElement;
@@ -23,7 +25,7 @@ const DRAIN_SECONDS = 0.5;
  */
 function createSplash(stage, fluid, quality) {
   const canvas = stage.querySelector('#fluid');
-  let state = 'idle', bursts = 0, drain = 0, at = 0, ember = 0, view = { width: 1, height: 1 };
+  let state = 'idle', bursts = 0, drain = 0, at = 0, clock = 0, view = { width: 1, height: 1 };
   const show = () => { stage.dataset.splash = state; stage.dataset.bursts = bursts; };
   show();
   if (!fluid) return { resize() {}, update() {}, stir() {} };
@@ -53,13 +55,31 @@ function createSplash(stage, fluid, quality) {
       }
       canvas.style.opacity = Math.max(s.opacity, drain / DRAIN_SECONDS);
       canvas.style.backgroundColor = `rgb(30 30 30 / ${s.veil})`;
-      // Embers: now and then a faint wisp drifts up from the bottom, so the fire never quite dies.
-      if (p > 0.27 && state === 'burst') {
-        ember -= seconds;
-        if (ember <= 0) {
-          ember = 1.2 + Math.random();
-          fluid.stir(view.width * (0.1 + 0.8 * Math.random()), view.height * (0.75 + 0.2 * Math.random()), (Math.random() - 0.5) * 40, -30 - 30 * Math.random());
+      fluid.smoke(s.soot);
+      // Invisible cursors keep spinning the fire and smoke round every room, so it fills the whole room
+      // without the reader moving the mouse. They start once the burst has spread.
+      if (p > 0.2 && state === 'burst') {
+        clock += Math.min(seconds, 0.1);
+        for (let i = 0; i < CURSORS; i++) {
+          const c = cursorAt(clock, view, i);
+          fluid.stir(c.x, c.y, c.dx, c.dy, { room: true });
         }
+      }
+      // While the first page's fire builds, it also climbs from along the floor until it fills the screen.
+      if (p > IMPACT + 0.02 && p < 0.25 && state === 'burst') {
+        clock += Math.min(seconds, 0.1);
+        for (let i = 0; i < 3; i++) {
+          const sway = Math.sin(clock * (1.7 + i * 0.4) + i * 2) * 0.12;
+          fluid.stir(view.width * (0.18 + 0.32 * i + sway), view.height * 0.97, sway * 60, -view.height * 0.022, { room: true });
+        }
+      }
+      // In the rooms the smoke thins over the figure, so the fire fills the room but never buries who is in it.
+      if (p > 0.25) {
+        const f = figureBox(view);
+        canvas.style.maskImage = canvas.style.webkitMaskImage =
+          `radial-gradient(circle at ${f.x.toFixed(0)}px ${f.y.toFixed(0)}px, rgb(0 0 0 / 0.28) ${(f.size * 0.3).toFixed(0)}px, #000 ${(f.size * 0.62).toFixed(0)}px)`;
+      } else {
+        canvas.style.maskImage = canvas.style.webkitMaskImage = '';
       }
       if (s.running || drain > 0) fluid.step(seconds);
     },
@@ -100,6 +120,18 @@ function enter(root, gel, fluid, quality, undo, returning) {
     element: root, returning, at: CHAPTER_MIDDLE[reading?.dataset.chapterCopy], onProgress: next => { p = next; },
   });
   undo.push(() => scroll.stop());
+  // The story plays itself once the reader reaches it; their own scrolling always wins.
+  // Visitors sent here by the nurse-first edition are told when the story takes over the scrolling and when it hands it back.
+  const told = cameFromRespond();
+  const tour = startTour(root, {
+    progress: () => p, yAt: scroll.yAt,
+    onStart: () => { if (told) announce('Autoscroll activated, stop scrolling'); },
+    onEnd: () => { if (told) announce('Start scrolling'); },
+  });
+  // For them too, a button fills up as each page's reading time runs out; holding it pauses the story.
+  const timer = told ? createTimer(on => tour.hold(on)) : null;
+  if (timer) undo.push(() => timer.remove());
+  undo.push(() => tour.stop());
   const sections = startSections(document);
   undo.push(() => sections.stop());
   if (!scroll.restored && reading && !root.contains(reading)) window.scrollBy(0, reading.getBoundingClientRect().top - offset);
@@ -121,6 +153,8 @@ function enter(root, gel, fluid, quality, undo, returning) {
   const frame = now => {
     if (!running) return;
     if (visible) draw(now);
+    const reading = tour.step(now);
+    timer?.show(reading);
     requestAnimationFrame(frame);
   };
   undo.push(() => { running = false; });

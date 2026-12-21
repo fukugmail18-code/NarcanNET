@@ -54,3 +54,42 @@ export async function startMusic(button, audio, fetcher = fetch, { autoplay = fa
     for (const type of GESTURES) document.addEventListener(type, onGesture, { capture: true, signal: waiting.signal });
   }
 }
+
+// Turning the song down, never off: used while the Ready2Respond demo runs, so its voice can be heard.
+// Most browsers take audio.volume. iPhones ignore it, so there the song is sent through a Web Audio gain
+// instead, set up only once the audio context is really running (a paused context would silence the song).
+// What is heard is that level times the visitor's own volume, which the big ANON-NET globe changes.
+let gainNode = null, building = false, ownVolume = 1, ducked = 1;
+export const volumeOf = () => ownVolume;
+
+/** Turn the visitor's own volume up or down by `by`, between silent and full. */
+export function changeVolume(audio, by) {
+  ownVolume = Math.min(1, Math.max(0, Math.round((ownVolume + by) * 100) / 100));
+  setMusicLevel(audio, ducked);
+}
+
+/** Play or pause the song, through the header's own (hidden) button so everything stays in step. */
+export const togglePlay = (doc = document) => doc.querySelector('.music')?.click();
+
+export function setMusicLevel(audio, wanted) {
+  if (!audio) return;
+  ducked = wanted;
+  const level = wanted * ownVolume;
+  audio.dataset.level = String(level);
+  if (gainNode) { gainNode.gain.value = level; return; }
+  audio.volume = level;
+  if (Math.abs(audio.volume - level) < 0.01 || building) return;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  building = true;
+  try {
+    const context = new Context();
+    Promise.resolve(context.resume()).then(() => {
+      if (context.state !== 'running') { building = false; return; }
+      const gain = context.createGain();
+      context.createMediaElementSource(audio).connect(gain).connect(context.destination);
+      gain.gain.value = Number(audio.dataset.level);
+      gainNode = gain;
+    }).catch(() => { building = false; });
+  } catch { building = false; }
+}

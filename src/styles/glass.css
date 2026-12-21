@@ -1,0 +1,60 @@
+/* Liquid glass, after Apple's material: a clear, slightly tinted pane that blurs and brightens what is behind it, with
+   light caught along its edge. The light follows the pointer (glass.js sets --gx and --gy, in per cent).
+   Only for things that float over the page: buttons, the header's pills, panels. Plain dark panes where a browser
+   cannot blur, or the reader asks for less transparency. */
+.glass {
+  --gx: 30%; --gy: 0%;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background:
+    radial-gradient(140px 90px at var(--gx) var(--gy), rgb(255 255 255 / 0.26), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.1)),
+    rgb(10 16 20 / 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.06);
+  backdrop-filter: blur(16px) saturate(1.7) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(255 255 255 / 0.16),
+    inset 0 10px 18px -12px rgb(255 255 255 / 0.4), 0 8px 28px rgb(0 0 0 / 0.35);
+  transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.35s ease;
+}
+button.glass:active, a.glass:active { transform: scale(0.96); }
+@media (hover: hover) { button.glass:hover, a.glass:hover { transform: scale(1.04); } }
+/* The bigger panes carry words, so they are more solid. */
+.planet-panel.glass {
+  background:
+    radial-gradient(260px 160px at var(--gx) var(--gy), rgb(255 255 255 / 0.14), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 30%),
+    rgb(8 14 18 / 0.74);
+  -webkit-backdrop-filter: blur(26px) saturate(1.8); backdrop-filter: blur(26px) saturate(1.8);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass, .planet-panel.glass { background: rgb(10 16 20 / 0.94); } }
+@media (prefers-reduced-transparency: reduce) { .glass, .planet-panel.glass { background: rgb(10 16 20 / 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .glass { transition: none; } button.glass:hover, a.glass:hover, button.glass:active { transform: none; } }
+
+/* The header's pills float over every page, so they are glass too: the lime ring stays, the fill clears. */
+.help-link:not(:hover), .r2r-link:not(:hover):not(.alerted) {
+  --gx: 30%; --gy: 0%;
+  background:
+    radial-gradient(120px 70px at var(--gx) var(--gy), rgb(255 255 255 / 0.22), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 50%),
+    rgb(10 10 10 / 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 6px 22px rgb(0 0 0 / 0.3);
+}
+
+/* On a phone the story's words share the screen with the people, so the longer passages sit on a pane of glass. */
+@media (max-width: 699px) {
+  .live .chapter:not(.ending) .copy > blockquote {
+    padding: 12px 14px 12px 16px; border-radius: 14px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 40%), rgb(10 10 10 / 0.5);
+    -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 30px rgb(0 0 0 / 0.25);
+  }
+  /* The dentist's page has dark letters, so its pane is light. */
+  .live [data-chapter-copy="1"] .copy > blockquote {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.18)), rgb(255 200 150 / 0.3);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 10px 30px rgb(120 40 0 / 0.2);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .help-link:not(:hover), .r2r-link:not(:hover):not(.alerted) { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

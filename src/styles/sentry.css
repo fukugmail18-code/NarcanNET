@@ -1,0 +1,249 @@
+/* AI Sentry Mode (console/sentry.js): a wall of thick glass screens over the sunk city, after the founder's video.
+   Each screen is a slab of glass: a dark rim of thickness round a bright inner edge, a streak of light down its left
+   side, a curl of light in its top right corner, the picture bending a little at the edges, and a few colours where
+   the light splits in the rim. */
+.sentry { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
+.sentry.on { opacity: 1; }
+.sentry-view { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 45%; overflow: hidden; transform-style: preserve-3d; }
+.sentry-track { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.sentry-title {
+  position: absolute; left: 50%; top: clamp(12px, 2.4vw, 30px); z-index: 3; margin: 0; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; white-space: nowrap;
+  font: 600 clamp(1.5rem, 3.4vw, 3rem)/1 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', var(--display); letter-spacing: 0.28em; text-transform: uppercase; font-stretch: condensed; color: #E9F7FF;
+  text-shadow: 0 0 18px rgb(137 207 240 / 0.7), 0 2px 0 rgb(0 0 0 / 0.6);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.sentry-title small { font: 700 clamp(0.625rem, 1vw, 0.8125rem)/1 'Console Type', var(--text); letter-spacing: 0.22em; text-transform: uppercase; color: rgb(233 247 255 / 0.7); text-shadow: none; }
+.sentry-dot { position: absolute; left: -26px; top: 0.3em; width: 12px; height: 12px; border-radius: 50%; background: #FF3B30; box-shadow: 0 0 12px #FF3B30; animation: sentry-rec 1.2s steps(2) infinite; }
+@keyframes sentry-rec { 50% { opacity: 0.15; } }
+.sentry.merged .sentry-title { opacity: 0; transform: translate(-50%, -20px); }
+.sentry-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- one screen */
+.sentry-tile {
+  position: absolute; border-radius: 30px; background: #05070B; transform-style: preserve-3d; backface-visibility: hidden;
+  /* Thickness: the slab's edge, stacked below and to the right, lit along its lip, then its shadow on the wall. */
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.55), inset 0 0 0 7px rgb(8 10 14 / 0.85), inset 0 0 22px 9px rgb(0 0 0 / 0.55),
+    1px 1px 0 #5D6670, 2px 2px 0 #3E454D, 3px 3px 0 #2B3036, 4px 5px 0 #1D2126, 5px 6px 0 #14171B, 6px 8px 0 #0E1013,
+    6px 9px 1px rgb(160 200 230 / 0.35), 18px 30px 40px rgb(0 0 0 / 0.75);
+  transition: opacity 0.4s ease;
+}
+.sentry-tile.gone { opacity: 0 !important; }
+.sentry-feed { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 25px; filter: brightness(0.8) contrast(1.45) saturate(1.35); }
+/* The glass over the picture: clear and shiny. Only the rim catches the light, so the picture shows through clean,
+   with no haze laid over the same part of every screen. */
+.sentry-glass { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 3px 0 5px -3px rgb(130 210 255 / 0.6), inset -3px 0 5px -3px rgb(255 150 210 / 0.5);
+}
+.sentry-glass::before {
+  /* The streak of light down the left side. */
+  content: ''; position: absolute; left: 11px; top: 14%; bottom: 16%; width: 5px; border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.95) 18%, rgb(255 255 255 / 0.75) 60%, transparent);
+  filter: blur(0.6px); box-shadow: 0 0 10px rgb(255 255 255 / 0.45);
+}
+/* The founder asked for clean screens with no lines running across them, so the AI's reading line is not shown. */
+.sentry-scan { display: none; }
+.sentry-code, .sentry-live { position: absolute; top: 16px; font: 700 0.625rem/1 'Console Type', ui-monospace, monospace; letter-spacing: 0.16em; color: rgb(255 255 255 / 0.82); text-shadow: 0 1px 2px #000; }
+.sentry-code { left: 26px; }
+.sentry-live { right: 30px; }
+.sentry-live::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #3EE6CF; box-shadow: 0 0 6px #3EE6CF; vertical-align: 1px; }
+.sentry-name { position: absolute; left: 26px; bottom: 34px; font: 600 clamp(1.25rem, 2.1vw, 2rem)/1 var(--text); color: #FFF; text-shadow: 0 2px 10px rgb(0 0 0 / 0.8); }
+.sentry-sub { position: absolute; left: 27px; bottom: 16px; font: 500 0.75rem/1 var(--text); color: rgb(255 255 255 / 0.78); text-shadow: 0 1px 4px #000; }
+
+/* ---- found: baby blue, then yellow, then red, shimmering across the glass */
+.sentry-tile.alarm { animation: sentry-alarm 1.9s ease-in-out forwards; }
+.sentry-tile.alarm .sentry-glass { animation: sentry-shine 0.63s linear 3; background-size: 100% 100%, 100% 100%; }
+@keyframes sentry-alarm {
+  0% { outline: 0 solid transparent; }
+  10%, 30% { outline: 4px solid #89CFF0; outline-offset: 3px; filter: drop-shadow(0 0 22px #89CFF0); }
+  45%, 62% { outline: 4px solid #FFD43B; outline-offset: 3px; filter: drop-shadow(0 0 22px #FFD43B); }
+  78%, 100% { outline: 4px solid #FF2D2D; outline-offset: 3px; filter: drop-shadow(0 0 28px #FF2D2D); }
+}
+@keyframes sentry-shine { from { box-shadow: inset 0 0 0 1px #FFF, inset 0 0 40px 10px rgb(137 207 240 / 0.5); } to { box-shadow: inset 0 0 0 1px #FFF, inset 0 0 40px 10px rgb(255 45 45 / 0.4); } }
+
+/* ---- the two screens become one card: the user above, the nurse below */
+.sentry-merged {
+  position: absolute; display: flex; flex-direction: column; border-radius: 30px; overflow: hidden; pointer-events: auto;
+  background: linear-gradient(180deg, #0B1220, #070A10);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.6), inset 5px 0 9px -3px rgb(130 210 255 / 0.55), inset -5px 0 9px -3px rgb(255 150 210 / 0.4),
+    0 0 0 3px #FF2D2D, 0 0 34px rgb(255 45 45 / 0.55),
+    1px 1px 0 #5D6670, 2px 2px 0 #3E454D, 3px 3px 0 #2B3036, 4px 5px 0 #1D2126, 5px 6px 0 #14171B, 6px 8px 0 #0E1013, 18px 30px 40px rgb(0 0 0 / 0.75);
+  color: #EAF4FF; font: 500 0.8125rem/1.25 var(--text);
+}
+.sentry-merged.verified { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6), 0 0 0 3px #22C55E, 0 0 34px rgb(34 197 94 / 0.55), 6px 8px 0 #0E1013, 18px 30px 40px rgb(0 0 0 / 0.75); }
+.sentry-merged::before {
+  content: ''; position: absolute; left: 11px; top: 8%; bottom: 8%; width: 5px; border-radius: 999px; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.9) 15%, rgb(255 255 255 / 0.7) 70%, transparent); box-shadow: 0 0 10px rgb(255 255 255 / 0.4);
+}
+.sentry-merged section { position: relative; flex: 1; padding: 16px 20px 14px 26px; display: flex; flex-direction: column; gap: 8px; }
+.merged-anon { background: radial-gradient(90% 70% at 70% 30%, rgb(255 45 45 / 0.16), transparent 70%); }
+.merged-nurse { background: radial-gradient(90% 70% at 70% 30%, rgb(62 230 207 / 0.14), transparent 70%); }
+.sentry-merged header { display: flex; justify-content: space-between; align-items: center; font: 700 0.625rem/1 'Console Type', ui-monospace, monospace; letter-spacing: 0.16em; }
+.merged-tag { padding: 5px 10px; border-radius: 999px; background: #FF2D2D; color: #FFF; font: 900 0.75rem/1 var(--display); letter-spacing: 0.12em; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5); }
+.merged-tag.nurse { background: #3EE6CF; color: #062420; }
+.merged-live { color: rgb(255 255 255 / 0.7); }
+.merged-person { display: flex; gap: 14px; align-items: flex-end; flex: 1; }
+.anon-figure { width: 34%; max-width: 120px; flex: none; filter: drop-shadow(0 0 8px rgb(59 130 246 / 0.6)); }
+.sentry-merged dl { margin: 0; display: grid; gap: 5px; flex: 1; }
+.sentry-merged dl div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgb(255 255 255 / 0.1); padding-bottom: 4px; }
+.sentry-merged dt { color: rgb(234 244 255 / 0.6); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.sentry-merged dd { margin: 0; font-weight: 700; text-align: right; }
+.merged-unresp { color: #FF4D4D; animation: sentry-rec 1s steps(2) infinite; }
+.merged-nurse dl { flex: none; }
+.sentry-merged.verified .merged-print-state { color: #4ADE80; }
+.merged-print {
+  align-self: flex-end; margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 10px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05)); color: #3EE6CF; font: 800 0.8125rem/1 var(--text); -webkit-text-fill-color: currentColor;
+  box-shadow: inset 0 0 0 2px #3EE6CF, inset 0 2px 0 rgb(255 255 255 / 0.5), 0 0 14px rgb(62 230 207 / 0.4); touch-action: none;
+}
+.merged-print svg { width: 28px; height: 28px; }
+.sentry-merged.verified .merged-print { color: #4ADE80; box-shadow: inset 0 0 0 2px #4ADE80, 0 0 14px rgb(74 222 128 / 0.5); }
+.merged-print:focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+/* The line between the two halves, gone: only a faint seam of light where they joined. */
+.merged-nurse::before { content: ''; position: absolute; left: 18%; right: 18%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sentry-scan, .sentry-dot, .merged-unresp { animation: none; }
+  .sentry-tile.alarm { animation: none; outline: 4px solid #FF2D2D; outline-offset: 3px; }
+}
+
+/* ---- Shared thick glass: a slab with an edge you can see, a streak down its left side. Used by the Ready2Respond boxes and the console's boxes. The rim colour is one solid colour: --rim. */
+.thick-glass, .r2r-box {
+  position: relative; border-radius: 26px; --rim: rgb(255 255 255 / 0.7);
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0.04) 30%, rgb(10 14 20 / 0.55) 60%), rgb(10 14 20 / 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 2px var(--rim), inset 0 2px 0 3px rgb(255 255 255 / 0.12), inset 0 0 20px 4px rgb(0 0 0 / 0.35),
+    1px 1px 0 color-mix(in srgb, var(--rim) 70%, #000), 2px 3px 0 color-mix(in srgb, var(--rim) 45%, #000), 3px 4px 0 color-mix(in srgb, var(--rim) 30%, #000),
+    4px 6px 0 color-mix(in srgb, var(--rim) 18%, #000), 0 0 22px color-mix(in srgb, var(--rim) 35%, transparent), 14px 22px 34px rgb(0 0 0 / 0.55);
+}
+.thick-glass::before, .r2r-box::before {
+  content: ''; position: absolute; left: 9px; top: 14%; bottom: 14%; width: 4px; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.9) 18%, rgb(255 255 255 / 0.6) 65%, transparent); box-shadow: 0 0 8px rgb(255 255 255 / 0.4);
+}
+
+/* ---- The console's boxes over the Ready2Respond scene */
+.r2r-boxes { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 76px clamp(12px, 2vw, 28px) 20px; }
+.r2r-side { display: flex; flex-direction: column; gap: 16px; width: min(300px, 24vw); }
+.r2r-box { padding: 14px 18px 14px 22px; color: #F2F7FA; font: 500 0.8125rem/1.3 var(--text); }
+.r2r-box h3 { margin: 0 0 6px; font: 800 0.9375rem/1 var(--text); letter-spacing: 0.02em; }
+.r2r-box h3 small { margin-left: 6px; font-size: 0.6875rem; opacity: 0.7; }
+.r2r-vital[data-kind="spo2"] { --rim: #3EE6CF; }
+.r2r-vital[data-kind="bpm"] { --rim: #FF7A1F; }
+.r2r-vital.out h3, .r2r-vital.out .r2r-state { color: #FF6B6B; }
+.r2r-num { margin: 0; font: 900 2.75rem/1 var(--display); text-shadow: 0 0 16px rgb(255 255 255 / 0.25); }
+.r2r-vital canvas { display: block; width: 100%; height: 56px; }
+.r2r-state { margin: 4px 0 0; font-weight: 700; font-size: 0.75rem; }
+.r2r-voices { --rim: rgb(255 255 255 / 0.85); }
+.r2r-rows { display: grid; gap: 6px; }
+.r2r-rows p { margin: 0; padding: 7px 10px; border-radius: 12px; background: rgb(255 255 255 / 0.92); color: #1B2430; font: 400 0.75rem/1.35 'Console Type', var(--text); }
+.r2r-rows strong { display: block; font: 800 0.625rem/1.2 var(--text); letter-spacing: 0.08em; color: color-mix(in srgb, var(--ai, #333) 70%, #000); }
+.r2r-rows .speaking { box-shadow: 0 0 0 2px var(--ai), 0 0 14px var(--ai); }
+.r2r-steps { --rim: #89CFF0; }
+.r2r-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 7px; }
+.r2r-steps li { counter-increment: step; display: flex; gap: 9px; align-items: baseline; font: 700 0.875rem/1.25 var(--text); color: var(--step); opacity: 0.6; }
+.r2r-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--step); font-size: 0.75rem; color: var(--step); }
+.r2r-steps li.now { opacity: 1; text-shadow: 0 0 12px var(--step); }
+.r2r-steps li.done { opacity: 0.85; text-decoration: line-through; text-decoration-thickness: 1px; }
+@media (max-width: 699px) {
+  /* On a phone: the two monitors side by side across the top, the directions across the bottom, the jeep between. */
+  .r2r-boxes { flex-direction: column; padding: 62px 10px 12px; gap: 8px; }
+  .r2r-side { width: 100%; gap: 8px; }
+  .r2r-left { flex-direction: row; }
+  .r2r-left .r2r-box { flex: 1; min-width: 0; }
+  .r2r-right { margin-top: auto; }
+  .r2r-box { padding: 10px 12px 10px 16px; border-radius: 18px; }
+  .r2r-num { font-size: 1.75rem; }
+  .r2r-vital canvas { height: 36px; }
+  .r2r-voices { display: none; }
+  .r2r-steps li { font-size: 0.75rem; }
+}
+
+/* ---- On a phone: the joined screen packed tighter so it all fits, and the screens' small labels kept apart. */
+.sentry-merged.phone { font-size: 0.75rem; }
+.sentry-merged.phone section { padding: 12px 14px 10px 22px; gap: 6px; }
+.sentry-merged.phone header { flex-wrap: wrap; gap: 4px 8px; }
+.sentry-merged.phone .merged-person svg { width: 64px; height: auto; flex: none; }
+.sentry-merged.phone dl { gap: 3px; }
+.sentry-merged.phone dt { font-size: 0.625rem; }
+.sentry-merged.phone .merged-print { padding: 6px 14px 6px 8px; }
+@media (max-width: 699px) {
+  /* Short labels on small screens: CAM-12 on the left, LIVE on the right. */
+  .sentry-long { display: none; }
+  .sentry-code { left: 20px; top: 12px; }
+  .sentry-live { right: 20px; top: 12px; }
+  .sentry-title small { max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.5rem; }
+}
+
+/* ---- Closer to the references. The screens: rounder, with a wide bevel of bent light all round the rim (bright
+   along the top, softer at the bottom), as the video's tiles have. The boxes: a teal-grey glass body lit from the top
+   left, and a solid slab edge in the rim's own colour showing underneath, glowing onto what is below, as on the cards. */
+.sentry-tile { border-radius: 38px; }
+.sentry-feed { inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); border-radius: 30px; }
+.sentry-glass {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75), inset 0 0 0 9px rgb(200 220 235 / 0.16),
+    inset 0 10px 12px -4px rgb(255 255 255 / 0.42), inset 0 -8px 12px -4px rgb(255 255 255 / 0.2),
+    inset 8px 0 12px -5px rgb(130 210 255 / 0.5), inset -8px 0 12px -5px rgb(255 150 210 / 0.4),
+    inset 0 0 30px 6px rgb(0 0 0 / 0.4);
+}
+.thick-glass, .r2r-box {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.12), transparent 55%),
+    linear-gradient(155deg, #2C383B 0%, #1A2427 45%, #10171A 100%);
+  box-shadow:
+    inset 0 0 0 2px var(--rim), inset 0 3px 0 2px rgb(255 255 255 / 0.12), inset 0 -10px 18px -8px rgb(0 0 0 / 0.5),
+    1px 2px 0 var(--rim), 1px 4px 0 color-mix(in srgb, var(--rim) 85%, #000), 2px 6px 0 color-mix(in srgb, var(--rim) 70%, #000),
+    2px 8px 0 color-mix(in srgb, var(--rim) 55%, #000), 0 12px 30px color-mix(in srgb, var(--rim) 45%, transparent), 0 24px 40px rgb(0 0 0 / 0.55);
+}
+#console .console .panel:not(.block) {
+  box-shadow:
+    inset 0 0 0 2px var(--rim), inset 0 3px 0 2px rgb(255 255 255 / 0.14), inset 0 -10px 18px -8px rgb(0 0 0 / 0.45),
+    1px 2px 0 var(--rim), 1px 4px 0 color-mix(in srgb, var(--rim) 85%, #000), 2px 6px 0 color-mix(in srgb, var(--rim) 70%, #000),
+    2px 8px 0 color-mix(in srgb, var(--rim) 55%, #000), 0 12px 30px color-mix(in srgb, var(--rim) 40%, transparent), 0 24px 40px rgb(0 0 0 / 0.5);
+}
+@media (max-width: 699px) {
+  .sentry-tile { border-radius: 26px; }
+  .sentry-feed { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 21px; }
+}
+
+
+/* ---- As in the founder's wall video: bigger, rounder screens whose front glass bulges out like a lens, brighter in
+   the middle and bending darker towards the rim, with a wide soft band of light running the full height down the
+   left side. The Ready2Respond boxes get the same glass, each in its own rim colour, with the same words as before. */
+.sentry-tile { border-radius: 46px; }
+.sentry-feed { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); border-radius: 37px; }
+.sentry-glass, .r2r-box .r2r-lens {
+  background:
+    radial-gradient(70% 62% at 50% 42%, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04) 55%, transparent 72%),
+    radial-gradient(120% 120% at 50% 50%, transparent 58%, rgb(0 0 0 / 0.42) 100%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, transparent 22%, transparent 78%, rgb(255 255 255 / 0.07) 100%);
+}
+.sentry-glass::before, .r2r-box::before, .sentry-merged::before {
+  /* The band of light down the left side: wide, soft, the full height, brightest at its own left edge. */
+  content: ''; position: absolute; left: 3%; top: 0; bottom: 0; width: 19%; z-index: 2; border-radius: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.5) 14%, rgb(235 245 255 / 0.3) 45%, rgb(255 255 255 / 0.08) 80%, rgb(255 255 255 / 0) 100%);
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%); mask: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  filter: none; box-shadow: none; mix-blend-mode: screen;
+}
+.r2r-box { border-radius: 30px; overflow: hidden; }
+.r2r-box > * { position: relative; z-index: 1; }
+.r2r-box .r2r-lens { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; }
+.r2r-box {
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 30%), rgb(6 9 13 / 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75), inset 0 0 0 3px var(--rim), inset 0 0 0 9px rgb(200 220 235 / 0.12),
+    inset 0 10px 12px -4px rgb(255 255 255 / 0.38), inset 0 -8px 12px -4px rgb(255 255 255 / 0.16),
+    inset 0 0 30px 6px rgb(0 0 0 / 0.45),
+    1px 2px 0 var(--rim), 1px 4px 0 color-mix(in srgb, var(--rim) 80%, #000), 2px 6px 0 color-mix(in srgb, var(--rim) 60%, #000),
+    2px 8px 0 color-mix(in srgb, var(--rim) 40%, #000), 0 0 26px color-mix(in srgb, var(--rim) 45%, transparent), 0 22px 40px rgb(0 0 0 / 0.6);
+}
+@media (max-width: 699px) {
+  .sentry-tile { border-radius: 30px; }
+  .sentry-feed { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 24px; }
+  .r2r-box { border-radius: 22px; }
+}

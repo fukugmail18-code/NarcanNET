@@ -15,7 +15,7 @@ test('halfway, some letters are real, some are symbols, spaces stay spaces', () 
 });
 
 test('the same scroll gives the same letters', () => {
-  expect(scrambleLine('A Network Of N.U.R.S.E.s', 0.42, 11)).toBe(scrambleLine('A Network Of N.U.R.S.E.s', 0.42, 11));
+  expect(scrambleLine('A Network Of N.U.R.S.E’s', 0.42, 11)).toBe(scrambleLine('A Network Of N.U.R.S.E’s', 0.42, 11));
 });
 
 test('more scroll never hides a letter already decoded', () => {

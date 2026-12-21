@@ -8,3 +8,6 @@ vendor-src/
 
 # Personal-use song for local previews only. Never commit or publish it.
 public/audio/
+
+# Local keys (the Google Maps key for the responder console). Never commit them.
+.env.local

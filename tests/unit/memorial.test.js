@@ -3,8 +3,8 @@ import { memorialAt, NAMES } from '../../src/memorial.js';
 
 test('ten names, John first', () => {
   expect(NAMES).toEqual([
-    'John C.', 'Jeff S.', 'Vince M.', 'Dave E.', 'Jason S.', 'Danny S.', 'Bear (the one and only)',
-    'Billy B. & Nick B.', "Billy's lil cousin", 'JJ C.',
+    'John C. Pooh Bear', 'Jeff S.', 'Vince M.', 'Dave E.', 'Jason S.', 'Danny S.', 'Bear (the one and only)',
+    'Billy B. & Nick B.', 'Billy lil cousin', 'JJ Coleman',
   ]);
 });
 

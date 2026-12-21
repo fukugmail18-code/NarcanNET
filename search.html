@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search · NarcanNET</title>
+  <meta name="theme-color" content="#050605" />
+</head>
+<body class="search-page">
+  <header class="topbar" data-part="topbar">
+    <a class="wordmark" data-part="wordmark" href="./" aria-label="NarcanNET home"><b>NarcanNET</b><small>ONE SPRAY AT A TIME</small></a>
+    <div class="ticker" data-ai="ticker" aria-live="polite">SEARCH THAT PUSHES BACK · 3 AT A TIME</div>
+    <nav class="nav" data-part="nav" aria-label="Main">
+      <a href="./">Network</a>
+      <a href="lookout.html">Lookout</a>
+      <a href="search.html" aria-current="page">Search</a>
+      <a href="./#fund">Fund</a>
+    </nav>
+  </header>
+
+  <main class="sx" id="sx" data-mode="idle">
+    <div class="sx-top">
+      <h1 class="sx-title" data-ai="hero">Search, <em>three</em> at a time.</h1>
+      <form class="sx-form" id="form" role="search">
+        <input id="q" type="search" autocomplete="off" placeholder="Search anything…" aria-label="Search" />
+        <button type="submit" aria-label="Search">→</button>
+      </form>
+      <p class="sx-source" id="source" role="status"></p>
+    </div>
+
+    <section class="sx-stage" id="stage" aria-live="polite" aria-label="Results">
+      <div class="sx-trio" id="trio"></div>
+      <div class="sx-split" id="split" hidden>
+        <div class="sx-chosen" id="chosen"></div>
+        <div class="sx-related"><p class="sx-label" id="related-label">Four more like it</p><div class="sx-four" id="four"></div></div>
+      </div>
+      <div class="sx-suggest" id="suggest" hidden>
+        <p class="sx-label">Way off? Try one of these.</p>
+        <div class="sx-chips" id="chips"></div>
+      </div>
+    </section>
+
+    <div class="sx-controls" id="controls" hidden>
+      <button type="button" class="ctl" id="close" aria-label="Close results">✕ Close</button>
+      <button type="button" class="ctl go" id="more">Gimme more</button>
+      <button type="button" class="ctl off" id="wayoff">↺ Way off · re-search</button>
+    </div>
+  </main>
+  <script type="module" src="/src/net/search.js"></script>
+</body>
+</html>

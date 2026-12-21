@@ -5,7 +5,6 @@ import { countAt, formatCount } from './count.js';
 import { DEATHS } from './data/overdose.js';
 import { memorialAt } from './memorial.js';
 import { span } from './timeline.js';
-import { wordsShown } from './words.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,6 +48,7 @@ export function startCount(section) {
     end.style.opacity = closing;
     end.classList.toggle('shown', closing > 0.5);
     chart.style.opacity = 1 - 0.85 * closing;
+    chart.style.setProperty('--closing', closing);
   });
 
   return {
@@ -68,13 +68,15 @@ const rise = (element, shown) => {
   element.style.transform = `translateY(${((1 - shown) * 0.5).toFixed(3)}em)`;
 };
 
-/** Why I started NarcanNet, moving: the losses, then the names one by one, then the family. */
+/**
+ * Why I started NarcanNet, moving: the names one by one, then the family. The founder's note above them
+ * writes itself in as it comes into view (type-motion's pen), so the scroll leaves it alone until the family arrives.
+ */
 export function startWhy(section) {
-  const losses = [...section.querySelectorAll('.losses p')], names = [...section.querySelectorAll('.names li')];
+  const names = [...section.querySelectorAll('.names li')];
   const lossBox = section.querySelector('.losses'), more = section.querySelector('.more'), family = section.querySelector('.family');
   const scrub = startSection(section, p => {
     const m = memorialAt(p);
-    wordsShown(m.intro, losses.length).forEach((shown, i) => rise(losses[i], shown));
     // The family's story takes the losses' place on the stage.
     lossBox.style.opacity = 1 - m.family;
     names.forEach((li, i) => rise(li, m.names[i]));
@@ -84,7 +86,7 @@ export function startWhy(section) {
   return {
     stop() {
       scrub.stop();
-      for (const e of [...losses, ...names, lossBox, more, family]) e.removeAttribute('style');
+      for (const e of [...names, lossBox, more, family]) e.removeAttribute('style');
     },
   };
 }

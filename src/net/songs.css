@@ -1,0 +1,20 @@
+/* The ♪ in the topbar and its list of songs */
+.song-btn { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 700 16px/1 var(--ui); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.song-btn:hover { border-color: var(--text); }
+.song-btn.is-playing { background: var(--accent); color: var(--ink); border-color: transparent; }
+.song-panel { position: fixed; z-index: 900; width: min(300px, calc(100vw - 24px)); padding: 8px; border-radius: 20px; background: rgba(12, 13, 11, .94); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); backdrop-filter: blur(16px); }
+.song-panel[hidden] { display: none; }
+.song { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 13px; background: none; color: var(--text); text-align: left; cursor: pointer; font: 400 14px/1.25 var(--ui); }
+.song:hover { background: rgba(255, 255, 255, .06); }
+.song b, .song small { display: block; }
+.song b { font-size: 16px; }
+.song small { color: var(--dim); font-size: 13px; }
+.song i { width: 9px; height: 9px; flex: none; border-radius: 50%; border: 1.5px solid var(--dim); }
+.song.is-on i { border-color: var(--accent); }
+.song.is-playing i { background: var(--accent); }
+.song.is-playing b { color: var(--accent); }
+.song-line { height: 3px; margin: 8px 12px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.song-line i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; scale: 0 1; }
+.song-foot { display: flex; justify-content: center; gap: 8px; padding: 2px 0 4px; }
+.song-foot button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text); font-size: 16px; cursor: pointer; }
+.song-foot button:hover { background: rgba(255, 255, 255, .08); }

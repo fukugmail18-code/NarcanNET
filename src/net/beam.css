@@ -1,0 +1,9 @@
+.beam { position: absolute; z-index: 5; margin: 0; pointer-events: none; overflow: visible; filter: drop-shadow(0 0 4px #89cff0) drop-shadow(0 0 12px rgba(137,207,240,.75)); }
+.beam-edge { opacity: 0; }
+
+/* The fingerprint scanner: a sheet of dark glass with the print under it */
+.scan { position: relative; display: grid; justify-items: center; gap: 12px; width: 100%; padding: 20px 20px 18px; border: 1px solid rgba(137,207,240,.3); border-radius: 28px; color: #eaf6ff; font: 800 17px/1.2 var(--ui, system-ui); cursor: pointer; background: radial-gradient(90% 70% at 50% 38%, #10283a, #070d14 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -18px 40px rgba(0,0,0,.45); transition: border-color .3s, scale .2s; }
+.scan:hover { border-color: rgba(137,207,240,.7); } .scan:active { scale: .985; } .scan:focus-visible { outline: 3px solid #89cff0; outline-offset: 3px; }
+.scan canvas { width: 168px; height: 208px; display: block; }
+.scan small { font-size: 14px; font-weight: 600; color: #a9c9dc; font-variant-numeric: tabular-nums; }
+.scan.is-done { border-color: #89cff0; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 28px rgba(137,207,240,.22); }

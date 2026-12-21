@@ -3,8 +3,8 @@ import { span } from './timeline.js';
 
 /** Some of the people the founder lost, John first. */
 export const NAMES = [
-  'John C.', 'Jeff S.', 'Vince M.', 'Dave E.', 'Jason S.', 'Danny S.', 'Bear (the one and only)',
-  'Billy B. & Nick B.', "Billy's lil cousin", 'JJ C.',
+  'John C. Pooh Bear', 'Jeff S.', 'Vince M.', 'Dave E.', 'Jason S.', 'Danny S.', 'Bear (the one and only)',
+  'Billy B. & Nick B.', 'Billy lil cousin', 'JJ Coleman',
 ];
 
 const NAMES_FROM = 0.25, SLICE = 0.04;

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { setupCampaign } from '../../src/campaign.js';
 import { settings as shipped } from '../../src/settings.js';
 
-const html = readFileSync('index.html', 'utf8');
+const html = readFileSync('classic.html', 'utf8'); // the original site, kept beside the new landing page
 const FAILED = "That didn't go through. Nothing was saved. Please try again.";
 const ready = { ...shipped, donateUrl: 'https://give.example/narcannet', nurseFormUrl: 'https://forms.example/nurse', braceletFormUrl: 'https://forms.example/bracelet' };
 const $ = s => document.querySelector(s);
@@ -112,5 +112,8 @@ test('the safety notice sits with the network, the bracelet and the footer', () 
 
 test('words we never use are absent', () => {
   expect(html).not.toMatch(/junkie|tax-deductible/i);
-  expect(html.replace(/<[^>]+>/g, ' ')).not.toMatch(/\bnurses?\b/i);
+  // Volunteers are N.U.R.S.E's, not nurses. The one exception is the ANON tagline, "A Network Of Nurse's",
+  // which the founder asked for by name; it turns into "User's" as you watch.
+  const text = html.replace('<b class="initial">N</b>urse&rsquo;s', ' ');
+  expect(text.replace(/<[^>]+>/g, ' ')).not.toMatch(/\bnurses?\b/i);
 });

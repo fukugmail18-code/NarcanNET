@@ -7,6 +7,7 @@
   --rust: #D54715;
   --cinder: #8A1A08;
   --flame: #FFF4E0;
+  --teal: #3DEBC4;
 }
 
 /* The Count: the dead, year by year. */
@@ -26,7 +27,7 @@
 
 .chart { margin: 0; }
 .chart-svg { display: block; width: 100%; height: auto; max-height: 46vh; }
-.chart-svg .bar { fill: var(--orange); transform-box: fill-box; transform-origin: 50% 100%; }
+.chart-svg .bar { fill: #89CFF0; transform-box: fill-box; transform-origin: 50% 100%; }
 .chart-svg .bar.provisional { fill: url(#estimate); }
 .chart-svg .ground-line { stroke: var(--flame); stroke-opacity: 0.4; stroke-width: 2; }
 .chart-svg .year { fill: var(--flame); font: 700 22px var(--text); text-anchor: middle; }
@@ -38,6 +39,11 @@
 .year-line strong { color: var(--orange); }
 #count blockquote { margin: 0; padding-left: 20px; border-left: 4px solid var(--orange); font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
 #count .attribution { margin-top: 10px; background: none; font-size: 0.9375rem; opacity: 0.85; }
+#count .attribution a { color: #89CFF0; }
+/* The founder's full account of the drop, under the chart. */
+.count-truth { display: grid; gap: 16px; max-width: 62ch; margin-bottom: clamp(40px, 6vw, 72px); padding-left: 20px; border-left: 4px solid #89CFF0; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.55; }
+.count-truth p { margin: 0; }
+.count-truth:focus { outline: none; }
 
 .count-notes { padding-top: clamp(40px, 6vw, 88px); }
 .count-notes h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
@@ -94,13 +100,27 @@
 .why-head { grid-area: head; }
 .why-head h2 { margin-top: 0.15em; font-size: clamp(2.25rem, 5vw, 4.5rem); }
 .losses { grid-area: story; display: grid; gap: 0.4em; font: 700 clamp(1.25rem, 2.2vw, 2rem)/1.2 var(--display); }
+/* The founder's words as a note on paper, written in black ink. */
+.losses .ink-note {
+  max-width: 30ch; margin: 0; padding: 0.7em 0.9em 0.8em; border-radius: 3px; rotate: -1.2deg;
+  background: linear-gradient(transparent calc(1.25em - 1px), rgb(30 60 120 / 0.14) 0) 0 0.55em / 100% 1.25em, #F6EEDC;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.6) inset;
+  font: 700 clamp(1.375rem, 2.1vw, 2rem)/1.25 var(--hand); letter-spacing: 0; color: #111;
+}
 .remembered { grid-area: names; align-self: center; }
-.names { display: flex; flex-wrap: wrap; gap: 0 0.45em; margin: 0; padding: 0; list-style: none; font: 800 clamp(1.75rem, 3.6vw, 3.5rem)/1.1 var(--display); letter-spacing: -0.03em; }
+/* Every name the same size, kept whole on its line; small enough that all of them fit one screen. */
+.names { display: flex; flex-wrap: wrap; gap: 0 0.45em; margin: 0; padding: 0; list-style: none; font: 800 clamp(1.5rem, min(4.2vw, 5.8vh), 4rem)/1.1 var(--display); letter-spacing: -0.03em; }
+.names li { white-space: nowrap; }
+/* Side by side with the title there is room for one name to a line, as a list. */
+@media (min-width: 761px) { .names { flex-direction: column; align-items: flex-start; } }
+/* Two colours, turn and turn about, John first in orange. */
+.names li:nth-child(odd) { color: var(--orange); }
+.names li:nth-child(even) { color: var(--flame); }
 /* A dot between names. */
 .names li:not(:first-child, :last-child)::after { content: '•'; margin-left: 0.35em; color: var(--orange); }
 .names small { font-size: 0.45em; font-weight: 700; letter-spacing: 0; }
-/* John comes first, alone, and largest. */
-.names li:first-child { flex-basis: 100%; margin-bottom: 0.1em; color: var(--orange); font-size: 1.6em; }
+/* John comes first, on a line of his own. */
+.names li:first-child { flex-basis: 100%; }
 .more { margin-top: 0.6em; font: 700 italic clamp(1.25rem, 2.2vw, 2rem)/1.2 var(--display); color: var(--orange); }
 .family { grid-area: family; display: grid; gap: 14px; max-width: 52ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .family-weight { font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--display); }
@@ -120,19 +140,21 @@
   grid-template-areas: 'head names' 'story names'; padding-block: clamp(64px, 9vh, 96px) clamp(24px, 4vh, 48px);
 }
 .live #why .losses, .live #why .family { grid-area: story; align-self: center; }
-.live #why .losses p, .live #why .names li, .live #why .more, .live #why .family { opacity: 0; }
+/* The note sits up near the title rather than down in the middle. */
+.live #why .losses { align-self: start; margin-top: clamp(4px, 2vh, 24px); }
+.live #why .names li, .live #why .more, .live #why .family { opacity: 0; }
 
 @media (max-width: 760px) {
   .why-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'story' 'names' 'family'; }
   .live #why .why-stage { grid-template-rows: auto auto 1fr; grid-template-areas: 'head' 'story' 'names'; align-content: start; }
   .live #why .remembered { align-self: start; }
-  .names { font-size: clamp(1.375rem, 6.4vw, 2.25rem); }
+  .names { font-size: clamp(1.25rem, min(6vw, 4.4vh), 2.25rem); }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
   .live #why .why-stage { padding-block: 56px 16px; gap: 12px 32px; }
   .why-head h2 { font-size: 2rem; }
-  .losses { font-size: 1.125rem; }
+  .losses, .losses .ink-note { font-size: 1.125rem; }
   .names { font-size: 1.25rem; }
   .family { font-size: 0.875rem; gap: 6px; }
   .family-weight { font-size: 1.0625rem; }
@@ -155,13 +177,23 @@
   display: grid; grid-template-rows: auto auto auto; gap: clamp(12px, 2vh, 22px);
   max-width: 1600px; margin-inline: auto; padding: clamp(64px, 8vw, 112px) clamp(12px, 3vw, 48px) clamp(24px, 3vw, 44px);
 }
-.anon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-inline: var(--gutter); }
-.anon-top { display: flex; flex-basis: 100%; align-items: center; gap: 12px; }
-/* The logo's badge, coin-sized, above and to the left of ANON. */
+/* From the map's left edge to just short of the music button in the corner. */
+.anon-head { display: flex; flex-wrap: wrap; align-items: flex-start; padding-inline: 0 calc(76px - clamp(12px, 3vw, 48px)); padding-top: clamp(8px, 2.4vh, 28px); }
+/* The logo's badge and the NarcanNET name, up in the top-left corner like a site header. */
+/* On screens wider than the stage it reaches out past the stage's edge, to the page's own corner. */
+.anon-top {
+  position: absolute; z-index: 3; top: clamp(6px, 1vh, 12px); left: calc(clamp(8px, 1.2vw, 16px) - max(0px, (100vw - 1600px) / 2));
+  display: flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; border: 0; border-radius: 999px;
+  background: none; color: inherit; font: inherit;
+}
+/* On the dev server the badge opens the colour and font editor. */
+.anon-top[role="button"] { cursor: pointer; }
+.anon-top[role="button"]:hover .anon-badge, .anon-top[aria-expanded="true"] .anon-badge { filter: drop-shadow(0 0 18px rgb(255 79 0 / 0.9)); }
+.kicker.anon-brand { display: block; }
 .anon-badge { flex: none; width: 44px; height: 44px; overflow: visible; filter: drop-shadow(0 0 14px rgb(255 79 0 / 0.45)); }
-@media (min-width: 900px) {
-  /* Wide screens have room in the margin: the badge hangs out to the left of the title. */
-  .anon-badge { width: 64px; height: 64px; margin-left: -76px; }
+.kicker.anon-brand { text-transform: none; letter-spacing: 0.04em; font-size: clamp(1.125rem, 1.6vw, 1.5rem); }
+@media (min-width: 900px) and (min-height: 700px) {
+  .anon-badge { width: 52px; height: 52px; }
 }
 .network-stage { position: relative; }
 /* Flames round the edges: over the map, under the words. Screen blend lights the map up instead of smothering it. */
@@ -170,24 +202,22 @@
   pointer-events: none; opacity: 0; mix-blend-mode: screen; transition: opacity 0.8s ease;
 }
 .anon-head, .map-notice { position: relative; z-index: 2; }
-.anon-head h2 { font-size: clamp(4rem, 12vw, 10rem); line-height: 0.85; letter-spacing: 0.02em; }
-/* A fixed width: the heading is sized by its content, so a share of it would shrink the word to nothing. */
-.anon-title { display: block; width: min(3.3em, 88vw); height: 0.92em; }
-/* The initials that spell ANON light up like the title: orange, glowing, and flickering now and then. */
-.initial { color: var(--flame); font-weight: 900; text-shadow: 0 0 0.35em var(--orange), 0 0 0.08em var(--orange); }
-.live .initial { animation: initial-flicker 5s steps(1) infinite; }
-.live .initial:nth-of-type(2) { animation-delay: 0.12s; }
-.live .initial:nth-of-type(3) { animation-delay: 0.24s; }
-.live .initial:nth-of-type(4) { animation-delay: 0.36s; }
-@keyframes initial-flicker {
-  0%, 6%, 9%, 100% { opacity: 1; }
-  4%, 8% { opacity: 0.25; }
-}
-.anon-meaning { font: 800 clamp(1.25rem, 2.6vw, 2.25rem)/1.1 var(--display); }
-.anon-expand { color: var(--orange); font-stretch: 75%; font-style: oblique 10deg; }
-.anon-short { display: block; margin-top: 6px; font: 700 clamp(1rem, 1.4vw, 1.25rem)/1.3 var(--text); color: rgb(255 244 224 / 0.8); }
+/* anon-title.js sizes the heading and draws the whole line in it, the phrase included. */
+.anon-head h2 { position: relative; flex: none; height: 5vw; line-height: 1; }
+.anon-title { position: absolute; display: block; }
+/* The phrase as plain text: for screen readers, and for everyone until the title is drawn. */
+.anon-meaning { flex: none; white-space: nowrap; font: 800 clamp(1.25rem, 2.6vw, 2.25rem)/1.1 var(--display); color: var(--teal); }
+.anon-meaning .initial { color: #FFF; }
+.anon-head.built .anon-meaning { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.anon-map { position: relative; min-height: 280px; aspect-ratio: 2.3 / 1; overflow: hidden; border-radius: 18px; background: #000; }
+.anon-map { position: relative; min-height: 280px; aspect-ratio: 2.3 / 1; overflow: hidden; border-radius: 18px; background: #000; isolation: isolate; }
+/* The founder's moving background, behind the map. */
+.map-motion { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; pointer-events: none; transition: opacity 1s ease; }
+#network[data-state="world"] .map-motion { opacity: 0.22; }
+/* Only the moving beads: the video's black adds nothing. */
+.map-motion { mix-blend-mode: screen; }
+/* With ANON-NET open the carpet is drawn wrapped round the land (anon-explode.js); the video only feeds it. */
+#network[data-state="explode"] .map-motion { opacity: 0; }
 .anon-map canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; transition: opacity 0.8s ease; }
 .anon-net { opacity: 0; pointer-events: none; }
 #network[data-state="network"] .anon-net { opacity: 1; pointer-events: auto; }
@@ -204,6 +234,8 @@
 .stack-last { position: absolute; display: grid; font: 800 clamp(1.25rem, 2.8vw, 2.75rem)/1.05 var(--display); font-stretch: 75%; text-shadow: none; transform-origin: 0 0; }
 .stack-last span, .stack-last span:last-child { color: transparent; }
 
+/* A wide painted area's letter colour must not grey out the labels on buttons. */
+button, .button { -webkit-text-fill-color: currentcolor; }
 .map-controls { position: absolute; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: calc(100% - 24px); }
 .map-button {
   min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid rgb(255 244 224 / 0.35); border-radius: 999px;
@@ -213,8 +245,63 @@
 .map-button:hover { border-color: var(--orange); }
 .map-button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--ink); }
 #network[data-state="world"] .map-button { display: none; }
-#network[data-state="network"] .anon-show { display: none; }
-.map-notice { padding-inline: var(--gutter); font-weight: 700; color: var(--orange); }
+#network[data-state="network"] .anon-show, #network[data-state="explode"] .anon-show { display: none; }
+/* ANON-NET: the network map of North America, with the cage and globes (anon-explode.js) over it. */
+.anon-map .anon-explode { opacity: 0; pointer-events: none; transition: none; }
+.anon-liquid, .anon-lines { transition: opacity 0.9s ease, transform 1.2s cubic-bezier(.5, 0, .75, 0), filter 1.2s ease; }
+#network[data-state="explode"] .anon-liquid, #network[data-state="explode"] .anon-lines { opacity: 0; }
+#network[data-state="explode"] .anon-net { opacity: 1; }
+#network[data-state="explode"] .anon-type { opacity: 0; }
+#network[data-state="explode"] .map-button:not([data-action="world"]) { display: none; }
+.anon-show { background: var(--teal); }
+.planet-button, .planet-panel { display: none; }
+#network[data-state="explode"] .planet-button {
+  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; color: #FFF; font: 700 1rem/1 var(--text); cursor: pointer;
+}
+.planet-button::before {
+  content: ''; width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFF 0 8%, var(--teal) 30%, #063A31 85%); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+#network[data-state="explode"] .planet-panel:not([hidden]) {
+  position: absolute; left: 12px; bottom: 68px; z-index: 2; display: grid; gap: 14px; width: min(372px, calc(100% - 24px)); max-height: calc(100% - 84px);
+  overflow-y: auto; overscroll-behavior: contain; padding: 16px; border-radius: 24px; color: #FFF;
+}
+.planet-top { display: flex; gap: 6px; align-items: center; }
+.planet-top .planet-close { margin-left: auto; }
+.planet-row strong { display: block; margin-bottom: 7px; font: 700 0.875rem/1.2 var(--text); }
+.planet-items { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.planet-choice, .planet-close {
+  min-height: 40px; padding: 0 13px; border: 1px solid rgb(255 255 255 / 0.24); border-radius: 999px; background: rgb(255 255 255 / 0.08);
+  color: #FFF; font: 700 0.875rem/1 var(--text); cursor: pointer; transition: background 0.18s ease, transform 0.18s ease;
+}
+.planet-close { width: 40px; padding: 0; font-size: 1.375rem; }
+.planet-choice:active, .planet-swatch:active, .planet-close:active { transform: scale(0.94); }
+.planet-choice[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #04120F; }
+.planet-swatch {
+  width: 36px; height: 36px; padding: 0; border: 2px solid rgb(255 255 255 / 0.3); border-radius: 50%; cursor: pointer; transition: transform 0.18s ease;
+  background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.75) 0 6%, transparent 26%), linear-gradient(135deg, var(--a) 0 48%, var(--b) 52%);
+}
+.planet-swatch[aria-pressed="true"] { border-color: #FFF; box-shadow: 0 0 0 3px #04120F, 0 0 0 5px var(--teal); }
+.planet-panel input[type="range"] { width: 100%; height: 40px; accent-color: var(--teal); }
+.planet-say { flex-basis: 100%; margin: 0; font-size: 0.875rem; }
+@media (hover: hover) { .planet-choice:hover { background: rgb(255 255 255 / 0.2); } .planet-choice[aria-pressed="true"]:hover { background: var(--teal); } .planet-swatch:hover { transform: scale(1.12); } }
+@media (max-width: 700px) {
+  #network[data-state="explode"] .planet-button { left: 8px; bottom: 60px; padding: 0 14px; }
+  /* Above the map's own row of buttons, which fills the width here. */
+  #network[data-state="explode"] .planet-panel:not([hidden]) { left: 8px; bottom: 112px; width: calc(100% - 16px); max-height: calc(100% - 120px); }
+  .planet-swatch { width: 40px; height: 40px; }
+}
+/* Stops and starts the title's letters. With motion off nothing moves, so there is nothing to pause. */
+.anon-pause {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; min-width: 44px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--teal); border-radius: 999px; background: rgb(0 0 0 / 0.82); color: var(--teal); font: 700 1rem/1 var(--text); cursor: pointer;
+}
+@media (hover: hover) { .anon-pause:hover { background: var(--teal); color: var(--ink); } }
+.anon-pause svg { width: 14px; height: 14px; fill: currentColor; }
+.anon-pause[data-paused="false"] .play, .anon-pause[data-paused="true"] .pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .anon-pause { display: none; } }
+.map-notice { padding-inline: var(--gutter); font-weight: 700; color: var(--teal); }
 
 .network-notes { padding-top: clamp(32px, 5vw, 64px); }
 .network-notes h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
@@ -229,22 +316,105 @@
   position: sticky; top: 0; height: 100vh; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto;
   padding-block: clamp(56px, 7vh, 88px) clamp(12px, 2.5vh, 28px);
 }
-.live #network .anon-map { aspect-ratio: auto; min-height: 0; }
+.live #network .anon-map { aspect-ratio: auto; height: auto; min-height: 0; }
 
 @media (max-width: 700px) {
-  .anon-head h2 { font-size: clamp(3.5rem, 22vw, 5rem); }
   .anon-map { aspect-ratio: auto; height: 62vh; }
   .stack { font-size: 0.625rem; }
   .stack-last { top: 68%; font-size: 1.375rem; }
   .map-controls { right: 8px; bottom: 8px; gap: 4px; }
   .map-button { padding: 0 12px; }
+  .anon-pause { padding: 0 12px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .live #network .network-stage { padding-block: 48px 8px; gap: 6px; }
-  .live #network .anon-head .kicker, .live #network .anon-short { display: none; }
-  .live #network .anon-head h2 { font-size: 2.75rem; }
-  .live #network .anon-meaning { font-size: 1.125rem; }
+  .live #network .network-stage { padding-block: 60px 8px; gap: 6px; }
+  .live #network .anon-brand { display: none; }
   .map-notice { font-size: 0.875rem; }
   .map-button { min-width: 36px; min-height: 36px; font-size: 0.8125rem; padding: 0 10px; }
+  .anon-pause { min-height: 36px; font-size: 0.8125rem; }
   .anon-show { min-height: 36px; padding: 6px 16px; font-size: 0.9375rem; }
 }
+
+/* The founder's words about the drop, in the dashed speed-line face, each word in the next colour of the set. */
+.dashes p:not(.attribution) { font-family: var(--dashes); font-weight: 400; font-style: normal; letter-spacing: 0.02em; word-spacing: 0.35em; line-height: 1.35; }
+#count blockquote.dashes p:not(.attribution) { font-size: clamp(1.25rem, 2vw, 1.875rem); }
+.count-truth.dashes p:not(.attribution) { font-size: clamp(1.375rem, 2.3vw, 2.125rem); }
+.dashes .dw:nth-of-type(4n + 1) { color: #9C8CFF; }
+.dashes .dw:nth-of-type(4n + 2) { color: #FF5FA8; }
+.dashes .dw:nth-of-type(4n + 3) { color: #FF9A3C; }
+.dashes .dw:nth-of-type(4n + 4) { color: #D18CFF; }
+/* The hand-drawn "Please READ": a blue ring, red letters, and an arrow up to the link. */
+.please-read { --left: clamp(24px, 8vw, 150px); display: block; width: min(calc(100% - var(--left)), 360px); height: auto; margin: -8px 0 0 var(--left); overflow: visible; }
+.please-read path { fill: none; stroke: #1E6BFF; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.please-read .pr-words { fill: #F0142D; font: 400 66px var(--graffiti); }
+@media (max-height: 500px) and (orientation: landscape) { .please-read { width: 200px; margin-top: -4px; } }
+
+/* The founder's privacy letter, in the brush hand of "Be the closest person with Narcan", in white. */
+.anon-hand { font-family: var(--graffiti); color: #FFFFFF; letter-spacing: 0.01em; }
+p.anon-hand { font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.45; }
+.anon-hand strong { font-weight: 400; color: #FFFFFF; }
+.anon-why p:has(> .anon-hand) { font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.45; }
+/* "Read what I found": the founder's longer story stays folded until the link is pressed. */
+.count-truth[hidden] { display: none; }
+
+/* The colour pie in the Planets panel: every hue round it, white in the middle. The chosen colour rings it. */
+.color-pie {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: crosshair; border: 2px solid rgb(255 255 255 / 0.3);
+  background: radial-gradient(circle, #FFF 0, rgb(255 255 255 / 0) 70%), conic-gradient(from 0deg, #F00, #FF0, #0F0, #0FF, #00F, #F0F, #F00);
+}
+.color-pie[aria-pressed="true"] { border-color: #FFF; box-shadow: 0 0 0 3px #04120F, 0 0 0 6px var(--now); }
+.planet-heading { margin: 14px 0 2px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 0.16); font: 800 1rem/1.2 var(--text); color: var(--baby-blue, #89CFF0); }
+
+/* ---- The map's only page now: no buttons at the bottom right. */
+.map-controls[hidden] { display: none; }
+/* The triangle of bouncing globes over the Pacific (map/triangle.js): its canvas over the map, the nubs on its left
+   side that jump round the site, its tinted tip that opens the Planets panel, and the bells switch. */
+.anon-tri { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.tri-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.tri-layer > * { pointer-events: auto; }
+.tri-nubs { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.tri-nub {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: flex-end; width: 34px; height: 26px; margin: -13px 0 0 -30px;
+  color: #FFF; text-decoration: none; transform-origin: 30px 13px;
+}
+.tri-nub::before {
+  content: ''; width: 18px; height: 5px; border-radius: 3px;
+  background: linear-gradient(180deg, #E8EEF6, #8C96A4); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 0 8px rgb(137 207 240 / 0.35); transition: width 0.18s ease, background 0.18s ease;
+}
+.tri-nub span {
+  position: absolute; left: 40px; z-index: 3; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font: 700 0.8125rem/1 var(--text);
+  background: rgb(10 14 20 / 0.86); border: 1px solid rgb(255 255 255 / 0.25); opacity: 0; transform: translateX(-6px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none;
+}
+.tri-nub:hover::before, .tri-nub:focus-visible::before { width: 26px; background: linear-gradient(180deg, #FFF, var(--teal)); }
+.tri-nub:hover span, .tri-nub:focus-visible span { opacity: 1; transform: none; }
+.tri-nub:focus-visible { outline: none; }
+.tri-nub:focus-visible::before { box-shadow: 0 0 0 2px var(--teal); }
+.tri-tip {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.tri-tip:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tri-bells {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.3); background: rgb(10 14 20 / 0.7); color: #FFF; cursor: pointer;
+}
+.tri-bells svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tri-bells[aria-pressed="false"] { opacity: 0.55; }
+.tri-bells[aria-pressed="false"]::after { content: ''; position: absolute; width: 22px; height: 2px; background: currentColor; transform: rotate(-45deg); }
+.tri-layer .planet-button { display: none; }
+.tri-layer .planet-panel:not([hidden]) {
+  position: absolute; left: clamp(12px, 24%, 340px); top: 12px; z-index: 3; display: grid; gap: 14px; width: min(372px, calc(100% - 24px)); max-height: calc(100% - 24px);
+  overflow-y: auto; overscroll-behavior: contain; padding: 16px; border-radius: 24px; color: #FFF;
+}
+@media (max-width: 700px) { .tri-layer .planet-panel:not([hidden]) { left: 8px; width: calc(100% - 16px); } }
+/* "Edit ANON letters" lives on the triangle now, as its last notch; its old button in the map's corner is hidden. */
+#network .network-stage > .ae-open { display: none; }
+.tri-nub-edit { padding: 0; border: 0; background: none; cursor: pointer; }
+.tri-nub-edit::before { background: linear-gradient(180deg, #FFE08A, #C98A2E); }
+.tri-nub-edit[hidden] { display: none; }
+/* The rectangle tips over in front of the map, and the map zooms in towards North America (map/triangle.js). */
+.tri-tilt { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-style: preserve-3d; }
+.tri-tilt > * { pointer-events: auto; }
+.tri-tilt > .anon-tri { pointer-events: none; }
+.anon-na { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#network .anon-liquid, #network .anon-lines, #network .anon-na { transform: scale(var(--zoom, 1)); transform-origin: var(--zx, 50%) var(--zy, 50%); transition: opacity 0.9s ease, filter 1.2s ease; }

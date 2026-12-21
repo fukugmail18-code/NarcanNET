@@ -38,7 +38,7 @@ export function chartMarkup(deaths) {
     `<text class="callout" data-for="${last.year}" x="${((deaths.length - 1) * STEP + STEP / 2).toFixed(1)}" y="${(BASE - (last.deaths / top) * TALL - 14).toFixed(1)}">${formatCount(last.deaths)}</text>`;
   return `<svg class="chart-svg" viewBox="-36 -12 ${WIDTH + 72} ${BASE + 56}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">` +
     '<defs><pattern id="estimate" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-    '<rect width="10" height="10" fill="#D54715"/><rect width="4" height="10" fill="#FF4F00"/></pattern></defs>' +
+    '<rect width="10" height="10" fill="#4F9CC7"/><rect width="4" height="10" fill="#89CFF0"/></pattern></defs>' +
     `<line class="ground-line" x1="0" x2="${WIDTH}" y1="${BASE}" y2="${BASE}"/>${bars}${years}${callouts}</svg>`;
 }
 

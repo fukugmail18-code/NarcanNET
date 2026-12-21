@@ -53,6 +53,8 @@ export function startScroll({ element, at, returning, onProgress }) {
   return {
     restored: Boolean(saved),
     goTo: p => go({ p }),
+    /** The page position of story progress p. */
+    yAt: p => trigger.start + p * (trigger.end - trigger.start),
     stop() {
       trigger.kill();
       window.removeEventListener('scroll', onScroll);

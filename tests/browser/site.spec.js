@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 import { goTo, openLive } from './helpers.js';
 
 const HEADLINES = [
-  'The call comes at 2 a.m. You already know.', 'One bottle became two. Two became the street.',
-  'Seventeen. A toothache. Sixty Vicodin, no questions asked.', 'Strong. Fast. Seventeen. Nobody saw it coming, least of all him.',
-  "It doesn't start on the street. It starts with one prescription.",
+  'Seventeen. A toothache. Sixty Vicodin, no questions asked.', 'OxyContin hit the streets of Philly.',
+  'Fentanyl came around, and everybody started dying.', 'Everybody tried to outrun it. Nobody made it, including myself.',
+  "So was it bad luck?", // the closing words, matched from their start
 ];
 
 async function expectStill(page) {

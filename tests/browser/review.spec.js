@@ -55,8 +55,8 @@ test('a shader that will not compile leaves the still version', async ({ page })
 test('a screen reader gets the whole story in the moving version', async ({ page }) => {
   await openLive(page);
   const tree = await page.locator('#story').ariaSnapshot();
-  for (const words of ['The call comes at 2 a.m. You already know.', 'One bottle became two.', 'Sixty Vicodin, no questions asked.', 'least of all him.', 'I was one of them.', 'one prescription.',
-    'A person slumped', 'A person hunched', 'A patient lying back', 'A young athlete'])
+  for (const words of ['Sixty Vicodin, no questions asked.', 'OxyContin hit the streets of Philly.', 'everybody started dying.', 'including myself.', 'I was one of them.', 'not a Country.',
+    'slumped on the ground', 'hunched on the edge of a bed', 'lying back in a dental chair', 'running in full stride'])
     expect(tree).toContain(words);
 });
 

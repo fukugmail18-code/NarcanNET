@@ -13,7 +13,7 @@ precision highp float;
 precision highp sampler2D;
 
 uniform vec2 uView;
-uniform float uPixelRatio, uTime, uGloss, uHalo, uSplit;
+uniform float uPixelRatio, uTime, uGloss, uHalo, uSplit, uMove;
 uniform vec3 uDisc;
 uniform vec4 uDrop;
 uniform float uDropShape, uSkin, uRim, uBlend, uUnit, uOpening;
@@ -29,7 +29,7 @@ uniform int uChapter;
 uniform float uMorph, uDistortion;
 uniform vec4 uDents[${MAX_DENTS}];
 uniform int uDentCount;
-uniform sampler2D tDrop, tOne, tTwo, tThree, tFour;
+uniform sampler2D tDrop, tOne, tTwo, tThree, tFour, pOne, pTwo, pThree, pFour;
 
 out vec4 outColor;
 
@@ -62,6 +62,48 @@ vec2 texShape(sampler2D t, vec2 p, vec3 box) {
   return (texture(t, c).rg + length(uv - c)) * box.z;
 }
 
+/* Turns the part of the picture near 'part' about the joint 'pivot' by angle a, fading out by 'reach'. */
+vec2 swing(vec2 uv, vec2 pivot, vec2 part, float reach, float a) {
+  float w = 1.0 - smoothstep(reach * 0.55, reach, length(uv - part));
+  float s = sin(a * w), k = cos(a * w);
+  vec2 d = uv - pivot;
+  return pivot + vec2(k * d.x + s * d.y, -s * d.x + k * d.y);
+}
+
+/* The people are never quite still: each one breathes, and moves the way their moment asks. */
+vec2 alive(int c, vec2 uv) {
+  if (uMove < 0.5 || c > 4) return uv;
+  float t = uTime;
+  if (c <= 1) {
+    // Laid back in the chair: breathing, a foot keeping time, fingers drumming on the knee.
+    uv.y += 0.005 * sin(t * 1.4) * (1.0 - smoothstep(0.06, 0.13, length(uv - vec2(0.39, 0.61))));
+    uv = swing(uv, vec2(0.83, 0.73), vec2(0.9, 0.71), 0.11, 0.13 * sin(t * 2.3));
+    uv = swing(uv, vec2(0.55, 0.53), vec2(0.6, 0.52), 0.07, 0.06 * sin(t * 4.0));
+    uv = swing(uv, vec2(0.27, 0.53), vec2(0.21, 0.45), 0.12, 0.035 * sin(t * 0.9));
+  } else if (c == 2) {
+    // Nodding off against the wall, the hand hanging loose.
+    uv = swing(uv, vec2(0.43, 0.53), vec2(0.49, 0.46), 0.14, 0.06 * sin(t * 0.6) - 0.02);
+    uv = swing(uv, vec2(0.7, 0.665), vec2(0.73, 0.7), 0.075, 0.14 * sin(t * 1.2));
+    uv.x += 0.004 * sin(t * 1.3) * (1.0 - smoothstep(0.08, 0.15, length(uv - vec2(0.31, 0.68))));
+  } else if (c == 3) {
+    // Rocking on the bench, head in hand, a heel bouncing.
+    uv = swing(uv, vec2(0.4, 0.66), vec2(0.5, 0.45), 0.3, 0.025 * sin(t * 1.1));
+    uv = swing(uv, vec2(0.7, 0.92), vec2(0.6, 0.89), 0.075, 0.06 * max(0.0, sin(t * 3.2)));
+  } else {
+    // Running: arms and legs swing against each other, the body bobs.
+    float r = sin(t * 4.6);
+    uv = swing(uv, vec2(0.59, 0.285), vec2(0.74, 0.33), 0.17, 0.1 * r);
+    uv = swing(uv, vec2(0.54, 0.29), vec2(0.37, 0.4), 0.16, 0.1 * r);
+    uv = swing(uv, vec2(0.5, 0.53), vec2(0.68, 0.74), 0.22, 0.05 * r);
+    uv = swing(uv, vec2(0.49, 0.53), vec2(0.24, 0.7), 0.25, -0.04 * r);
+    uv.y += 0.006 * abs(sin(t * 4.6)) * (1.0 - smoothstep(0.3, 0.45, length(uv - vec2(0.55, 0.35))));
+  }
+  return uv;
+}
+
+/* How far the person has moved at this pixel, worked out once and used for the shape and the clothes alike. */
+vec2 gMove = vec2(0.0);
+
 vec2 chapterShape(int c, vec2 p) {
   vec2 d;
   if (c <= 1) d = texShape(tOne, p, uFigure);
@@ -70,6 +112,20 @@ vec2 chapterShape(int c, vec2 p) {
   else if (c == 4) d = texShape(tFour, p, uFigure);
   else d = texShape(tDrop, p, uFigure);
   return d;
+}
+
+/* The clothes of chapter c's figure at p: premultiplied colour, and how much of the body they cover. */
+vec4 paintAt(int c, vec2 p) {
+  vec2 uv = (p + gMove - uFigure.xy) / uFigure.z + 0.5;
+  if (c > 4 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return vec4(0.0);
+  vec4 t;
+  if (c <= 1) t = texture(pOne, uv);
+  else if (c == 2) t = texture(pTwo, uv);
+  else if (c == 3) t = texture(pThree, uv);
+  else t = texture(pFour, uv);
+  // Clothes are lit like the room: dim in the dark street, full in the bright ones.
+  float light = c == 2 ? 0.62 : c == 3 ? 0.85 : 1.0;
+  return vec4(t.rgb * light, t.a);
 }
 
 float ellipse(vec2 p, vec2 r) {
@@ -182,18 +238,19 @@ vec3 ground(vec2 p) {
 // ---------- the world inside the splatter ----------
 
 void palette(int c, out vec3 back, out vec3 figure, out vec3 prop) {
-  if (c <= 1)      { back = mix(INK, GROUND, 0.45);      figure = mix(LIME, INK, 0.42);  prop = mix(EMBER, INK, 0.35); }
-  else if (c == 2) { back = mix(INK, EMBER, 0.24);       figure = LIME;                  prop = ORANGE; }
-  else if (c == 3) { back = LIME;                        figure = GROUND;                prop = ORANGE; }
+  // 1 the dentist: a bright orange room and a white figure. 2 the street. 3 fentanyl. The clothes come from paintAt.
+  if (c <= 1)      { back = mix(ORANGE, FLAME, 0.12);    figure = vec3(1.0, 0.98, 0.94); prop = mix(EMBER, INK, 0.28); }
+  else if (c == 2) { back = mix(INK, GROUND, 0.45);      figure = mix(LIME, INK, 0.42);  prop = mix(EMBER, INK, 0.35); }
+  else if (c == 3) { back = mix(INK, EMBER, 0.24);       figure = LIME;                  prop = ORANGE; }
   else if (c == 4) { back = ORANGE;                      figure = LIME;                  prop = EMBER; }
   else             { back = mix(ORANGE, EMBER, 0.35);    figure = LIME;                  prop = EMBER; }
 }
 
 vec3 backdrop(int c, vec3 back, vec2 p) {
   float glow = exp(-pow(length((p - uFigure.xy) / uFigure.z), 2.0) * 3.2);
-  if (c <= 1) return back + LIME * glow * 0.10;
-  if (c == 2) return back + EMBER * glow * 0.34;
-  if (c == 3) return mix(back * 0.93, vec3(0.96, 1.0, 0.93), glow);
+  if (c <= 1) return mix(back * 0.9, vec3(1.0, 0.62, 0.22), glow);
+  if (c == 2) return back + LIME * glow * 0.10;
+  if (c == 3) return back + EMBER * glow * 0.34;
   if (c == 4) return mix(back, vec3(1.0, 0.46, 0.10), glow * 0.55);
   vec2 q = (p - uDisc.xy) / uDisc.z;
   return mix(ORANGE, EMBER, clamp((q.x + q.y) * 0.25 + 0.5, 0.0, 1.0));
@@ -201,6 +258,8 @@ vec3 backdrop(int c, vec3 back, vec2 p) {
 
 vec2 worldField(vec2 p) {
   int c = clamp(uChapter, 1, 5);
+  // The person moves; the warp fades out a little way from each moving part, so the room barely does.
+  p += gMove;
   vec2 d;
   if (uMorph <= 0.0) {
     d = chapterShape(c, p);
@@ -220,6 +279,8 @@ vec2 worldField(vec2 p) {
 
 vec3 world(vec2 p) {
   int c = max(uChapter, 1), next = min(c + 1, 5);
+  vec2 uv = (p - uFigure.xy) / uFigure.z + 0.5;
+  gMove = (alive(c, uv) - uv) * uFigure.z;
   vec3 b0, f0, p0, b1, f1, p1;
   palette(c, b0, f0, p0);
   vec3 back = backdrop(c, b0, p), edge = ORANGE;
@@ -236,6 +297,17 @@ vec3 world(vec2 p) {
     f0 = mix(f0, f1, k);
     p0 = mix(p0, p1, k);
   }
+
+  // The clothes ride on the figure, so they are pulled along with it while one room becomes the next.
+  vec4 clothes = paintAt(c, p);
+  if (uMorph > 0.0) {
+    float pull = sin(3.14159 * uMorph);
+    float strand = noise(vec2(p.x / uFigure.z * 5.0, float(c) * 7.0));
+    vec2 q = p + vec2(0.0, pull * uFigure.z * (0.05 + 0.34 * strand));
+    vec2 r = p - vec2(0.0, (1.0 - uMorph) * pull * uFigure.z * 0.2 * strand);
+    clothes = mix(paintAt(c, q), paintAt(c + 1, r), smoothstep(0.3, 0.7, uMorph));
+  }
+  f0 = f0 * (1.0 - clothes.a) + clothes.rgb;
 
   float o = max(2.5, uFigure.z / 190.0);
   vec2 d = worldField(p), dx = worldField(p + vec2(o, 0)), dy = worldField(p + vec2(0, o));

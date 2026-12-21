@@ -11,17 +11,55 @@ export const FIRE = {
 };
 
 export const IMPACT = 0.15;
+const FIRST_SOOT = 0.55; // black smoke round the bright fire on the first page
 
-/** How strongly the burnt-out fire still shows behind the rest of the story. */
-export const EMBERS = 0.3;
+/**
+ * How each room of the story is filled with fire and smoke, by chapter: `smoke` is how strongly the fire layer
+ * shows, `soot` how much of it has turned to black smoke. It gets darker as the story goes on:
+ * the dentist's room glows, fentanyl's is more orange and more black, the runner's is really black.
+ */
+export const ROOMS = {
+  1: { smoke: 0.66, soot: 0.46 },
+  2: { smoke: 0.68, soot: 0.5 },
+  3: { smoke: 0.8, soot: 0.62 },
+  4: { smoke: 0.86, soot: 0.97 },
+  5: { smoke: 0.45, soot: 0.3 },
+};
+const CHAPTER_STARTS = [0.25, 0.42, 0.58, 0.75, 0.90];
 
-/** Opacity of the fluid layer, opacity of the dark backdrop behind the dye, and whether it should move. */
+/** The room's fire and smoke at scroll position p, blending into the next room as the page turns. */
+export function roomAt(p) {
+  const i = Math.max(0, CHAPTER_STARTS.findLastIndex(start => p >= start));
+  const here = ROOMS[i + 1], next = ROOMS[Math.min(5, i + 2)];
+  const t = i < 4 ? span(p, CHAPTER_STARTS[i + 1] - 0.04, CHAPTER_STARTS[i + 1]) : 0;
+  return { smoke: here.smoke + (next.smoke - here.smoke) * t, soot: here.soot + (next.soot - here.soot) * t };
+}
+
+/** Kept for the splash's own tests: how strongly the fire shows in the first room. */
+export const EMBERS = ROOMS[1].smoke;
+
+/** Opacity of the fluid layer, opacity of the dark backdrop behind the dye, black smoke, and whether it should move. */
 export function splashAt(p) {
   // Fully shown until the gel's flood has opened onto Chapter 1 at 0.25, so the flood itself is never seen.
-  // Then it settles to embers that stay behind every chapter; the backdrop lifts so the story shows through.
-  const out = span(p, 0.25, 0.27);
-  const opacity = p < IMPACT ? 0 : 1 - (1 - EMBERS) * out;
-  return { opacity, veil: span(p, 0.17, 0.20) * (1 - out), running: p >= IMPACT };
+  // Then it settles into each room's own fire and smoke; the backdrop lifts so the story shows through.
+  const out = span(p, 0.25, 0.27), room = roomAt(p);
+  const opacity = p < IMPACT ? 0 : 1 - (1 - room.smoke) * out;
+  return { opacity, veil: span(p, 0.17, 0.20) * (1 - out), soot: FIRST_SOOT + (room.soot - FIRST_SOOT) * out, running: p >= IMPACT };
+}
+
+/**
+ * The invisible cursors that keep stirring the fire, so it fills the whole room without the reader moving the mouse.
+ * Each one loops the room on its own slow path. Position and movement are in page pixels, like a real pointer's.
+ */
+export const CURSORS = 3;
+export function cursorAt(seconds, { width, height }, i) {
+  const a = 0.31 + 0.07 * i, b = 0.47 + 0.05 * i, pa = i * 2.1, pb = i * 1.3 + 0.7;
+  const x = width * (0.5 + 0.45 * Math.sin(a * seconds + pa));
+  const y = height * (0.5 + 0.42 * Math.sin(b * seconds + pb));
+  // Movement over one frame at 60 a second, from the path's slope.
+  const dx = (width * 0.45 * a * Math.cos(a * seconds + pa)) / 60;
+  const dy = (height * 0.42 * b * Math.cos(b * seconds + pb)) / 60;
+  return { x, y, dx: dx * 2.4, dy: dy * 2.4 };
 }
 
 // A fixed sequence of numbers in 0..1, so the burst is the same every time.

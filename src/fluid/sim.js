@@ -44,6 +44,8 @@ const CONFIG = {
   SPLAT_FORCE: 6000,
   BURST_STRENGTH: 0.8,
   STIR_STRENGTH: 0.15,
+  // The invisible cursors' fire: brighter than a reader's own stirring.
+  ROOM_STRENGTH: 0.32,
   BLOOM_ITERATIONS: 4,
   BLOOM_RESOLUTION: 256,
   BLOOM_INTENSITY: 0.25,
@@ -79,7 +81,7 @@ const DISPLAY = `
   precision highp float; precision highp sampler2D;
   varying vec2 vUv; varying vec2 vL; varying vec2 vR; varying vec2 vT; varying vec2 vB;
   uniform sampler2D uTexture; uniform sampler2D uBloom; uniform sampler2D uDithering;
-  uniform vec2 ditherScale; uniform vec2 texelSize;
+  uniform vec2 ditherScale; uniform vec2 texelSize; uniform float soot;
   vec3 linearToGamma (vec3 color) {
     color = max(color, vec3(0));
     return max(1.055 * pow(color, vec3(0.416666667)) - 0.055, vec3(0));
@@ -105,6 +107,24 @@ const DISPLAY = `
     float peak = max(c.r, max(c.g, c.b));
     if (peak > 1.0) c /= peak;
     float a = max(c.r, max(c.g, c.b));
+    // Where the fire is thickest it burns from deep orange to amber, so the blaze has depth instead of one flat colour.
+    float heat = smoothstep(0.7, 3.2, peak);
+    float crease = clamp(1.0 - (length(lc + rc + tc + bc) * 0.25 - length(texture2D(uTexture, vUv).rgb)) * 5.0, 0.6, 1.25);
+    c = mix(c, mix(vec3(1.0, 0.30, 0.0), vec3(1.0, 0.56, 0.04), heat) * a * crease, min(1.0, soot * 1.8) * 0.8);
+    // Black smoke: the thin wisps burn out to black first, the dense cores keep their fire.
+    // Black has no brightness of its own, so the smoke is given cover to darken what is behind it.
+    float wisp = 1.0 - smoothstep(0.12, 0.6, a);
+    // At full soot even the cores go dark, so the darkest rooms read as black smoke lit from inside.
+    c *= 1.0 - soot * mix(0.3 + 0.7 * wisp, 1.0, soot * soot * 0.85);
+    // The hot cores burn a brighter orange against it, except where a room is nearly all smoke.
+    float core = smoothstep(0.45, 0.95, a);
+    c += vec3(0.42, 0.13, 0.0) * core * soot * (1.0 - smoothstep(0.6, 0.9, soot));
+    a = min(1.0, a * (1.0 + 1.6 * soot));
+  #ifdef BLOOM
+    // A wide black smoke round the blaze.
+    a = max(a, min(0.85, length(bloom) * 2.6) * soot);
+  #endif
+    c = min(c, vec3(a));
     gl_FragColor = vec4(c, a);
   }`;
 
@@ -564,6 +584,7 @@ export async function createFluid(canvas, { quality = 'full', fade = CONFIG.DENS
     display.bind();
     gl.uniform2f(display.uniforms.texelSize, 1 / gl.drawingBufferWidth, 1 / gl.drawingBufferHeight);
     gl.uniform1i(display.uniforms.uTexture, dye.read.attach(0));
+    gl.uniform1f(display.uniforms.soot, soot);
     if (bloomOn) {
       gl.uniform1i(display.uniforms.uBloom, bloom.attach(1));
       gl.uniform1i(display.uniforms.uDithering, dither.attach(2));
@@ -574,7 +595,7 @@ export async function createFluid(canvas, { quality = 'full', fade = CONFIG.DENS
 
   const toTexture = (x, y) => [x / view.width, 1 - y / view.height];
   const toRadius = px => (px / view.height) ** 2;
-  let stirColor = 0;
+  let stirColor = 0, soot = 0;
   const rim = [FIRE.orange, FIRE.rust, FIRE.ember];
 
   const fluid = {
@@ -596,12 +617,14 @@ export async function createFluid(canvas, { quality = 'full', fade = CONFIG.DENS
       draw();
     },
     /** A finger or cursor dragging through the fluid: position and movement in page pixels. */
-    stir(x, y, dx, dy) {
+    stir(x, y, dx, dy, { room = false } = {}) {
       const [u, v] = toTexture(x, y);
-      const color = rim[stirColor++ % rim.length].map(c => c * CONFIG.STIR_STRENGTH);
+      const color = rim[stirColor++ % rim.length].map(c => c * (room ? CONFIG.ROOM_STRENGTH : CONFIG.STIR_STRENGTH));
       const force = CONFIG.SPLAT_FORCE;
       splatAt(u, v, (dx / view.width) * force, (-dy / view.height) * force, color, toRadius(Math.min(view.width, view.height) * 0.05));
     },
+    /** How much of the fire shows as black smoke, 0..1. */
+    smoke(amount) { soot = Math.min(1, Math.max(0, amount)); },
     step(seconds) {
       simulate(Math.min(Math.max(seconds, 0), 1 / 60));
       draw();

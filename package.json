@@ -12,6 +12,7 @@
     "map:data": "node scripts/build-map-data.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/big-shoulders-stencil-display": "^5.3.1",
@@ -22,6 +23,7 @@
     "@fontsource/noto-sans": "^5.3.1",
     "@fontsource/rubik-spray-paint": "^5.3.1",
     "@fontsource/sedgwick-ave-display": "^5.3.1",
+    "@lucasmarkes/hairline": "^0.5.1",
     "d3-geo": "^3.1.2",
     "gsap": "^3.15.1",
     "three": "^0.187.0"

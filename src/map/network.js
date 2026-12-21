@@ -1,4 +1,6 @@
-// ANON: one big map. First the world as black liquid, with words that assemble out of symbols as you scroll.
+// ANON: one big map. The world in dots, lit like the planets, with words that assemble out of symbols as you scroll,
+// and the triangle of bouncing globes over the Pacific (triangle.js). The second page (the network and ANON-NET) is
+// gone, so nothing here opens it any more; its code stays below, unused, in case it comes back.
 // "Show the ANON network", a zoom (Ctrl or ⌘ + wheel, a pinch, +) or explore mode turns it into the planned
 // network: orange lines that draw themselves out from Philadelphia, zoomable to town level.
 // A plain wheel or one finger always scrolls the page.
@@ -14,6 +16,8 @@ import { fitMap } from './project.js';
 import { createFluid } from '../fluid/sim.js';
 import { startAnonFlames } from './anon-flames.js';
 import { startAnonTitle } from './anon-title.js';
+import { startTriangle } from './triangle.js';
+import { startMapMotion } from './map-motion.js';
 import { scrambleLine } from './scramble.js';
 import { SITES, spreadAt } from './spread.js';
 import { centreOn, clampView, panBy, zoomBy } from './zoom.js';
@@ -44,7 +48,7 @@ export function startNetwork(section) {
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController(), on = { signal: listeners.signal };
   let usa = null, places = null, townsAsked = false, stopped = false, seen = false;
-  let liquid = null, progress = 1, scrub = null;
+  let liquid = null, progress = 1, scrub = null, explode = null, triangle = null;
   let state = 'world', revealedAt = 0, spread = 0, exploring = false;
   let t = { k: 1, x: 0, y: 0 }, view = null, map = null, layers = null, dirty = true;
 
@@ -69,8 +73,11 @@ export function startNetwork(section) {
   const watch = new MutationObserver(follow);
   watch.observe(page, { attributes: true, attributeFilter: ['class'] });
 
+  // ---- The moving background behind the map. Only a still of it with motion off.
+  const motion = startMapMotion(box, { quiet });
+
   // ---- The title: the big word made of small letters.
-  const title = startAnonTitle(section.querySelector('.anon-title'), { quiet });
+  const title = startAnonTitle(section.querySelector('.anon-title'), { quiet, button: section.querySelector('.anon-pause') });
 
   // ---- A line of fire round the map, drawn by an invisible cursor as you scroll. No swirl, so it flows
   // along the frame instead of spinning, and it fades fast enough that no smoke settles over the map.
@@ -105,19 +112,29 @@ export function startNetwork(section) {
     report();
     dirty = true;
   }
+  let caged = []; // the place names shown over the cage
   function drawNetwork() {
     const { ctx, width, height } = sizeCanvas(net);
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height); // the moving background (map-motion.js) shows through
     const cell = map.scale * 0.6 * Math.PI / 180 * t.k;
     drawDots(ctx, layers.dots, usa.coastal, t, view, {
       radius: Math.min(2.4, Math.max(0.6, cell * 0.24)), inland: 'rgb(120 140 175 / 0.32)', coast: 'rgb(150 170 205 / 0.6)',
     });
     drawLines(ctx, layers.coast, t, { colour: `rgb(150 170 205 / ${Math.min(0.6, 0.12 + t.k * 0.04).toFixed(3)})`, width: 0.8 });
     if (t.k >= 2) drawLines(ctx, layers.states, t, { colour: `rgb(150 170 205 / ${Math.min(0.4, 0.06 + t.k * 0.02).toFixed(3)})`, width: 0.6 });
-    drawSpread(ctx, spreadAt(spread), layers.at, t);
+    // The orange lines are the plain network's only: ANON-NET has the cage.
+    if (state !== 'explode') drawSpread(ctx, spreadAt(spread), layers.at, t);
     if (t.k >= TOWNS_FROM && !townsAsked) loadTowns();
-    drawLabels(ctx, visibleLabels(places ?? usa.cities, t, view, map.project));
+    const labels = visibleLabels(places ?? usa.cities, t, view, map.project);
+    if (state === 'explode') {
+      // ANON-NET is North America alone: South America's corner of the frame is left empty.
+      const [sx, sy] = map.project([-77.4, 12.8]), x = sx * t.k + t.x, y = sy * t.k + t.y;
+      ctx.clearRect(x, y, width, height);
+      // The names go over the cage, so its canvas draws them.
+      caged = labels.filter(l => l.ty < y - 6 || l.tx < x - 60);
+      return;
+    }
+    drawLabels(ctx, labels);
   }
   async function loadTowns() {
     townsAsked = true;
@@ -130,16 +147,26 @@ export function startNetwork(section) {
   }
 
   // ---- Switching between the world and the network.
+  function showNetwork() {
+    revealedAt = performance.now();
+    spread = quiet.matches ? 1 : 0;
+    fitNetwork();
+    if (!view) return;
+    // A tall frame would show both continents small; open on the country instead.
+    t = view.height > view.width * 0.9 ? centreOn(map.project([-92, 37]), 2.4, view) : clampView({ k: 1, x: 0, y: 0 }, view);
+    report();
+    dirty = true;
+  }
   function setState(next) {
     if (state === next) return;
+    const was = state;
     state = next;
     section.dataset.state = next;
+    // ANON-NET: this same network map, with the cage and the globes over it (anon-explode.js).
+    if (next === 'explode') { setExploring(false); showNetwork(); explode?.open(); showLit(); return; }
+    if (was === 'explode') explode?.close();
     if (next === 'network') {
-      revealedAt = performance.now();
-      spread = quiet.matches ? 1 : 0;
-      fitNetwork();
-      // A tall frame would show both continents small; open on the country instead.
-      if (view && view.height > view.width * 0.9) { t = centreOn(map.project([-92, 37]), 2.4, view); report(); }
+      showNetwork();
     } else {
       setExploring(false);
       t = view ? clampView({ k: 1, x: 0, y: 0 }, view) : t;
@@ -151,7 +178,7 @@ export function startNetwork(section) {
     showLit();
     dirty = true;
   }
-  const reveal = () => setState('network');
+  const reveal = () => {}; // the network page is gone
 
   // ---- One loop: the liquid at 30 fps while the world shows; the network when something changed.
   let last = 0, before = performance.now();
@@ -161,12 +188,13 @@ export function startNetwork(section) {
       liquid.frame((now - before) / 1000, now / 1000);
       before = last = now;
     }
-    if (state === 'network' && spread < 1) {
+    const mapped = state === 'network' || state === 'explode';
+    if (mapped && spread < 1) {
       spread = ease(Math.min(1, (now - revealedAt) / 1000 / DRAW_SECONDS));
       showLit();
       dirty = true;
     }
-    if (seen && state === 'network' && usa && view && dirty) { dirty = false; drawNetwork(); }
+    if (seen && mapped && usa && view && dirty) { dirty = false; drawNetwork(); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -192,7 +220,7 @@ export function startNetwork(section) {
   const local = e => { const r = net.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
   box.addEventListener('wheel', e => {
-    if (!(e.ctrlKey || e.metaKey || exploring)) return;
+    if (state === 'world' || !(e.ctrlKey || e.metaKey || exploring)) return;
     e.preventDefault();
     zoomAt(Math.exp(-wheelPixels(e) * 0.0025), local(e));
   }, { passive: false, signal: listeners.signal });
@@ -242,7 +270,7 @@ export function startNetwork(section) {
     net.tabIndex = yes ? 0 : -1;
   }
   const act = (name, run) => section.querySelector(`[data-action="${name}"]`).addEventListener('click', run, on);
-  act('show', reveal);
+  act('show', () => setState('explode'));
   act('in', () => zoomAt(STEP));
   act('out', () => zoomAt(1 / STEP));
   act('reset', () => view && set(clampView({ k: 1, x: 0, y: 0 }, view)));
@@ -263,22 +291,27 @@ export function startNetwork(section) {
   follow();
   Promise.all([worldUrl, americasUrl].map(url => fetch(url).then(r => r.json()))).then(([world, americas]) => {
     if (stopped) return;
-    liquid = createLiquid(liquidCanvas, linesCanvas, world, { count: matchMedia('(max-width: 700px)').matches ? 4000 : 9000 });
+    liquid = createLiquid(liquidCanvas, linesCanvas, world);
     liquid.resize();
     if (quiet.matches) liquid.settle();
     showWords();
+    triangle = startTriangle(box, world, { quiet, fit: () => liquid?.fit ?? null, paint: () => liquid?.paint ?? null });
     usa = { ...americas, coastal: coastalDots(americas.dots) };
     fitNetwork();
     section.dataset.ready = 'true';
   }).catch(error => console.warn('The map data could not load.', error));
 
   return {
+    title,
     stop() {
       stopped = true;
       watch.disconnect(); near.disconnect(); resized.disconnect(); listeners.abort();
       scrub?.stop();
       title.stop();
       flames.stop();
+      motion.stop();
+      explode?.stop();
+      triangle?.stop();
     },
   };
 }

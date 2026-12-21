@@ -7,4 +7,6 @@ export const settings = {
   amounts: [10, 25, 50],  // suggested gifts, in dollars
   siteUrl: null,          // public https:// address of this site, used when sharing
   founderName: null,      // how the founder signs their words; until then "NarcanNet's founder, Philadelphia"
+  // The live site's narcannet-backend.js fills in the form and ANON addresses.
+  ...(typeof window !== 'undefined' && window.NARCANNET_CONFIG || {}),
 };
